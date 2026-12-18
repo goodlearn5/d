@@ -1,0 +1,17 @@
+{
+  "name": "嵹基環保清潔工程",
+  "short_name": "嵹基環保工程",
+  "description": "政府立案環保清潔與專業疏濬工程行（服務地區：嘉義、台南、高雄）：箱涵涵管清淤、防火巷水溝清疏、污水管線清洗、截油槽抽取、高壓水刀通管、18米深污泥抽取與水泥油塊切除。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0066B8",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

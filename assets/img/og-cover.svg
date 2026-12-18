@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg-navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00223D"/>
+      <stop offset="100%" stop-color="#063963"/>
+    </linearGradient>
+    <linearGradient id="blue-pill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0066B8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-navy)"/>
+  <!-- Main crisp white card -->
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#FFFFFF"/>
+  <!-- Top ice-blue header strip -->
+  <path d="M44 72 Q44 44 72 44 H1128 Q1156 44 1156 72 V126 H44 Z" fill="#F0F7FF"/>
+  <line x1="44" y1="126" x2="1156" y2="126" stroke="#D8E8F8" stroke-width="2"/>
+
+  <!-- Brand icon -->
+  <rect x="76" y="61" width="48" height="48" rx="10" fill="#00223D"/>
+  <rect x="86" y="71" width="28" height="28" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <line x1="100" y1="65" x2="100" y2="94" stroke="#38BDF8" stroke-width="3.5"/>
+
+  <text x="142" y="93" font-family="PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="22" font-weight="700" fill="#00223D">嘉義縣政府核准立案商號｜統一編號 61536769</text>
+  <rect x="920" y="64" width="204" height="42" rx="8" fill="#0066B8"/>
+  <text x="1022" y="92" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-size="20" font-weight="700" fill="#FFFFFF">TAX ID 61536769</text>
+
+  <!-- Left copy -->
+  <rect x="76" y="160" width="284" height="38" rx="19" fill="#E3F2FC"/>
+  <text x="218" y="186" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" font-weight="700" fill="#0066B8">高壓水刀通管 ・ 深層疏濬專家</text>
+
+  <text x="76" y="264" font-family="PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="58" font-weight="800" fill="#00223D">嵹基環保清潔工程</text>
+  <text x="76" y="324" font-family="PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="28" font-weight="700" fill="#0066B8">專抽 18 米深污泥 ・ 水泥油塊免開挖切除</text>
+
+  <text x="76" y="384" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="22" fill="#334155">✓ 箱涵、涵管、防火巷水溝、溝渠清淤</text>
+  <text x="76" y="422" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="22" fill="#334155">✓ 污水管線清洗、截油槽抽取、高壓水刀通管</text>
+  <text x="76" y="460" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="22" fill="#334155">✓ 地下筏基深槽 18M 抽吸・管內硬塊水刀銑削</text>
+
+  <!-- Right spec card -->
+  <rect x="802" y="158" width="318" height="314" rx="20" fill="#F0F7FF" stroke="#BAE0FF" stroke-width="2"/>
+  <text x="826" y="192" font-family="Menlo, Monaco, monospace" font-size="14" font-weight="700" fill="#0066B8">SPEC // GL -18.0M SUCTION</text>
+  <line x1="826" y1="228" x2="1096" y2="228" stroke="#00223D" stroke-width="2.5"/>
+  <text x="828" y="218" font-family="Menlo, Monaco, monospace" font-size="13" fill="#00223D">GL 0.0m</text>
+  <rect x="900" y="228" width="112" height="218" fill="#FFFFFF" stroke="#00223D" stroke-width="2"/>
+  <line x1="826" y1="316" x2="1096" y2="316" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="828" y="309" font-family="Menlo, Monaco, monospace" font-size="12" fill="#64748B">-8m 一般極限</text>
+  <rect x="902" y="396" width="108" height="48" fill="#00223D" fill-opacity="0.22"/>
+  <line x1="826" y1="446" x2="1096" y2="446" stroke="#0066B8" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="828" y="438" font-family="Menlo, Monaco, monospace" font-size="14" font-weight="700" fill="#0066B8">-18.0m</text>
+  <line x1="956" y1="202" x2="956" y2="430" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="956,188 947,206 965,206" fill="#0284C7"/>
+  <text x="1024" y="352" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="15" font-weight="700" fill="#00223D">高揚程</text>
+  <text x="1024" y="376" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="15" font-weight="700" fill="#00223D">深層抽吸</text>
+
+  <!-- Bottom info strip -->
+  <line x1="44" y1="498" x2="1156" y2="498" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="76" y="550" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="22" font-weight="700" fill="#00223D">服務地區：嘉義 ・ 台南 ・ 高雄</text>
+  <rect x="802" y="514" width="318" height="54" rx="12" fill="url(#blue-pill)"/>
+  <text x="961" y="550" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-size="27" font-weight="700" fill="#FFFFFF">0978-771-779</text>
+</svg>
