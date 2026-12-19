@@ -63,6 +63,45 @@
   });
 
   /* ------------------------------------------------------------------------
+     2.5 無聲循環實測短片播放／暫停控制（尊重 prefers-reduced-motion）
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".video-card").forEach(function (card) {
+    const video = card.querySelector("video");
+    const toggleBtn = card.querySelector(".video-card__toggle");
+    if (!video || !toggleBtn) return;
+
+    function syncLabel() {
+      const isPaused = video.paused;
+      toggleBtn.textContent = isPaused ? "播放" : "暫停";
+      toggleBtn.setAttribute("aria-pressed", String(!isPaused));
+    }
+
+    if (prefersReducedMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+    syncLabel();
+
+    toggleBtn.addEventListener("click", function () {
+      if (video.paused) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      } else {
+        video.pause();
+      }
+      syncLabel();
+    });
+
+    video.addEventListener("play", syncLabel);
+    video.addEventListener("pause", syncLabel);
+  });
+
+  /* ------------------------------------------------------------------------
      3. 核心服務 6 大工項互動頁籤 (Tabs) 與快速跳轉聯動
      ------------------------------------------------------------------------ */
   const tabButtons = Array.from(document.querySelectorAll('.service-tab-btn[role="tab"]'));

@@ -540,8 +540,116 @@ textarea {
 }
 
 /* ==========================================================================
-   Section 1：施作前後拖曳對比滑桿 (.ba-slider) + 職人首選比較表
+   Section 1：無聲循環實測短片牆 + 施作前後拖曳對比滑桿 (.ba-slider) + 比較表
    ========================================================================== */
+.video-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.video-proof-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.video-card {
+  background-color: var(--white);
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--navy);
+  overflow: hidden;
+}
+
+.video-card__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(0, 34, 61, 0.86);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.video-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+}
+
+.video-card__toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(0, 34, 61, 0.78);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.video-card__toggle:hover {
+  background-color: var(--primary);
+  border-color: var(--white);
+}
+
+.video-card__body {
+  padding: 18px 20px 20px;
+}
+
+.video-card__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.video-card__sub {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.video-card__steps {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: var(--ice-bg);
+  border: 1px solid var(--ice-border);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
 .ba-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1707,6 +1815,169 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   在地服務專區連結網格 & SEO 子頁元件
+   ========================================================================== */
+.area-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.area-hub-card {
+  background-color: var(--white);
+  border: 1px solid var(--ice-border);
+  border-radius: 18px;
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.area-hub-card h3 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ice-tint);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.area-hub-card h3 span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary);
+}
+
+.area-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.area-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background-color: var(--ice-bg);
+  border: 1px solid var(--ice-border);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.area-chip:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.area-hub-cta {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumb-nav a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb-nav a:hover {
+  text-decoration: underline;
+}
+
+.area-hero {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fc 100%);
+  border-bottom: 1px solid var(--ice-border);
+  padding: 48px 0 56px;
+}
+
+.area-hero h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(26px, 3.8vw, 42px);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--navy);
+}
+
+.area-hero__lead {
+  margin: 0 0 22px;
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.area-zone-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.area-zone-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--white);
+  border: 1px solid var(--ice-border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.area-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.area-case-card {
+  background-color: var(--white);
+  border-radius: 18px;
+  padding: 24px 22px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.area-case-card__num {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background-color: var(--ice-tint);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.area-case-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.area-case-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    法遵頁面與 404 頁面樣式
    ========================================================================== */
 .legal-hero {
@@ -1836,9 +2107,13 @@ textarea.form-control {
   }
 
   .hero-highlights,
+  .video-proof-grid,
+  .video-proof-grid--two,
   .ba-grid,
   .trust-grid,
-  .process-grid {
+  .process-grid,
+  .area-hub-grid,
+  .area-case-grid {
     grid-template-columns: 1fr;
   }
 
