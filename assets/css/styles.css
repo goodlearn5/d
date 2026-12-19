@@ -178,12 +178,14 @@ textarea {
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--navy);
+  white-space: nowrap;
 }
 
 .brand__sub {
   font-size: 12px;
   font-weight: 600;
   color: var(--primary);
+  white-space: nowrap;
 }
 
 .main-nav {
@@ -580,8 +582,13 @@ textarea {
 
 .live-portfolio-head__title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.live-dot-badge {
+  white-space: nowrap;
 }
 
 .live-portfolio-head__title h3 {
@@ -2752,7 +2759,34 @@ textarea.form-control {
     padding-bottom: 64px;
   }
 
-  .header-cta-group .btn--outline-navy {
+  .container {
+    padding: 0 16px;
+  }
+
+  .site-header__inner {
+    min-height: 62px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand__mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand__name {
+    font-size: 17.5px;
+  }
+
+  .brand__sub {
+    font-size: 11px;
+  }
+
+  /* 手機版底部已有常駐「撥電話｜加 LINE｜傳圖報修」三格列，頂部僅留選單鈕避免擠壓公司名稱 */
+  .header-cta-group .btn {
     display: none;
   }
 

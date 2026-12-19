@@ -317,7 +317,7 @@
       return;
     }
 
-    homePortfolioGrid.innerHTML = filtered.slice(0, 6).map(buildPortfolioCardHtml).join("");
+    homePortfolioGrid.innerHTML = filtered.slice(0, 9).map(buildPortfolioCardHtml).join("");
     bindBaSliders(homePortfolioGrid);
   }
 
@@ -327,14 +327,15 @@
     var targetRegion = areaPortfolioGrid.getAttribute("data-area-region") || "";
     var subtitleEl = document.getElementById("area-live-portfolio-note");
 
-    var exactMatches = allPortfolioCases.filter(function (c) {
-      return c.area_slug === targetSlug;
+    // 優先置頂「師傅／後台真實新上傳」且屬於本區的照片；預設種子圖則嚴格保持 work_date 排序（確保水泥管永遠排最後）
+    var realExact = allPortfolioCases.filter(function (c) {
+      return c.area_slug === targetSlug && /^https?:\/\//i.test(c.after_image_url || "");
     });
-    var regionMatches = allPortfolioCases.filter(function (c) {
-      return c.region === targetRegion && c.area_slug !== targetSlug;
+    var restOrdered = allPortfolioCases.filter(function (c) {
+      return realExact.indexOf(c) === -1;
     });
 
-    var combined = exactMatches.concat(regionMatches).slice(0, 3);
+    var combined = realExact.concat(restOrdered).slice(0, 5);
     if (!combined.length) {
       combined = allPortfolioCases.slice(0, 3);
     }
