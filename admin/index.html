@@ -29,7 +29,7 @@
           <img src="../assets/img/favicon.svg" alt="" width="34" height="34" />
           <div>
             <div class="adm-brand__title">嵹基接單與實績後台</div>
-            <div class="adm-brand__sub">零漏單雲端庫 · 手機直發官網實績</div>
+            <div class="adm-brand__sub">鎖屏響鈴推播 · 一鍵派給師傅 · 回訪雷達</div>
           </div>
         </div>
         <div class="adm-header__actions">
@@ -42,7 +42,7 @@
       <!-- 1. 登入畫面 -->
       <section class="login-card" id="login-view" hidden>
         <h1>管理員登入</h1>
-        <p>首次登入後手機會自動記住登入狀態；建議點選瀏覽器「加入主畫面」當作接單 App 使用。</p>
+        <p>首次登入後手機會自動記住狀態；建議點瀏覽器「加入主畫面」並開啟新單鎖屏通知。</p>
 
         <div class="adm-alert adm-alert--error" id="login-error" hidden role="alert"></div>
 
@@ -85,6 +85,34 @@
       <div id="app-view" hidden>
         <!-- 分頁 A：接單看板 -->
         <section id="tab-orders">
+          <!-- 尚未開啟鎖屏推播時顯示引導橫幅 -->
+          <div class="push-banner" id="push-enable-banner" hidden>
+            <div style="font-size: 14.5px; font-weight: 700;">
+              開啟手機鎖屏通知：有新客報修或師傅回報完工時立即跳通知提醒！
+            </div>
+            <button
+              type="button"
+              class="adm-btn adm-btn--emerald"
+              id="quick-enable-push-btn"
+              style="min-height: 40px; padding: 8px 14px; font-size: 14px;"
+            >
+              一鍵開啟通知
+            </button>
+          </div>
+
+          <!-- 有老客戶到期保養時置頂提醒 -->
+          <div class="followup-radar-banner" id="followup-top-banner" hidden>
+            <span id="followup-top-text">有老客戶定期保養即將到期！</span>
+            <button
+              type="button"
+              class="mini-btn"
+              id="jump-followup-tab-btn"
+              style="border-color: #d97706; color: #92400e; font-weight: 800;"
+            >
+              查看回訪名單 →
+            </button>
+          </div>
+
           <div class="orders-toolbar">
             <div class="status-pills" role="group" aria-label="工單狀態篩選">
               <button type="button" class="status-pill-btn is-active" data-status-filter="all">
@@ -94,7 +122,7 @@
                 待回電 <span id="pending-pill-count"></span>
               </button>
               <button type="button" class="status-pill-btn" data-status-filter="scheduled">
-                已約現勘
+                已派師傅
               </button>
               <button type="button" class="status-pill-btn" data-status-filter="completed">
                 已完工
@@ -118,12 +146,24 @@
           <div class="order-list" id="orders-list" aria-live="polite"></div>
         </section>
 
-        <!-- 分頁 B：10 秒發工地實績 -->
+        <!-- 分頁 B：老客戶定期保養自動回訪雷達 -->
+        <section id="tab-followup" hidden>
+          <div class="panel-card">
+            <h2>截油槽／廠區歲修「老客戶回訪雷達」</h2>
+            <p class="panel-card__desc">
+              在工單卡片設定保養週期（30天／90天／半年／每年歲修）後，到期前 7 天會自動排進這裡。點「複製問候並開 LINE」就能一鍵喚醒老客戶續約！
+            </p>
+            <div id="followup-feedback" class="adm-alert adm-alert--ok" hidden></div>
+            <div class="order-list" id="followup-list"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 C：10 秒手動發工地實績 -->
         <section id="tab-portfolio" hidden>
           <div class="panel-card">
             <h2>10 秒發布真實工地實績</h2>
             <p class="panel-card__desc">
-              完工現場拍一張照、選地區與工項按下發布，官網「首頁」與「對應的地區專頁」會立即自動更新！若同時選「施作前＋完工後」兩張照片，官網會自動變成可左右拖曳的對比滑桿。
+              除了直接核准師傅回傳的完工照外，阿姨也可在此手動選照片發布，官網首頁與 18 區專頁會立即同步更新。
             </p>
 
             <div id="pub-alert" class="adm-alert" hidden role="alert"></div>
@@ -209,16 +249,29 @@
           </div>
         </section>
 
-        <!-- 分頁 C：安裝至手機桌面與密碼設定 -->
+        <!-- 分頁 D：鎖屏推播、桌面安裝與密碼設定 -->
         <section id="tab-settings" hidden>
           <div class="panel-card">
-            <h2>把後台放到手機桌面（像 App 一樣點開即用）</h2>
+            <h2>新工單手機鎖屏響鈴推播</h2>
             <p class="panel-card__desc">
-              安裝後免開網址，點桌面「嵹基接單」圖示就能直接看新工單、看客戶短片並一鍵回撥。
+              iPhone 請先「加入主畫面」從桌面圖示打開後再點下方開啟推播；Android 與電腦版瀏覽器可直接開啟。
             </p>
+            <div id="push-status-alert" class="adm-alert" hidden></div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <button type="button" class="adm-btn adm-btn--emerald adm-btn--full" id="settings-enable-push-btn">
+                開啟本機鎖屏推播通知
+              </button>
+              <button type="button" class="adm-btn adm-btn--outline adm-btn--full" id="test-push-btn">
+                發送一則測試通知到手機
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>把後台放到手機桌面（像 App 一樣點開即用）</h2>
             <button
               type="button"
-              class="adm-btn adm-btn--emerald adm-btn--full"
+              class="adm-btn adm-btn--primary adm-btn--full"
               id="pwa-install-btn"
               hidden
               style="margin-bottom: 14px;"
@@ -261,7 +314,7 @@
       </div>
     </main>
 
-    <!-- 底部大拇指切換列 -->
+    <!-- 底部 4 格大拇指切換列 -->
     <nav class="adm-tabbar" id="adm-tabbar" hidden aria-label="後台功能切換">
       <button type="button" class="adm-tab-btn is-active" data-adm-tab="tab-orders">
         <span>
@@ -269,11 +322,17 @@
           <span class="adm-tab-badge" id="nav-pending-badge" hidden>0</span>
         </span>
       </button>
+      <button type="button" class="adm-tab-btn" data-adm-tab="tab-followup">
+        <span>
+          回訪續約
+          <span class="adm-tab-badge adm-tab-badge--amber" id="nav-followup-badge" hidden>0</span>
+        </span>
+      </button>
       <button type="button" class="adm-tab-btn" data-adm-tab="tab-portfolio">
-        <span>＋10秒發實績</span>
+        <span>＋發實績</span>
       </button>
       <button type="button" class="adm-tab-btn" data-adm-tab="tab-settings">
-        <span>桌面安裝／密碼</span>
+        <span>推播／設定</span>
       </button>
     </nav>
 

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /dispatch/
 
 Sitemap: https://goodlearn5.github.io/d/sitemap.xml

@@ -401,6 +401,146 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+DISPATCH_SPECS = {
+    "chiayi-city": (
+        "台1線／台18線機動直入市區（約 15～25 分鐘）",
+        "舊城窄巷外圍停車延伸 50M+ 水刀與吸泥管",
+        "文化路餐飲硬油塊切除・湖子內工地水泥切管",
+        "大樓地下室限高 2.1m 可由車道口延管施作",
+    ),
+    "chiayi-minxiong": (
+        "國道1號／台1線直達民雄與頭橋工業區（約 20～30 分鐘）",
+        "配合廠務工安圍欄、四用氣體檢點與假日歲修",
+        "12～18 米廢水沉澱池造漿深抽・廠區雨水箱涵",
+        "中正學區餐飲街可預約離峰時段抽洗截油槽",
+    ),
+    "chiayi-taibao": (
+        "台82快速道路直通嘉太／馬稠後園區與高鐵特區（約 15～25 分鐘）",
+        "支援科技廠辦與新建工地進場規範及免入槽深抽",
+        "新建案灌漿水泥封管免敲地切除・連續壁深坑抽泥",
+        "食品／精密廠截油槽與後端幹管一次同步洗淨",
+    ),
+    "chiayi-shuishang": (
+        "台1線／台82線在地核心圈快速進場（約 10～20 分鐘）",
+        "連棟透天 1.2～1.5m 防火巷長距離接管免進車",
+        "南靖園區涵管箱涵防淹清淤・深井集水坑抽泥",
+        "泥水同步真空回收上車，不外溢污染巷道路面",
+    ),
+    "chiayi-puzi": (
+        "台82線／國道3號串聯朴子與大埔美園區（約 20～35 分鐘）",
+        "大型食品廠與精密園區沉砂深槽高揚程延管配置",
+        "18 米廢水調節池底泥抽清・醫療商圈團膳截油槽",
+        "低窪路段過路涵管分段水刀沖推＋下游同步抽除",
+    ),
+    "tainan-yongkang": (
+        "國道1號永康／大灣交流道直達科工區與東橋（約 35～50 分鐘）",
+        "廠區大型人孔與東橋大樓地下室限高延管雙配置",
+        "永康工業區 18M 深池抽泥・中華路餐飲硬油塊切除",
+        "新建大樓水泥漿誤入 4～6 吋幹管免敲磁磚搶通",
+    ),
+    "tainan-nanke": (
+        "國道3號善化／新市交流道進駐南科周邊（約 30～45 分鐘）",
+        "嚴格遵循局限空間 O₂/H₂S/CO/LEL 氣體偵測與免入槽優先",
+        "科技廠深槽 18M 抽泥・LM 特區新建案水泥殘漿切除",
+        "員工團膳央廚截油槽與園區雨水箱涵定期歲修",
+    ),
+    "tainan-annan": (
+        "國道8號直通台南科工區、和順工業區與九份子（約 40～55 分鐘）",
+        "高樓 B3～B5 車道限高採地面主機＋長距強化吸管進場",
+        "科工區數百米雨水箱涵分段清淤・九份子筏基深抽",
+        "海佃／安中餐飲聚落硬化皂化油塊 360° 水刀剝離",
+    ),
+    "tainan-downtown": (
+        "國道1號／台86線銜接東區、中西區與安平（約 45～60 分鐘）",
+        "古都超窄歷史巷弄外圍道路停靠，50M+ 長距拉管入巷",
+        "老店與飯店磚塊級硬油切除（依老舊管材精準調壓）",
+        "免敲復古花磚地坪・大樓管委會公用吊管年度保養",
+    ),
+    "tainan-rende": (
+        "國道1號仁德交流道／台86線直達保安工業區與沙崙（約 45～60 分鐘）",
+        "低窪廠房聯外大口徑涵管下游往上游分段沖推回收",
+        "仁德／保安工業區 18M 廢水池深抽・沙崙工地水泥切塊",
+        "食品加工廠澱粉油脂截留槽全槽抽清與隔板洗淨",
+    ),
+    "tainan-xinying": (
+        "國道1號新營／柳營交流道溪北快速支援（約 20～30 分鐘）",
+        "柳營科工區與新營工業區廠務歲修高揚程車組直入",
+        "深層厭氧槽／沉澱池 18M 造漿抽泥・廠區過路涵管",
+        "市區大樓反覆冒水幹管水刀洗淨＋正式報帳憑證",
+    ),
+    "tainan-guantian": (
+        "台84快速道路／國道3號直通官田與麻豆工業區（約 25～40 分鐘）",
+        "高黏稠板結底泥先以池底高壓水力造漿再連續抽升",
+        "官田／麻豆食品與傳產廠深池抽泥・大型截油槽保養",
+        "佳里／麻豆低窪排水明暗溝渠落葉泥砂汛期前清疏",
+    ),
+    "kaohsiung-renwu": (
+        "國道10號直達仁大工業區、仁武園區與澄觀重劃區（約 55～70 分鐘）",
+        "配合石化／製造廠區工安檢點與透天重劃工地機動進場",
+        "八卦寮／澄觀新建案水泥堵管免敲地切除・18M 深池抽泥",
+        "廠外大口徑排水箱涵清疏，可附單頁 A4 廠商規格書送審",
+    ),
+    "kaohsiung-nanzi": (
+        "國道1號楠梓交流道直通楠梓科園、左營與高大特區（約 55～70 分鐘）",
+        "都會大樓地下 B3～B5 限高車道延伸強化深抽管路作業",
+        "科技廠務 18M 深槽清淤・巨蛋裕誠大型餐飲硬油塊切除",
+        "商場與連鎖餐廳可提前預約離峰／打烊時段進場抽洗",
+    ),
+    "kaohsiung-gangshan": (
+        "國道1號路竹／岡山交流道直入本洲園區與路科（約 50～65 分鐘）",
+        "針對扣件金屬廠高比重鐵屑切削油泥配置強力造漿深抽",
+        "本洲／永安工業區重油泥 18M 深抽・製程油污管水刀洗淨",
+        "嚴格遵循廢清法與水污法同步回收廢液，絕不排入側溝",
+    ),
+    "kaohsiung-daliao": (
+        "國道1號／台88快速道路直通大發工業區、和發園區與鳳山（約 65～80 分鐘）",
+        "兼顧園區大型箱涵車組作業與鳳山 1.5m 窄巷長距拉管",
+        "大發／和發廠房 18M 廢水深池抽泥・鳳山連棟防火巷清溝",
+        "餐飲商圈截油槽全槽抽底泥＋後端主幹管旋轉水刀除垢",
+    ),
+    "kaohsiung-xiaogang": (
+        "國道1號末端直達臨海工業區與前鎮科技園區（約 70～85 分鐘）",
+        "大型重工業深井人孔通風氣體檢點與地面遠端高揚程抽升",
+        "臨海工業區 18M 沉砂深井抽泥・水產食品廠硬油塊切除",
+        "大口徑雨水箱涵大流量反推水刀清淤＋人孔同步真空回收",
+    ),
+    "kaohsiung-downtown": (
+        "國道1號九如／中正交流道進入三民、苓雅、鼓山商辦區（約 60～75 分鐘）",
+        "美術館／農十六豪宅限高 2.1m 地下室採地面主機延管深抽",
+        "商辦豪宅 B3～B5 筏基坑抽泥・百貨飯店美食街截油槽洗管",
+        "主師傅親作不轉包，配合管委會與企業開立正式稅務憑證",
+    ),
+}
+
+
+def render_local_dispatch_spec(area):
+    corridor, access_spec, top_jobs, compliance_note = DISPATCH_SPECS[area["slug"]]
+    return f"""          <div class="local-dispatch-spec" aria-label="{esc(area['short_name'])}在地出車與進場硬規格">
+            <div class="local-dispatch-spec__head">
+              <h3>{esc(area['short_name'])}｜主師傅出車調度與現場進場規格</h3>
+              <span class="live-dot-badge">主師傅親作・不外包學徒</span>
+            </div>
+            <div class="local-dispatch-spec__grid">
+              <div class="local-spec-item">
+                <span class="local-spec-item__label">主力調度動線</span>
+                <span class="local-spec-item__val">{esc(corridor)}</span>
+              </div>
+              <div class="local-spec-item">
+                <span class="local-spec-item__label">車道限高／窄巷適應</span>
+                <span class="local-spec-item__val">{esc(access_spec)}</span>
+              </div>
+              <div class="local-spec-item">
+                <span class="local-spec-item__label">本區最高頻工況</span>
+                <span class="local-spec-item__val">{esc(top_jobs)}</span>
+              </div>
+              <div class="local-spec-item">
+                <span class="local-spec-item__label">工安與核銷配套</span>
+                <span class="local-spec-item__val">{esc(compliance_note)}</span>
+              </div>
+            </div>
+          </div>"""
+
+
 def render_area_portfolio_and_ba(area):
     """在 18 個地區頁嵌入雲端即時完工實績牆（由阿姨手機 10 秒發布自動餵養）與前後對比滑桿"""
     return f"""
@@ -576,7 +716,16 @@ def render_shared_footer():
               <li><a href="../privacy.html">隱私權保護政策（個資法第8條）</a></li>
               <li><a href="../terms.html">網站使用條款與工程合規聲明</a></li>
               <li><a href="../index.html#company-info">商工登記資料查驗</a></li>
-              <li><a href="javascript:window.print()">列印本頁規格簡介（A4）</a></li>
+              <li>
+                <a
+                  href="../assets/docs/jiangji-company-profile.pdf"
+                  download="嵹基環保清潔工程_廠商資格暨工程規格書_統編61536769.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  下載 A4 廠商資格規格書（PDF）
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -785,7 +934,7 @@ def build_area_page(area):
             <span>{esc(area['short_name'])}</span>
           </nav>
 
-          <span class="hero__pill">政府核准立案商號 · 統一編號 61536769 · {esc(area['region'])}地區派工</span>
+          <span class="hero__pill">主師傅攜重裝備親作・不層層轉包 · 統一編號 61536769 · {esc(area['region'])}地區派工</span>
           <h1>{esc(area['h1_area'])}<br /><span style="color:#38bdf8;">水刀通管・18米深抽污泥・水泥油塊切除</span></h1>
           <p class="area-hero__lead">{esc(area['hero_lead'])}</p>
 
@@ -809,9 +958,11 @@ def build_area_page(area):
             <h2>{esc(area['short_name'])}常見現場施作型態</h2>
             <p>依本區產業聚落、管路配置與建築型態量身規劃機組，不做無效硬通或盲目開挖。</p>
           </div>
-          <div class="area-case-grid" style="margin-bottom: 44px;">
+          <div class="area-case-grid" style="margin-bottom: 32px;">
 {cases_html}
           </div>
+
+{render_local_dispatch_spec(area)}
 
 {render_area_portfolio_and_ba(area)}
         </div>
@@ -914,14 +1065,56 @@ def build_area_page(area):
                           <polygon points="23 7 16 12 23 17 23 7" />
                           <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                         </svg>
-                        <span class="photo-upload__title">拍／傳 5～10 秒排水或反水短片</span>
-                        <span class="photo-upload__hint" id="video-upload-hint">手機直接錄下冒泡／倒灌畫面（上限 25 MB）</span>
+                        <span class="photo-upload__title">拍／傳 5～15 秒排水或反水短片</span>
+                        <span class="photo-upload__hint" id="video-upload-hint">支援 iPhone 高畫質直接錄冒泡／倒灌（上限 50 MB）</span>
                       </div>
                     </div>
                     <p class="photo-upload__status" id="photo-upload-status" hidden></p>
                     <div class="photo-preview-grid" id="photo-preview-list" hidden aria-live="polite"></div>
                     <p class="photo-upload__status" id="video-upload-status" hidden></p>
                     <div class="video-preview-box" id="video-preview-box" hidden aria-live="polite"></div>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <span class="form-field__label">現場堵塞徵兆快選（選填，幫助師傅快速聽診病因）</span>
+                    <div class="symptom-pill-group" id="symptom-check-group">
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="地排／馬桶冒氣泡咕嚕聲" /><span>地排／馬桶冒氣泡咕嚕聲</span></label>
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="樓上用水・一樓或低處反水" /><span>樓上用水・一樓或低處反水</span></label>
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="灌漿／裝潢後完全死堵" /><span>灌漿／裝潢後完全死堵</span></label>
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="下大雨水溝／涵管倒灌積水" /><span>下大雨水溝／涵管倒灌積水</span></label>
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="截油槽滿溢・油臭反味" /><span>截油槽滿溢・油臭反味</span></label>
+                      <label class="symptom-pill"><input type="checkbox" name="symptoms" value="深槽底泥一般抽水車抽不動" /><span>深槽底泥一般抽水車抽不動</span></label>
+                    </div>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <span class="form-field__label">3 秒現場出車快篩（選填，幫師傅帶足延長高壓水帶與對應車型）</span>
+                    <div class="fast-filter-grid">
+                      <div class="fast-filter-item">
+                        <label for="access-height">車道／巷道限高</label>
+                        <select class="form-control" id="access-height" name="accessHeight">
+                          <option value="">未確認</option>
+                          <option value="平面道路（無車高限制）">平面道路（無限高）</option>
+                          <option value="地下室／限高 2.1 米內">地下室／限高 2.1m 內</option>
+                          <option value="窄巷（車停巷口拉管）">窄巷（車停外圍拉管）</option>
+                        </select>
+                      </div>
+                      <div class="fast-filter-item">
+                        <label for="hose-distance">停車處離施作點</label>
+                        <select class="form-control" id="hose-distance" name="hoseDistance">
+                          <option value="">未確認</option>
+                          <option value="15 米內（車可停旁邊）">15 米內（車停旁邊）</option>
+                          <option value="15～50 米（中距離拉管）">15～50 米（中距拉管）</option>
+                          <option value="50 米以上（長距離拉管）">50 米以上（長距拉管）</option>
+                        </select>
+                      </div>
+                      <div class="fast-filter-item">
+                        <label for="water-source">現場自來水源</label>
+                        <select class="form-control" id="water-source" name="waterSource">
+                          <option value="">未確認</option>
+                          <option value="現場有自來水">現場有自來水</option>
+                          <option value="現場無水源">現場無水源</option>
+                        </select>
+                      </div>
+                    </div>
                   </div>
                   <div class="form-field form-field--full">
                     <label class="form-field__label" for="pipe-size-ref">目測管徑或深槽規模（選填）</label>
@@ -979,6 +1172,15 @@ def build_area_page(area):
                   <div class="form-field form-field--full" id="form-error-box" hidden>
                     <p class="form-error" id="form-error-msg" role="alert"></p>
                   </div>
+                  <div class="form-field form-field--full upload-progress-box" id="upload-progress-box" hidden aria-live="polite">
+                    <div class="upload-progress__head">
+                      <span id="upload-progress-label">正在上傳照片與短片...</span>
+                      <span class="mono" id="upload-progress-pct">0%</span>
+                    </div>
+                    <div class="upload-progress__track">
+                      <div class="upload-progress__bar" id="upload-progress-bar"></div>
+                    </div>
+                  </div>
                   <div class="form-field form-field--full">
                     <button type="submit" class="btn btn--primary form-submit-btn" id="quote-submit-btn">立即送出報修／預約現勘</button>
                   </div>
@@ -1006,6 +1208,13 @@ def build_area_page(area):
                 <h3>習慣用 LINE 傳現場照片或影片？</h3>
                 <p>一鍵加入嵹基官方 LINE，直接傳送本區現場堵塞照片或冒水短片快速估價。</p>
                 <a class="btn btn--line" href="https://lin.ee/78j4KvY" target="_blank" rel="noopener noreferrer" style="width:100%;">加 LINE 好友傳圖詢價</a>
+              </div>
+
+              <div class="b2b-pdf-card">
+                <span class="b2b-pdf-card__tag">營造廠・廠務採購・管委會送審附件</span>
+                <h3>下載 A4《廠商資格暨工程職安規格書》</h3>
+                <p>單頁正式排版 PDF（含統編 61536769、18M 深抽與旋轉水刀規格、四用氣體檢點 SOP 與官方 LINE 掃碼），可直接夾入請購簽呈。</p>
+                <a class="btn btn--outline-light btn--sm" href="../assets/docs/jiangji-company-profile.pdf" download="嵹基環保清潔工程_廠商資格暨工程規格書_統編61536769.pdf" target="_blank" rel="noopener">下載正式 A4 PDF 規格書</a>
               </div>
 
               <div class="reg-card">

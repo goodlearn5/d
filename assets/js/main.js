@@ -702,7 +702,7 @@
     if (file.size > CFG.maxVideoBytes) {
       var overMb = (file.size / (1024 * 1024)).toFixed(1);
       setVideoStatus(
-        "短片檔案過大（" + overMb + " MB），請重錄 5～10 秒重點排水／冒水畫面（上限 25 MB）。",
+        "短片檔案過大（" + overMb + " MB），單檔上限為 50 MB，建議截取 5～15 秒重點反水／堵塞畫面。",
         true
       );
       return;
@@ -716,7 +716,7 @@
       setVideoStatus(
         "此段影片長達 " +
           durationSec +
-          " 秒，請截取或重錄 5～15 秒內的反水／堵塞重點畫面，上傳更快更清楚。",
+          " 秒，請截取 5～25 秒內的反水／堵塞重點畫面，上傳更快速。",
         true
       );
       return;
@@ -812,29 +812,104 @@
     );
   }
 
-  async function uploadToOrderBucket(objectPath, fileObj, contentType) {
+  var progressBox = document.getElementById("upload-progress-box");
+  var progressLabel = document.getElementById("upload-progress-label");
+  var progressPct = document.getElementById("upload-progress-pct");
+  var progressBar = document.getElementById("upload-progress-bar");
+
+  function setUploadProgress(visible, labelText, pctNum) {
+    if (!progressBox) return;
+    progressBox.hidden = !visible;
+    if (!visible) return;
+    var clamped = Math.max(0, Math.min(100, Math.round(pctNum || 0)));
+    if (progressLabel && labelText) progressLabel.textContent = labelText;
+    if (progressPct) progressPct.textContent = clamped + "%";
+    if (progressBar) progressBar.style.width = clamped + "%";
+  }
+
+  function xhrUploadOnce(url, fileObj, contentType, onByteProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.setRequestHeader("apikey", CFG.supabasePublishableKey);
+      xhr.setRequestHeader("Content-Type", contentType || fileObj.type || "application/octet-stream");
+      xhr.setRequestHeader("x-upsert", "true");
+      xhr.timeout = 120000;
+
+      xhr.upload.onprogress = function (ev) {
+        if (ev.lengthComputable && onByteProgress) {
+          onByteProgress(ev.loaded, ev.total);
+        }
+      };
+
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve();
+        } else {
+          var err = new Error("媒體上傳失敗 (" + xhr.status + ")");
+          err.status = xhr.status;
+          reject(err);
+        }
+      };
+
+      xhr.onerror = function () {
+        reject(new Error("網路訊號不穩連線中斷"));
+      };
+
+      xhr.ontimeout = function () {
+        reject(new Error("上傳逾時"));
+      };
+
+      xhr.send(fileObj);
+    });
+  }
+
+  async function uploadToOrderBucket(objectPath, fileObj, contentType, onFilePct, onRetryNotice) {
     var url =
       CFG.supabaseUrl +
       "/storage/v1/object/" +
       CFG.orderMediaBucket +
       "/" +
       objectPath;
-    var res = await fetch(url, {
+
+    var maxAttempts = 3;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        await xhrUploadOnce(url, fileObj, contentType, function (loaded, total) {
+          if (onFilePct && total > 0) {
+            onFilePct(loaded / total);
+          }
+        });
+        return objectPath;
+      } catch (err) {
+        // 4xx 檔案權限或大小錯誤不重試；網路斷線或 5xx 自動退避重試
+        if (err && err.status && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429) {
+          throw err;
+        }
+        if (attempt === maxAttempts) {
+          throw err;
+        }
+        if (onRetryNotice) {
+          onRetryNotice(attempt + 1, maxAttempts);
+        }
+        await new Promise(function (r) {
+          setTimeout(r, 1200 * attempt);
+        });
+      }
+    }
+    return objectPath;
+  }
+
+  async function triggerLockscreenWebPush(orderId) {
+    if (!CFG.dispatchApiUrl || !orderId) return;
+    await fetch(CFG.dispatchApiUrl, {
       method: "POST",
       headers: {
         apikey: CFG.supabasePublishableKey,
-        "Content-Type": contentType || fileObj.type || "application/octet-stream",
-        "x-upsert": "false"
+        "Content-Type": "application/json"
       },
-      body: fileObj
+      body: JSON.stringify({ action: "notify_new_order", order_id: orderId })
     });
-    if (!res.ok) {
-      var errTxt = await res.text().catch(function () {
-        return "";
-      });
-      throw new Error("媒體上傳失敗 (" + res.status + ") " + errTxt);
-    }
-    return objectPath;
   }
 
   async function saveOrderToSupabase(payload, onProgress) {
@@ -845,29 +920,71 @@
     var videoPath = "";
     var videoDurationSec = null;
 
+    var totalBytes =
+      payload.photos.reduce(function (acc, p) {
+        return acc + (p.file ? p.file.size : 0);
+      }, 0) + (payload.video && payload.video.file ? payload.video.file.size : 0);
+    var completedBytes = 0;
+
+    function reportOverall(stageLabel, currentFileBytes, fraction) {
+      if (totalBytes <= 0) {
+        onProgress(stageLabel, 40);
+        return;
+      }
+      var pct = Math.min(92, Math.round(((completedBytes + currentFileBytes * fraction) / totalBytes) * 90));
+      onProgress(stageLabel, Math.max(4, pct));
+    }
+
     if (payload.photos.length) {
-      onProgress("正在上傳現場標註照片（" + payload.photos.length + " 張）...");
       for (var i = 0; i < payload.photos.length; i++) {
         var p = payload.photos[i];
         if (p.hasMarkup) hasMarkup = true;
+        var pSize = p.file ? p.file.size : 1;
+        var pLabel = "正在上傳現場照片 (" + (i + 1) + "/" + payload.photos.length + ")...";
+        reportOverall(pLabel, pSize, 0);
         var pPath = "orders/" + monthDir + "/" + orderId + "_photo_" + (i + 1) + ".jpg";
-        await uploadToOrderBucket(pPath, p.file, "image/jpeg");
+        await uploadToOrderBucket(
+          pPath,
+          p.file,
+          "image/jpeg",
+          function (frac) {
+            reportOverall(pLabel, pSize, frac);
+          },
+          function (retryN, maxN) {
+            onProgress("訊號微弱，自動重試上傳照片 (" + retryN + "/" + maxN + ")...", null);
+          }
+        );
+        completedBytes += pSize;
         photoPaths.push(pPath);
       }
     }
 
     if (payload.video) {
-      onProgress("正在上傳現場排水短片（" + payload.video.sizeMb + " MB）...");
+      var vFile = payload.video.file;
+      var vSize = vFile.size || 1;
+      var vLabel = "正在上傳現場排水短片（" + payload.video.sizeMb + " MB）...";
+      reportOverall(vLabel, vSize, 0);
       var vPath =
         "orders/" + monthDir + "/" + orderId + "_video." + (payload.video.ext || "mp4");
-      var safeVideoMime = payload.video.file.type || "video/mp4";
+      var safeVideoMime = vFile.type || "video/mp4";
       if (safeVideoMime === "video/x-m4v") safeVideoMime = "video/mp4";
-      await uploadToOrderBucket(vPath, payload.video.file, safeVideoMime);
+      await uploadToOrderBucket(
+        vPath,
+        vFile,
+        safeVideoMime,
+        function (frac) {
+          reportOverall(vLabel, vSize, frac);
+        },
+        function (retryN, maxN) {
+          onProgress("工地訊號微弱，正在自動重試短片續傳 (" + retryN + "/" + maxN + ")...", null);
+        }
+      );
+      completedBytes += vSize;
       videoPath = vPath;
       videoDurationSec = payload.video.durationSec;
     }
 
-    onProgress("正在寫入零漏單雲端派工系統...");
+    onProgress("正在寫入零漏單雲端派工系統...", 95);
     var row = {
       id: orderId,
       contact_phone: payload.contactPhone,
@@ -879,6 +996,10 @@
       location: payload.location,
       site_type: payload.siteType || "",
       service_types: payload.serviceTypes,
+      symptoms: payload.symptoms || [],
+      access_height: payload.accessHeight || "",
+      hose_distance: payload.hoseDistance || "",
+      water_source: payload.waterSource || "",
       pipe_size_ref: payload.pipeSizeRef || "",
       site_notes: payload.siteNotes || "",
       photo_paths: photoPaths,
@@ -904,6 +1025,9 @@
       });
       throw new Error("寫入工單失敗 (" + res.status + ") " + dbErr);
     }
+
+    onProgress("已完成建檔，正在發送鎖屏推播通知...", 100);
+    triggerLockscreenWebPush(orderId).catch(function () {});
 
     return {
       orderId: orderId,
@@ -945,6 +1069,11 @@
     formData.append("聯絡電話", payload.contactPhone);
     formData.append("施作地區", payload.location);
     formData.append("需求工項", payload.serviceTypes.join("、"));
+    formData.append("現場堵塞徵兆", (payload.symptoms || []).join("、") || "未勾選");
+    formData.append(
+      "出車配裝快篩",
+      [payload.accessHeight, payload.hoseDistance, payload.waterSource].filter(Boolean).join(" ｜ ") || "未指定"
+    );
     formData.append("管徑／深槽比例", payload.pipeSizeRef || "未指定");
     formData.append("聯絡人／單位", payload.contactName || "未填（極速報修）");
     formData.append("報帳統編", payload.companyTaxId || "無");
@@ -984,6 +1113,9 @@
       var taxIdEl = document.getElementById("company-tax-id");
       var siteTypeEl = document.getElementById("site-type");
       var pipeRefEl = document.getElementById("pipe-size-ref");
+      var accessHeightEl = document.getElementById("access-height");
+      var hoseDistEl = document.getElementById("hose-distance");
+      var waterSrcEl = document.getElementById("water-source");
       var notesEl = document.getElementById("site-notes");
       var consentEl = document.getElementById("privacy-consent");
 
@@ -994,10 +1126,18 @@
       var companyTaxId = taxIdEl ? taxIdEl.value.trim() : "";
       var siteType = siteTypeEl ? siteTypeEl.value.trim() : "";
       var pipeSizeRef = pipeRefEl ? pipeRefEl.value.trim() : "";
+      var accessHeight = accessHeightEl ? accessHeightEl.value.trim() : "";
+      var hoseDistance = hoseDistEl ? hoseDistEl.value.trim() : "";
+      var waterSource = waterSrcEl ? waterSrcEl.value.trim() : "";
       var siteNotes = notesEl ? notesEl.value.trim() : "";
       var areaSlug = quoteForm.getAttribute("data-area-slug") || "";
       var checkedServices = Array.from(
         document.querySelectorAll('#service-check-group input[type="checkbox"]:checked')
+      ).map(function (el) {
+        return el.value;
+      });
+      var checkedSymptoms = Array.from(
+        document.querySelectorAll('#symptom-check-group input[type="checkbox"]:checked')
       ).map(function (el) {
         return el.value;
       });
@@ -1046,6 +1186,10 @@
         location: location,
         areaSlug: areaSlug,
         serviceTypes: checkedServices,
+        symptoms: checkedSymptoms,
+        accessHeight: accessHeight,
+        hoseDistance: hoseDistance,
+        waterSource: waterSource,
         pipeSizeRef: pipeSizeRef,
         contactName: contactName,
         contactEmail: contactEmail,
@@ -1060,16 +1204,18 @@
       var originalBtnText = submitBtn ? submitBtn.textContent : "立即送出報修／預約現勘";
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "正在傳送中...";
+        submitBtn.textContent = "正在準備上傳...";
       }
+      setUploadProgress(true, "正在連線雲端派工系統...", 5);
 
       var savedCloud = false;
       var sentEmail = false;
 
       try {
         try {
-          await saveOrderToSupabase(payload, function (progressMsg) {
-            if (submitBtn) submitBtn.textContent = progressMsg;
+          await saveOrderToSupabase(payload, function (progressMsg, pct) {
+            if (submitBtn && progressMsg) submitBtn.textContent = progressMsg;
+            setUploadProgress(true, progressMsg, pct !== null && pct !== undefined ? pct : 50);
           });
           savedCloud = true;
         } catch (_cloudErr) {
@@ -1130,6 +1276,9 @@
           "目前網路連線不穩暫時無法送出，請直接點擊撥打專線 0978-771-779 由專人立即為您安排。"
         );
       } finally {
+        setTimeout(function () {
+          setUploadProgress(false, "", 0);
+        }, 800);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnText;

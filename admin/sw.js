@@ -1,5 +1,5 @@
-/* 嵹基接單後台 PWA Service Worker（僅快取靜態介面殼層，絕不快取雲端 API 與客戶隱私圖影） */
-const CACHE_NAME = "jiangji-admin-shell-v1";
+/* 嵹基接單後台 PWA Service Worker v2（支援手機鎖屏 Web Push 推播響鈴與靜態介面快取） */
+const CACHE_NAME = "jiangji-admin-shell-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,8 @@ const SHELL_ASSETS = [
   "../assets/js/site-config.js",
   "../assets/js/admin.js",
   "../assets/img/favicon.svg",
-  "../assets/img/pwa-icon-192.png"
+  "../assets/img/pwa-icon-192.png",
+  "../assets/img/pwa-icon-512.png"
 ];
 
 self.addEventListener("install", function (event) {
@@ -41,12 +42,62 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+// 接收後端 Edge Function 發送之 Web Push（鎖屏跳出高優先級通知與震動）
+self.addEventListener("push", function (event) {
+  var data = {
+    title: "🚨 嵹基環保清潔工程新工單通知",
+    body: "有新客戶送出報修或師傅回報完工，請點開接單後台查看。",
+    tag: "jiangji-order",
+    url: "./"
+  };
+
+  if (event.data) {
+    try {
+      var parsed = event.data.json();
+      if (parsed && parsed.title) data = Object.assign(data, parsed);
+    } catch (_e) {
+      data.body = event.data.text() || data.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: "../assets/img/pwa-icon-192.png",
+      badge: "../assets/img/pwa-icon-192.png",
+      tag: data.tag || "jiangji-order",
+      renotify: true,
+      requireInteraction: true,
+      vibrate: [260, 120, 260, 120, 420],
+      data: { url: data.url || "./" }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var targetUrl = (event.notification.data && event.notification.data.url) || "./";
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (clientList) {
+      for (var i = 0; i < clientList.length; i++) {
+        var client = clientList[i];
+        if (client.url.indexOf("/admin/") !== -1 && "focus" in client) {
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
 
-  // 嚴禁快取 Supabase API、Auth 與簽章媒體網址
   if (url.hostname.indexOf("supabase.co") !== -1) {
     return;
   }

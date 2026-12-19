@@ -13,25 +13,55 @@
     phoneFormatted: "0978-771-779",
     lineUrl: "https://lin.ee/78j4KvY",
     lineId: "@155hormp",
+    specPdfPath: "assets/docs/jiangji-company-profile.pdf",
 
-    // Supabase 雲端資料庫與儲存空間（僅使用公開 Publishable Key，嚴格透過 Postgres RLS 保護資料）
+    // Supabase 雲端資料庫、儲存空間與 Edge Function
     supabaseUrl: "https://hvqtalqitgjpxikavmry.supabase.co",
     supabasePublishableKey: "sb_publishable_3YUhhsvBZ398YpKHGaJccA_1meTtDgH",
+    dispatchApiUrl: "https://hvqtalqitgjpxikavmry.supabase.co/functions/v1/dispatch-api",
+    vapidPublicKey:
+      "BMECN6P5yq3DM0nBAW2f19V1-Izjhu9hxNGR8IawW-3NEhX96K_hdoRFHRO02t6mQYwrW9eXbWENytEPLFhAhrs",
     orderMediaBucket: "order-media",
     portfolioMediaBucket: "portfolio-media",
     adminFallbackEmail: "admin@jiangji-eng.com",
 
-    // 自動背景信件通知備援（工單寫入 Supabase 後同步觸發背景通知信，絕不漏單）
+    // 自動背景信件通知備援
     formSubmitAjaxUrl: "https://formsubmit.co/ajax/love1981700305@gmail.com",
 
-    // 媒體上傳限制
+    // 媒體上傳限制（已升級至 50 MB 支援 iPhone 原況高畫質短片 + 斷線自動重試）
     maxPhotos: 3,
     maxPhotoEdgePx: 1280,
     photoJpegQuality: 0.82,
-    maxVideoBytes: 25 * 1024 * 1024, // 25 MB
-    maxVideoDurationSec: 20, // 建議 5~10 秒，寬容上限 20 秒
+    maxVideoBytes: 50 * 1024 * 1024, // 50 MB
+    maxVideoDurationSec: 30, // 建議 5~15 秒，寬容上限 30 秒
 
     noticeStorageKey: "jiangji_notice_dismissed_v2",
+
+    symptomOptions: [
+      "地排／馬桶冒氣泡咕嚕聲",
+      "樓上用水・一樓或低處反水",
+      "灌漿／裝潢後完全死堵",
+      "下大雨水溝／涵管倒灌積水",
+      "截油槽滿溢・油臭反味",
+      "深槽底泥一般抽水車抽不動"
+    ],
+
+    accessHeightOptions: [
+      "平面道路（無車高限制）",
+      "地下室／限高 2.1 米內",
+      "窄巷（車停巷口拉管）"
+    ],
+
+    hoseDistanceOptions: [
+      "15 米內（車可停旁邊）",
+      "15～50 米（中距離拉管）",
+      "50 米以上（長距離拉管）"
+    ],
+
+    waterSourceOptions: [
+      "現場有自來水",
+      "現場無水源"
+    ],
 
     pipeSizeOptions: [
       "約寶特瓶粗（2–3 吋支管）",
