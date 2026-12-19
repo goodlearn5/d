@@ -16,7 +16,7 @@
     // 自動通報通道優先順序：
     // 1) customAppsScriptUrl：填入部署 scripts/gmail-auto-mailer.gs 後的 Web App 網址，
     //    即可同時自動寄送 Gmail（含照片附件）＋推播 LINE 官方帳號（圖文同步）
-    customAppsScriptUrl: "",
+    customAppsScriptUrl: "https://script.google.com/macros/s/AKfycbwghRPML-5g30IQo4g97PuejZS6Esvfk3VU6dC_x83VieOH8CmiEDOUpcEupfh-EgHY/exec",
     // 2) web3formsAccessKey（選用備援：只寄 Email，支援附檔）
     web3formsAccessKey: "",
     // 3) 預設開箱即用：FormSubmit AJAX 自動寄送 Gmail（支援 multipart/form-data 附照片）
@@ -471,40 +471,45 @@
     const serviceText = data.serviceTypes.join("、");
 
     // 通道 1：Google Apps Script（同時自動寄送 Gmail 附照片 ＋ 推播 LINE 官方帳號圖文）
+    // 若 Apps Script 權限尚未設為「任何人」而導致失敗，將自動降級至 FormSubmit 確保不漏單
     if (SITE_CONFIG.customAppsScriptUrl) {
-      const response = await fetch(SITE_CONFIG.customAppsScriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          to: SITE_CONFIG.recipientEmail,
-          subject: subject,
-          timestamp: timestamp,
-          contactName: data.contactName,
-          contactPhone: data.contactPhone,
-          contactEmail: data.contactEmail || "未填寫",
-          location: data.location,
-          siteType: data.siteType,
-          serviceTypes: serviceText,
-          siteNotes: data.siteNotes || "無",
-          photos: data.photos.map(function (p, i) {
-            return {
-              name: "現場照片_" + (i + 1) + ".jpg",
-              mimeType: p.mimeType,
-              base64: p.base64
-            };
+      try {
+        const response = await fetch(SITE_CONFIG.customAppsScriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            to: SITE_CONFIG.recipientEmail,
+            subject: subject,
+            timestamp: timestamp,
+            contactName: data.contactName,
+            contactPhone: data.contactPhone,
+            contactEmail: data.contactEmail || "未填寫",
+            location: data.location,
+            siteType: data.siteType,
+            serviceTypes: serviceText,
+            siteNotes: data.siteNotes || "無",
+            photos: data.photos.map(function (p, i) {
+              return {
+                name: "現場照片_" + (i + 1) + ".jpg",
+                mimeType: p.mimeType,
+                base64: p.base64
+              };
+            })
           })
-        })
-      });
-      if (!response.ok) {
-        throw new Error("Apps Script HTTP " + response.status);
+        });
+        if (!response.ok) {
+          throw new Error("Apps Script HTTP " + response.status);
+        }
+        const resJson = await response.json().catch(function () {
+          return {};
+        });
+        if (resJson && resJson.ok === false) {
+          throw new Error(resJson.error || "Apps Script 處理失敗");
+        }
+        return { ok: true, lineSent: Boolean(resJson.lineSent) };
+      } catch (_gasErr) {
+        // 靜默降級至下方備援通道（FormSubmit Gmail 附檔）
       }
-      const resJson = await response.json().catch(function () {
-        return {};
-      });
-      if (resJson && resJson.ok === false) {
-        throw new Error(resJson.error || "Apps Script 處理失敗");
-      }
-      return { ok: true, lineSent: Boolean(resJson.lineSent) };
     }
 
     // 通道 2：Web3Forms（選用）
