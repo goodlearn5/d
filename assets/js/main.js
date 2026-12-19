@@ -1,7 +1,7 @@
 /**
  * 嵹基環保清潔工程官方網站互動腳本
  * 包含：行動版選單、Before/After 滑桿、無聲實測短片控制、核心工項 Tabs、
- *       一鍵複製、現場照片自動壓縮上傳（最多 3 張）、純背景自動通報（Gmail + LINE 官方帳號）
+ *       一鍵複製、現場照片自動壓縮上傳（最多 3 張）、純背景自動寄送 Gmail（含照片附件）
  */
 
 (function () {
@@ -13,13 +13,12 @@
     phoneRaw: "0978771779",
     phoneFormatted: "0978-771-779",
     recipientEmail: "love1981700305@gmail.com",
-    // 自動通報通道優先順序：
-    // 1) customAppsScriptUrl：填入部署 scripts/gmail-auto-mailer.gs 後的 Web App 網址，
-    //    即可同時自動寄送 Gmail（含照片附件）＋推播 LINE 官方帳號（圖文同步）
-    customAppsScriptUrl: "https://script.google.com/macros/s/AKfycbwghRPML-5g30IQo4g97PuejZS6Esvfk3VU6dC_x83VieOH8CmiEDOUpcEupfh-EgHY/exec",
-    // 2) web3formsAccessKey（選用備援：只寄 Email，支援附檔）
+    // 自動寄送 Gmail 通道優先順序：
+    // 1) customAppsScriptUrl（選用：若部署 scripts/gmail-auto-mailer.gs 後填入 Web App 網址）
+    customAppsScriptUrl: "",
+    // 2) web3formsAccessKey（選用備援：寄送 Email 含附檔）
     web3formsAccessKey: "",
-    // 3) 預設開箱即用：FormSubmit AJAX 自動寄送 Gmail（支援 multipart/form-data 附照片）
+    // 3) 預設開箱即用：FormSubmit AJAX 自動寄送 Gmail（支援 multipart/form-data 附現場照片）
     formSubmitAjaxUrl: "https://formsubmit.co/ajax/love1981700305@gmail.com",
     maxPhotos: 3,
     maxPhotoEdgePx: 1280,
@@ -415,7 +414,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 線上預約／現場勘查回報表單（純背景自動通報 Gmail ＋ LINE 官方帳號）
+     6. 線上預約／現場勘查回報表單（純背景自動寄送 Gmail 含現場照片附件）
      ------------------------------------------------------------------------ */
   const quoteForm = document.getElementById("quote-form");
   const submitBtn = document.getElementById("quote-submit-btn");
@@ -470,8 +469,7 @@
     const subject = buildEmailSubject(data);
     const serviceText = data.serviceTypes.join("、");
 
-    // 通道 1：Google Apps Script（同時自動寄送 Gmail 附照片 ＋ 推播 LINE 官方帳號圖文）
-    // 若 Apps Script 權限尚未設為「任何人」而導致失敗，將自動降級至 FormSubmit 確保不漏單
+    // 通道 1：Google Apps Script（選用：自動寄送 Gmail 附照片）
     if (SITE_CONFIG.customAppsScriptUrl) {
       try {
         const response = await fetch(SITE_CONFIG.customAppsScriptUrl, {
@@ -506,7 +504,7 @@
         if (resJson && resJson.ok === false) {
           throw new Error(resJson.error || "Apps Script 處理失敗");
         }
-        return { ok: true, lineSent: Boolean(resJson.lineSent) };
+        return { ok: true };
       } catch (_gasErr) {
         // 靜默降級至下方備援通道（FormSubmit Gmail 附檔）
       }
