@@ -1,6 +1,7 @@
 /**
  * 嵹基環保清潔工程官方網站互動腳本
- * 包含：行動版選單、Before/After 拖曳滑桿、核心工項 Tabs、一鍵複製、純背景自動寄信與合規提示
+ * 包含：行動版選單、Before/After 滑桿、無聲實測短片控制、核心工項 Tabs、
+ *       一鍵複製、現場照片自動壓縮上傳（最多 3 張）、純背景自動通報（Gmail + LINE 官方帳號）
  */
 
 (function () {
@@ -12,13 +13,17 @@
     phoneRaw: "0978771779",
     phoneFormatted: "0978-771-779",
     recipientEmail: "love1981700305@gmail.com",
-    // 自動發信通道優先順序：
-    // 1) customAppsScriptUrl（若部署 scripts/gmail-auto-mailer.gs 後填入 Web App 網址，全環境直寄 Gmail）
+    // 自動通報通道優先順序：
+    // 1) customAppsScriptUrl：填入部署 scripts/gmail-auto-mailer.gs 後的 Web App 網址，
+    //    即可同時自動寄送 Gmail（含照片附件）＋推播 LINE 官方帳號（圖文同步）
     customAppsScriptUrl: "",
-    // 2) web3formsAccessKey（若於 web3forms.com 取得免費 Access Key，支援 file:// 與正式網域背景直寄）
+    // 2) web3formsAccessKey（選用備援：只寄 Email，支援附檔）
     web3formsAccessKey: "",
-    // 3) 預設開箱即用：FormSubmit AJAX 自動寄送至 love1981700305@gmail.com
+    // 3) 預設開箱即用：FormSubmit AJAX 自動寄送 Gmail（支援 multipart/form-data 附照片）
     formSubmitAjaxUrl: "https://formsubmit.co/ajax/love1981700305@gmail.com",
+    maxPhotos: 3,
+    maxPhotoEdgePx: 1280,
+    photoJpegQuality: 0.8,
     noticeStorageKey: "jiangji_notice_dismissed_v1"
   };
 
@@ -212,7 +217,205 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. 線上預約／現場勘查需求單（純背景自動寄送至 love1981700305@gmail.com）
+     5. 現場照片選取／拖放與 Canvas 自動壓縮預覽（最多 3 張）
+     ------------------------------------------------------------------------ */
+  const photoDropzone = document.getElementById("photo-dropzone");
+  const photoInput = document.getElementById("site-photos");
+  const photoPreviewList = document.getElementById("photo-preview-list");
+  const photoStatus = document.getElementById("photo-upload-status");
+  let selectedPhotos = [];
+
+  function setPhotoStatus(msg) {
+    if (!photoStatus) return;
+    if (!msg) {
+      photoStatus.textContent = "";
+      photoStatus.hidden = true;
+    } else {
+      photoStatus.textContent = msg;
+      photoStatus.hidden = false;
+    }
+  }
+
+  function compressImageFile(file, indexLabel) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onerror = function () {
+        reject(new Error("讀取圖片失敗"));
+      };
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onerror = function () {
+          reject(new Error("不支援的圖片格式（建議上傳 JPG / PNG / WebP）"));
+        };
+        img.onload = function () {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          const maxEdge = SITE_CONFIG.maxPhotoEdgePx;
+          if (w > maxEdge || h > maxEdge) {
+            if (w >= h) {
+              h = Math.round((h * maxEdge) / w);
+              w = maxEdge;
+            } else {
+              w = Math.round((w * maxEdge) / h);
+              h = maxEdge;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", SITE_CONFIG.photoJpegQuality);
+          const base64 = dataUrl.split(",")[1] || "";
+          canvas.toBlob(
+            function (blob) {
+              if (!blob) {
+                reject(new Error("圖片壓縮失敗"));
+                return;
+              }
+              const safeName = "現場照片_" + indexLabel + ".jpg";
+              const compressedFile = new File([blob], safeName, { type: "image/jpeg" });
+              resolve({
+                name: safeName,
+                mimeType: "image/jpeg",
+                sizeKb: Math.max(1, Math.round(blob.size / 1024)),
+                dataUrl: dataUrl,
+                base64: base64,
+                file: compressedFile
+              });
+            },
+            "image/jpeg",
+            SITE_CONFIG.photoJpegQuality
+          );
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPhotoPreviews() {
+    if (!photoPreviewList) return;
+    photoPreviewList.innerHTML = "";
+
+    if (!selectedPhotos.length) {
+      photoPreviewList.hidden = true;
+      setPhotoStatus("");
+      return;
+    }
+
+    photoPreviewList.hidden = false;
+    selectedPhotos.forEach(function (item, idx) {
+      const wrap = document.createElement("div");
+      wrap.className = "photo-thumb";
+
+      const img = document.createElement("img");
+      img.src = item.dataUrl;
+      img.alt = "現場照片預覽 " + (idx + 1);
+
+      const sizeTag = document.createElement("span");
+      sizeTag.className = "photo-thumb__size";
+      sizeTag.textContent = item.sizeKb + " KB";
+
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "photo-thumb__remove";
+      rmBtn.textContent = "×";
+      rmBtn.setAttribute("aria-label", "移除第 " + (idx + 1) + " 張照片");
+      rmBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        selectedPhotos.splice(idx, 1);
+        renderPhotoPreviews();
+      });
+
+      wrap.appendChild(img);
+      wrap.appendChild(sizeTag);
+      wrap.appendChild(rmBtn);
+      photoPreviewList.appendChild(wrap);
+    });
+
+    const totalKb = selectedPhotos.reduce(function (sum, p) {
+      return sum + p.sizeKb;
+    }, 0);
+    setPhotoStatus(
+      "已準備 " +
+        selectedPhotos.length +
+        " / " +
+        SITE_CONFIG.maxPhotos +
+        " 張照片（自動壓縮後總計約 " +
+        totalKb +
+        " KB）"
+    );
+  }
+
+  async function handleIncomingFiles(fileList) {
+    if (!fileList || !fileList.length) return;
+    const remaining = SITE_CONFIG.maxPhotos - selectedPhotos.length;
+    if (remaining <= 0) {
+      setPhotoStatus("最多可上傳 " + SITE_CONFIG.maxPhotos + " 張現場照片，請先移除舊照片再選取。");
+      return;
+    }
+
+    const incoming = Array.from(fileList)
+      .filter(function (f) {
+        return f && f.type && f.type.startsWith("image/");
+      })
+      .slice(0, remaining);
+
+    if (!incoming.length) {
+      setPhotoStatus("請選擇圖片檔案（JPG、PNG、HEIC/WebP）。");
+      return;
+    }
+
+    setPhotoStatus("正在最佳化壓縮照片...");
+    for (let i = 0; i < incoming.length; i++) {
+      try {
+        const compressed = await compressImageFile(
+          incoming[i],
+          String(selectedPhotos.length + 1)
+        );
+        selectedPhotos.push(compressed);
+      } catch (err) {
+        setPhotoStatus(err.message || "部分照片無法處理，請改選 JPG 或 PNG。");
+      }
+    }
+    renderPhotoPreviews();
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener("change", function () {
+      handleIncomingFiles(photoInput.files);
+      photoInput.value = "";
+    });
+  }
+
+  if (photoDropzone) {
+    ["dragenter", "dragover"].forEach(function (evName) {
+      photoDropzone.addEventListener(evName, function (e) {
+        e.preventDefault();
+        photoDropzone.classList.add("is-dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (evName) {
+      photoDropzone.addEventListener(evName, function (e) {
+        e.preventDefault();
+        photoDropzone.classList.remove("is-dragover");
+      });
+    });
+    photoDropzone.addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleIncomingFiles(e.dataTransfer.files);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. 線上預約／現場勘查回報表單（純背景自動通報 Gmail ＋ LINE 官方帳號）
      ------------------------------------------------------------------------ */
   const quoteForm = document.getElementById("quote-form");
   const submitBtn = document.getElementById("quote-submit-btn");
@@ -250,22 +453,24 @@
   }
 
   function buildEmailSubject(data) {
+    const photoBadge = data.photos.length ? " [附" + data.photos.length + "張照]" : "";
     return (
-      "【嵹基官網現勘預約】" +
+      "【嵹基官網現勘回報】" +
       data.location +
       "｜" +
       data.serviceTypes.join("、") +
       "（" +
       data.contactName +
-      "）"
+      "）" +
+      photoBadge
     );
   }
 
-  async function sendEmailAutomatically(data, timestamp) {
+  async function sendReportAutomatically(data, timestamp) {
     const subject = buildEmailSubject(data);
     const serviceText = data.serviceTypes.join("、");
 
-    // 通道 1：自建 Google Apps Script Web App（全環境含 file:// 皆可背景直寄 Gmail）
+    // 通道 1：Google Apps Script（同時自動寄送 Gmail 附照片 ＋ 推播 LINE 官方帳號圖文）
     if (SITE_CONFIG.customAppsScriptUrl) {
       const response = await fetch(SITE_CONFIG.customAppsScriptUrl, {
         method: "POST",
@@ -280,24 +485,35 @@
           location: data.location,
           siteType: data.siteType,
           serviceTypes: serviceText,
-          siteNotes: data.siteNotes || "無"
+          siteNotes: data.siteNotes || "無",
+          photos: data.photos.map(function (p, i) {
+            return {
+              name: "現場照片_" + (i + 1) + ".jpg",
+              mimeType: p.mimeType,
+              base64: p.base64
+            };
+          })
         })
       });
       if (!response.ok) {
         throw new Error("Apps Script HTTP " + response.status);
       }
-      return { ok: true };
+      const resJson = await response.json().catch(function () {
+        return {};
+      });
+      if (resJson && resJson.ok === false) {
+        throw new Error(resJson.error || "Apps Script 處理失敗");
+      }
+      return { ok: true, lineSent: Boolean(resJson.lineSent) };
     }
 
-    // 通道 2：Web3Forms（支援 file:// 與任意靜態主機背景直寄）
+    // 通道 2：Web3Forms（選用）
     if (SITE_CONFIG.web3formsAccessKey) {
       const w3Data = new FormData();
       w3Data.append("access_key", SITE_CONFIG.web3formsAccessKey);
       w3Data.append("subject", subject);
       w3Data.append("from_name", SITE_CONFIG.companyName + "官網表單");
-      if (data.contactEmail) {
-        w3Data.append("replyto", data.contactEmail);
-      }
+      if (data.contactEmail) w3Data.append("replyto", data.contactEmail);
       w3Data.append("送出時間", timestamp);
       w3Data.append("聯絡人／單位", data.contactName);
       w3Data.append("聯絡電話", data.contactPhone);
@@ -306,6 +522,9 @@
       w3Data.append("施作場域", data.siteType);
       w3Data.append("需求工項", serviceText);
       w3Data.append("現場狀況補充", data.siteNotes || "無");
+      data.photos.forEach(function (p, idx) {
+        w3Data.append("attachment_" + (idx + 1), p.file, p.name);
+      });
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -320,7 +539,7 @@
       throw new Error(resultJson.message || "Web3Forms HTTP " + response.status);
     }
 
-    // 通道 3：預設 FormSubmit AJAX（支援 http:// / https://）
+    // 通道 3：預設 FormSubmit AJAX（multipart/form-data 自動附帶現場照片寄至 Gmail）
     const isHttpEnv =
       window.location.protocol === "http:" || window.location.protocol === "https:";
     if (!isHttpEnv) {
@@ -342,7 +561,13 @@
     formData.append("施作地區", data.location);
     formData.append("施作場域", data.siteType);
     formData.append("需求工項", serviceText);
+    formData.append("上傳照片張數", data.photos.length + " 張");
     formData.append("現場狀況補充", data.siteNotes || "無");
+
+    // 不手動設定 Content-Type，交由瀏覽器自動帶入 multipart/form-data boundary
+    data.photos.forEach(function (p, idx) {
+      formData.append("attachment_" + (idx + 1), p.file, "現場照片_" + (idx + 1) + ".jpg");
+    });
 
     const response = await fetch(SITE_CONFIG.formSubmitAjaxUrl, {
       method: "POST",
@@ -445,24 +670,36 @@
         contactName: contactName,
         contactPhone: contactPhone,
         contactEmail: contactEmail,
-        siteNotes: siteNotes
+        siteNotes: siteNotes,
+        photos: selectedPhotos.slice()
       };
 
       const timestamp = buildTimestamp();
       const originalBtnText = submitBtn ? submitBtn.textContent : "立即送出預約單";
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "正在自動傳送...";
+        submitBtn.textContent = payload.photos.length
+          ? "正在自動傳送資料與現場照片..."
+          : "正在自動傳送...";
       }
 
       try {
-        const outcome = await sendEmailAutomatically(payload, timestamp);
+        const outcome = await sendReportAutomatically(payload, timestamp);
         if (outcome.ok) {
+          const uploadedCount = payload.photos.length;
           quoteForm.reset();
-          if (resultTitle) resultTitle.textContent = "預約單已成功送出！";
+          selectedPhotos = [];
+          renderPhotoPreviews();
+
+          if (resultTitle) resultTitle.textContent = "回報單已成功送出！";
           if (resultDesc) {
+            const photoNote = uploadedCount
+              ? "（含 " + uploadedCount + " 張現場照片）"
+              : "";
             resultDesc.innerHTML =
-              '系統已自動將您的現勘需求寄送至本工程行，專人將儘速與您電話聯繫；如有緊急搶修需求，歡迎直接致電 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a>。';
+              "系統已自動將您的現勘回報" +
+              photoNote +
+              '通報至本工程行，專人將儘速與您電話聯繫；如有緊急搶修需求，歡迎直接致電 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a>。';
           }
           if (resultPanel) {
             resultPanel.hidden = false;
@@ -470,7 +707,7 @@
           }
         } else if (outcome.reason === "file_protocol") {
           showFormError(
-            "無法於本機直接雙擊檔案（file://）狀態下自動寄信：請透過網站伺服器（http://localhost 或正式網址）開啟本頁，或設定 Google Apps Script／Web3Forms 端點即可全自動寄送。"
+            "無法於本機直接雙擊檔案（file://）狀態下自動寄信：請透過網站伺服器（http://localhost 或正式網址）開啟本頁，或設定 Google Apps Script 端點即可全自動寄送。"
           );
         } else if (outcome.reason === "activation_pending") {
           showFormError(
@@ -491,7 +728,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 底部合規告知條
+     7. 底部合規告知條
      ------------------------------------------------------------------------ */
   const noticeBanner = document.getElementById("notice-banner");
   const noticeDismissBtn = document.getElementById("notice-dismiss-btn");

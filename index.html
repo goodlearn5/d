@@ -1586,6 +1586,29 @@
                   </div>
 
                   <div class="form-field form-field--full">
+                    <label class="form-field__label" for="site-photos">
+                      上傳現場照片（選填，最多 3 張｜手機可現場拍照或從相簿選取）
+                    </label>
+                    <div class="photo-upload" id="photo-dropzone">
+                      <input
+                        class="photo-upload__input"
+                        type="file"
+                        id="site-photos"
+                        name="sitePhotos"
+                        accept="image/*"
+                        multiple
+                        aria-describedby="photo-upload-hint"
+                      />
+                      <span class="photo-upload__title">點擊拍照／選擇照片，或直接拖曳圖片至此</span>
+                      <span class="photo-upload__hint" id="photo-upload-hint">
+                        支援 JPG / PNG / WebP，最多 3 張；系統會自動壓縮縮圖加速回報
+                      </span>
+                    </div>
+                    <p class="photo-upload__status" id="photo-upload-status" hidden></p>
+                    <div class="photo-preview-grid" id="photo-preview-list" hidden aria-live="polite"></div>
+                  </div>
+
+                  <div class="form-field form-field--full">
                     <div class="form-consent">
                       <input type="checkbox" id="privacy-consent" name="privacyConsent" required />
                       <label for="privacy-consent">
