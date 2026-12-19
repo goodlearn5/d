@@ -11,6 +11,8 @@
     taxId: "61536769",
     phoneRaw: "0978771779",
     phoneFormatted: "0978-771-779",
+    lineUrl: "https://lin.ee/78j4KvY",
+    lineId: "@155hormp",
 
     // Supabase 雲端資料庫與儲存空間（僅使用公開 Publishable Key，嚴格透過 Postgres RLS 保護資料）
     supabaseUrl: "https://hvqtalqitgjpxikavmry.supabase.co",

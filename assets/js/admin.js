@@ -472,9 +472,14 @@
           '" />' +
           "    </div>" +
           '    <div class="order-foot-actions">' +
-          '      <button type="button" class="mini-btn mini-btn--danger" data-delete-order="' +
+          '      <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '        <button type="button" class="mini-btn mini-btn--danger" data-delete-order="' +
           escapeHtml(o.id) +
-          '">刪除此單</button>' +
+          '">刪除</button>' +
+          '        <button type="button" class="mini-btn" style="border-color:#06c755;color:#047857;background:#ecfdf5;" data-share-order="' +
+          escapeHtml(o.id) +
+          '">轉傳師傅 LINE</button>' +
+          "      </div>" +
           '      <button type="button" class="adm-btn adm-btn--primary" style="min-height:42px;padding:8px 16px;font-size:14.5px;" data-save-memo="' +
           escapeHtml(o.id) +
           '">儲存金額與備註</button>' +
@@ -567,6 +572,40 @@
             item.admin_memo = memoVal;
           }
           showOrdersFeedback("已儲存報價金額與師傅備註！");
+        }
+        return;
+      }
+
+      var shareBtn = e.target.closest("[data-share-order]");
+      if (shareBtn) {
+        var sId = shareBtn.getAttribute("data-share-order");
+        var sOrder = allOrders.find(function (x) {
+          return x.id === sId;
+        });
+        if (!sOrder) return;
+        var shareLines = [
+          "【嵹基派工單】" + sOrder.location,
+          "電話：" + sOrder.contact_phone,
+          "工項：" + (sOrder.service_types || []).join("、")
+        ];
+        if (sOrder.contact_name) shareLines.push("聯絡人：" + sOrder.contact_name);
+        if (sOrder.pipe_size_ref) shareLines.push("規模：" + sOrder.pipe_size_ref);
+        if (sOrder.site_notes) shareLines.push("客戶描述：" + sOrder.site_notes);
+        if (sOrder.admin_memo) shareLines.push("師傅備註：" + sOrder.admin_memo);
+        if (Array.isArray(sOrder.photo_paths) && sOrder.photo_paths.length) {
+          sOrder.photo_paths.forEach(function (p, i) {
+            if (signedUrlMap[p]) shareLines.push("現場照" + (i + 1) + "：" + signedUrlMap[p]);
+          });
+        }
+        if (sOrder.video_path && signedUrlMap[sOrder.video_path]) {
+          shareLines.push("現場短片：" + signedUrlMap[sOrder.video_path]);
+        }
+        var shareText = shareLines.join("\n");
+        if (navigator.share) {
+          navigator.share({ title: "嵹基派工單", text: shareText }).catch(function () {});
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareText);
+          showOrdersFeedback("已複製派工摘要（含照片短片連結），可直接貼到師傅 LINE 群組！");
         }
         return;
       }

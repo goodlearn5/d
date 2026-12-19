@@ -1113,10 +1113,13 @@
 
         if (resultTitle) resultTitle.textContent = "報修／現勘單已建檔成功！";
         if (resultDesc) {
+          var lineHref = escapeHtml(CFG.lineUrl || "https://lin.ee/78j4KvY");
           resultDesc.innerHTML =
             "您的需求" +
             escapeHtml(mediaNote) +
-            '已即時寫入嵹基派工系統並自動通報工程團隊，師傅將儘速回電聯繫；如遇緊急冒水死堵，可直接撥打 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a>。';
+            '已即時寫入嵹基派工系統並自動通報工程團隊，師傅將儘速回電聯繫；急件亦可直撥 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a> 或 <a href="' +
+            lineHref +
+            '" target="_blank" rel="noopener noreferrer" style="color:#059669;font-weight:800;">點此加 LINE 官方帳號對話</a>。';
         }
         if (resultPanel) {
           resultPanel.hidden = false;

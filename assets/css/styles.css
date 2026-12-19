@@ -29,6 +29,8 @@
   --text-on-dark-muted: #cbd5e1;
 
   --emerald: #059669;
+  --line-green: #06c755;
+  --line-green-hover: #05b04a;
   --danger: #dc2626;
   --gold: #f59e0b;
   --border-subtle: #e2e8f0;
@@ -338,6 +340,25 @@ textarea {
 .btn--outline-light:hover {
   background-color: rgba(255, 255, 255, 0.18);
   border-color: var(--white);
+}
+
+.btn--line {
+  background-color: var(--line-green);
+  border-color: var(--line-green);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(6, 199, 85, 0.28);
+}
+
+.btn--line:hover {
+  background-color: var(--line-green-hover);
+  border-color: var(--line-green-hover);
+  color: var(--white);
+}
+
+.btn__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1394,6 +1415,54 @@ textarea {
   color: var(--text-on-dark-muted);
 }
 
+.line-spotlight {
+  background: linear-gradient(135deg, rgba(6, 199, 85, 0.16) 0%, rgba(7, 49, 84, 0.95) 100%);
+  border: 1.5px solid rgba(6, 199, 85, 0.52);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line-spotlight__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.line-spotlight__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(6, 199, 85, 0.2);
+  color: #4ade80;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.line-spotlight__id {
+  font-size: 13px;
+  color: var(--text-on-dark-muted);
+}
+
+.line-spotlight h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.line-spotlight p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-on-dark-muted);
+}
+
 .reg-card {
   background-color: var(--navy-surface);
   border: 1px solid var(--navy-border);
@@ -2224,6 +2293,10 @@ textarea.form-control {
   background: var(--navy);
 }
 
+.floating-cta__item--line .floating-cta__circle {
+  background: var(--line-green);
+}
+
 /* ==========================================================================
    SEO 地區子頁與法遵頁面相容元件
    ========================================================================== */
@@ -2545,7 +2618,7 @@ textarea.form-control {
     bottom: 0;
     z-index: 120;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     background-color: var(--navy);
     box-shadow: 0 -4px 16px rgba(0, 34, 61, 0.24);
   }
@@ -2554,22 +2627,27 @@ textarea.form-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 15px 10px;
-    font-size: 15px;
-    font-weight: 700;
+    gap: 6px;
+    padding: 14px 6px;
+    font-size: 14px;
+    font-weight: 800;
     text-decoration: none;
     color: var(--white);
+    white-space: nowrap;
   }
 
   .mobile-sticky-bar a svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     flex-shrink: 0;
   }
 
-  .mobile-sticky-bar a:first-child {
+  .mobile-sticky-bar a:nth-child(1) {
     background-color: var(--primary);
+  }
+
+  .mobile-sticky-bar a.mobile-sticky-bar__line {
+    background-color: var(--line-green);
   }
 
   .mobile-sticky-bar a:last-child {
