@@ -33,10 +33,10 @@
         </a>
 
         <nav class="main-nav" aria-label="主導覽選單">
-          <a href="index.html#work">施作前後對比</a>
-          <a href="index.html#services">核心服務</a>
-          <a href="index.html#about">18米深抽工法</a>
-          <a href="index.html#contact">現勘預約</a>
+          <a href="index.html#work">真實實績與對比</a>
+          <a href="index.html#services">6 大工程工法</a>
+          <a href="areas/index.html">嘉南高 18 區</a>
+          <a href="index.html#contact">傳圖影報修</a>
           <a href="terms.html">網站使用條款</a>
         </nav>
 
@@ -103,7 +103,7 @@
                 <strong>個人資料之類別：</strong>
                 <ul>
                   <li><span class="mono">C001</span> 辨識個人者：聯絡人姓名或稱謂、聯絡電話／手機號碼、電子郵件信箱（選填）、所屬公司／社區／機關名稱及統一編號（需開立報帳憑證時）。</li>
-                  <li><span class="mono">C011 / C038</span> 現場施作條件資訊：施作縣市鄉鎮或地址、工程需求項目、管線／溝渠／深槽現場狀況描述及使用者主動上傳之現場環境照片（選填，最多 3 張）。</li>
+                  <li><span class="mono">C011 / C038</span> 現場施作條件資訊：施作縣市鄉鎮或地址、工程需求項目、管徑／深槽現場狀況描述，以及使用者主動上傳之現場環境照片（含手指畫圈標註，最多 3 張）與 5～15 秒現場排水／反水短片（選填）。</li>
                 </ul>
               </li>
               <li>
@@ -140,7 +140,7 @@
             <h2>三、線上需求單資料傳輸與本機儲存（LocalStorage）說明</h2>
             <ul>
               <li>
-                <strong>線上現勘回報表單與現場照片傳輸機制：</strong>當您於本網站填妥現勘回報表單（含選填上傳之現場照片）並勾選同意本聲明後送出時，系統將透過 HTTPS 加密連線自動傳送通知至本工程行業務電子信箱，僅供專人受理勘查、評估機具配置與報價聯繫使用，不會寫入任何跨站廣告追蹤資料庫。
+                <strong>線上報修工單與現場照片／短片加密權限儲存機制：</strong>當您於本網站填妥報修表單（含選填上傳之標註照片與排水短片）並勾選同意本聲明後送出時，資料將透過 HTTPS TLS 加密連線寫入具資料庫列級存取控制（Row-Level Security）之雲端派工系統與私密儲存桶（外部訪客無法讀取或檢視任何客戶工單與圖影，僅限經身分驗證之本工程行派工管理人員透過時效簽章網址檢視評估），並同步發送業務通知信，不會寫入任何跨站廣告追蹤資料庫。
               </li>
               <li>
                 <strong>必要功能性儲存：</strong>本網站僅使用瀏覽器本機儲存（<span class="mono">localStorage</span>）紀錄您是否已關閉底部合規提示橫幅，不使用廣告追蹤型、跨站行為側寫或第三方行銷 Cookie。
@@ -168,6 +168,7 @@
       </div>
     </footer>
 
+    <script src="assets/js/site-config.js" defer></script>
     <script src="assets/js/main.js" defer></script>
   </body>
 </html>

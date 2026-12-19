@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>嵹基接單與實績小後台</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#00223D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="嵹基接單" />
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="apple-touch-icon" href="../assets/img/pwa-icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+  </head>
+
+  <body>
+    <header class="adm-header">
+      <div class="adm-header__inner">
+        <div class="adm-brand">
+          <img src="../assets/img/favicon.svg" alt="" width="34" height="34" />
+          <div>
+            <div class="adm-brand__title">嵹基接單與實績後台</div>
+            <div class="adm-brand__sub">零漏單雲端庫 · 手機直發官網實績</div>
+          </div>
+        </div>
+        <div class="adm-header__actions">
+          <a class="adm-site-link" href="../index.html" target="_blank" rel="noopener">看官網</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <!-- 1. 登入畫面 -->
+      <section class="login-card" id="login-view" hidden>
+        <h1>管理員登入</h1>
+        <p>首次登入後手機會自動記住登入狀態；建議點選瀏覽器「加入主畫面」當作接單 App 使用。</p>
+
+        <div class="adm-alert adm-alert--error" id="login-error" hidden role="alert"></div>
+
+        <form id="login-form">
+          <div class="adm-field">
+            <label for="login-account">管理帳號（輸入公司電話 0978771779 即可）</label>
+            <input
+              class="adm-input mono"
+              id="login-account"
+              type="text"
+              autocomplete="username"
+              placeholder="0978771779"
+              value="0978771779"
+              required
+            />
+          </div>
+
+          <div class="adm-field">
+            <label for="login-password">後台密碼</label>
+            <div class="pwd-wrap">
+              <input
+                class="adm-input mono"
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="請輸入管理密碼"
+                required
+              />
+              <button type="button" class="pwd-toggle-btn" id="toggle-pwd-btn">顯示</button>
+            </div>
+          </div>
+
+          <button type="submit" class="adm-btn adm-btn--primary adm-btn--full" id="login-submit-btn">
+            登入接單後台
+          </button>
+        </form>
+      </section>
+
+      <!-- 2. 已登入主系統 -->
+      <div id="app-view" hidden>
+        <!-- 分頁 A：接單看板 -->
+        <section id="tab-orders">
+          <div class="orders-toolbar">
+            <div class="status-pills" role="group" aria-label="工單狀態篩選">
+              <button type="button" class="status-pill-btn is-active" data-status-filter="all">
+                全部
+              </button>
+              <button type="button" class="status-pill-btn" data-status-filter="pending">
+                待回電 <span id="pending-pill-count"></span>
+              </button>
+              <button type="button" class="status-pill-btn" data-status-filter="scheduled">
+                已約現勘
+              </button>
+              <button type="button" class="status-pill-btn" data-status-filter="completed">
+                已完工
+              </button>
+            </div>
+
+            <div class="search-row">
+              <input
+                type="search"
+                class="adm-input"
+                id="order-search-input"
+                placeholder="搜尋電話、地區、統編或備註..."
+              />
+              <button type="button" class="adm-btn adm-btn--outline" id="refresh-orders-btn">
+                重整
+              </button>
+            </div>
+          </div>
+
+          <div id="orders-feedback" class="adm-alert adm-alert--ok" hidden></div>
+          <div class="order-list" id="orders-list" aria-live="polite"></div>
+        </section>
+
+        <!-- 分頁 B：10 秒發工地實績 -->
+        <section id="tab-portfolio" hidden>
+          <div class="panel-card">
+            <h2>10 秒發布真實工地實績</h2>
+            <p class="panel-card__desc">
+              完工現場拍一張照、選地區與工項按下發布，官網「首頁」與「對應的地區專頁」會立即自動更新！若同時選「施作前＋完工後」兩張照片，官網會自動變成可左右拖曳的對比滑桿。
+            </p>
+
+            <div id="pub-alert" class="adm-alert" hidden role="alert"></div>
+
+            <form id="publish-case-form">
+              <div class="adm-field">
+                <label for="case-area-select">1. 施作行政區／工業區 *</label>
+                <select class="adm-input" id="case-area-select" required></select>
+              </div>
+
+              <div class="adm-field">
+                <label>2. 施作工項 *</label>
+                <div class="service-radio-grid" id="case-service-radios"></div>
+              </div>
+
+              <div class="adm-field">
+                <label>3. 現場照片（完工照必填；施作前照選填）*</label>
+                <div class="pub-photo-grid">
+                  <div class="pub-upload-box" id="after-upload-box">
+                    <input type="file" id="case-after-file" accept="image/*" required />
+                    <div id="after-upload-placeholder">
+                      <strong>＋ 拍／選「完工照片」（必填）</strong>
+                      <div style="font-size: 12.5px; color: #475569; margin-top: 4px;">
+                        自動壓縮加速上傳
+                      </div>
+                    </div>
+                    <img id="after-preview-img" alt="完工照預覽" hidden />
+                  </div>
+
+                  <div class="pub-upload-box" id="before-upload-box">
+                    <input type="file" id="case-before-file" accept="image/*" />
+                    <div id="before-upload-placeholder">
+                      <strong>＋ 拍／選「施作前照片」（選填）</strong>
+                      <div style="font-size: 12.5px; color: #475569; margin-top: 4px;">
+                        有傳就會自動做前後拖曳對比
+                      </div>
+                    </div>
+                    <img id="before-preview-img" alt="施作前預覽" hidden />
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-field">
+                <label for="case-title">4. 一句話實績標題 *</label>
+                <button type="button" class="auto-title-btn" id="auto-fill-title-btn">
+                  懶得打字？點此自動帶入標題
+                </button>
+                <input
+                  class="adm-input"
+                  id="case-title"
+                  type="text"
+                  maxlength="100"
+                  placeholder="例：廠區雨水涵管高壓水刀清疏與人孔真空抽泥"
+                  required
+                />
+              </div>
+
+              <div class="adm-field">
+                <label for="case-summary">補充說明（選填，1～2 句即可）</label>
+                <textarea
+                  class="adm-input"
+                  id="case-summary"
+                  maxlength="300"
+                  placeholder="例：分段沖散底部硬砂並同步抽吸回收，當日試水恢復暢通。"
+                ></textarea>
+              </div>
+
+              <div class="adm-field">
+                <label for="case-date">施作日期</label>
+                <input class="adm-input mono" id="case-date" type="date" required />
+              </div>
+
+              <button type="submit" class="adm-btn adm-btn--primary adm-btn--full" id="pub-submit-btn">
+                立即發布上官網（首頁＋地區頁同步）
+              </button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2>官網目前已公開的實績</h2>
+            <p class="panel-card__desc">可隨時隱藏或刪除舊實績。</p>
+            <div class="case-admin-list" id="case-admin-list"></div>
+          </div>
+        </section>
+
+        <!-- 分頁 C：安裝至手機桌面與密碼設定 -->
+        <section id="tab-settings" hidden>
+          <div class="panel-card">
+            <h2>把後台放到手機桌面（像 App 一樣點開即用）</h2>
+            <p class="panel-card__desc">
+              安裝後免開網址，點桌面「嵹基接單」圖示就能直接看新工單、看客戶短片並一鍵回撥。
+            </p>
+            <button
+              type="button"
+              class="adm-btn adm-btn--emerald adm-btn--full"
+              id="pwa-install-btn"
+              hidden
+              style="margin-bottom: 14px;"
+            >
+              點此一鍵安裝到手機桌面
+            </button>
+            <div class="order-meta-box" style="margin-bottom: 0;">
+              <div><strong>iPhone (Safari)：</strong>點選螢幕下方「分享」圖示 → 往下滑點選「加入主畫面」。</div>
+              <div><strong>Android (Chrome)：</strong>點選右上角「⋮」選單 → 點選「加到主畫面」或「安裝應用程式」。</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h2>修改後台登入密碼</h2>
+            <div id="pwd-change-alert" class="adm-alert" hidden></div>
+            <form id="change-pwd-form">
+              <div class="adm-field">
+                <label for="new-password">輸入新密碼（至少 8 碼）</label>
+                <input
+                  class="adm-input mono"
+                  id="new-password"
+                  type="text"
+                  minlength="8"
+                  placeholder="請輸入好記的新密碼"
+                  required
+                />
+              </div>
+              <button type="submit" class="adm-btn adm-btn--primary adm-btn--full" id="save-pwd-btn">
+                更新密碼
+              </button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <button type="button" class="adm-btn adm-btn--danger adm-btn--full" id="logout-btn">
+              登出此台手機
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 底部大拇指切換列 -->
+    <nav class="adm-tabbar" id="adm-tabbar" hidden aria-label="後台功能切換">
+      <button type="button" class="adm-tab-btn is-active" data-adm-tab="tab-orders">
+        <span>
+          接單看板
+          <span class="adm-tab-badge" id="nav-pending-badge" hidden>0</span>
+        </span>
+      </button>
+      <button type="button" class="adm-tab-btn" data-adm-tab="tab-portfolio">
+        <span>＋10秒發實績</span>
+      </button>
+      <button type="button" class="adm-tab-btn" data-adm-tab="tab-settings">
+        <span>桌面安裝／密碼</span>
+      </button>
+    </nav>
+
+    <!-- 照片全螢幕放大檢視 -->
+    <div class="img-lightbox" id="img-lightbox" hidden role="dialog" aria-modal="true">
+      <img id="img-lightbox-target" src="" alt="現場標註照片放大檢視" />
+      <button type="button" class="img-lightbox__close" id="img-lightbox-close">關閉放大檢視</button>
+    </div>
+
+    <script src="../assets/js/vendor/supabase.min.js"></script>
+    <script src="../assets/js/site-config.js"></script>
+    <script src="../assets/js/admin.js"></script>
+  </body>
+</html>

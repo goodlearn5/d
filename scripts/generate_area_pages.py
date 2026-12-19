@@ -401,55 +401,82 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def render_video_pair():
-    """在在地 SEO 專頁中嵌入 2 支最具衝擊力的無聲循環實測短片"""
-    return """
-          <div class="video-proof-grid video-proof-grid--two" style="margin-bottom: 0;">
-            <article class="video-card">
-              <div class="video-card__frame">
-                <video
-                  class="video-card__media"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="../assets/img/ba-pipe-before.jpg"
-                >
-                  <source src="../assets/video/demo-cement-cut.mp4" type="video/mp4" />
-                </video>
-                <span class="video-card__badge"><span class="video-card__dot"></span>工序實況循環</span>
-                <button type="button" class="video-card__toggle" aria-pressed="true">暫停</button>
+def render_area_portfolio_and_ba(area):
+    """在 18 個地區頁嵌入雲端即時完工實績牆（由阿姨手機 10 秒發布自動餵養）與前後對比滑桿"""
+    return f"""
+          <div class="live-portfolio-wrap" style="margin-bottom: 36px;">
+            <div class="live-portfolio-head">
+              <div class="live-portfolio-head__title">
+                <h3>{esc(area['short_name'])}與周邊近期完工實拍</h3>
+                <span class="live-dot-badge">工地實拍同步</span>
               </div>
-              <div class="video-card__body">
-                <h3 class="video-card__title">水刀削碎水泥塊・不傷 PVC 管壁</h3>
-                <p class="video-card__sub">免敲地坪・旋轉水刀定向破碎實況</p>
-                <p class="video-card__steps">① 凝固水泥封管 → ② 旋轉水刀進管銑削 → ③ 碎砂反沖排出 → ④ 管壁完好無傷</p>
-              </div>
-            </article>
+              <span id="area-live-portfolio-note" style="font-size:13.5px;color:#475569;">
+                由工程車現場完工直接拍照上傳之近期工地實績
+              </span>
+            </div>
 
-            <article class="video-card">
-              <div class="video-card__frame">
-                <video
-                  class="video-card__media"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="../assets/img/service-deep18m.jpg"
-                >
-                  <source src="../assets/video/demo-deep18m-sludge.mp4" type="video/mp4" />
-                </video>
-                <span class="video-card__badge"><span class="video-card__dot"></span>工序實況循環</span>
-                <button type="button" class="video-card__toggle" aria-pressed="true">暫停</button>
-              </div>
-              <div class="video-card__body">
-                <h3 class="video-card__title">地下 18 米深槽造漿抽泥</h3>
-                <p class="video-card__sub">突破 8M 常規吸程・高濃度底泥抽清</p>
-                <p class="video-card__steps">① 深槽重泥沉積 → ② 高壓水力擾動造漿 → ③ 高揚程穩定抽升 → ④ 槽底露出抽清</p>
-              </div>
-            </article>
+            <div
+              class="live-portfolio-grid"
+              id="area-live-portfolio"
+              data-area-slug="{esc(area['slug'])}"
+              data-area-region="{esc(area['region'])}"
+              aria-live="polite"
+            >
+              <article class="live-case-card">
+                <div class="ba-slider live-case-card__media">
+                  <img class="ba-slider__img ba-slider__img--after" src="../assets/img/ba-pipe-after.jpg" alt="施作後：高壓水刀銑削清洗後管壁乾淨暢通" loading="lazy" />
+                  <img class="ba-slider__img ba-slider__img--before" src="../assets/img/ba-pipe-before.jpg" alt="施作前：排水管內堆積凝固水泥漿塊與硬化油塊" loading="lazy" />
+                  <span class="ba-slider__label ba-slider__label--before">施作前</span>
+                  <span class="ba-slider__label ba-slider__label--after">完工後</span>
+                  <div class="ba-slider__divider" aria-hidden="true"></div>
+                  <div class="ba-slider__handle" aria-hidden="true">⇄</div>
+                  <input class="ba-slider__range" type="range" min="0" max="100" value="48" aria-label="左右拖曳比較管內水泥油塊切除前後" />
+                </div>
+                <div class="live-case-card__body">
+                  <div class="live-case-card__meta">
+                    <span class="live-case-card__area">免敲地磚救援</span>
+                    <span class="live-case-card__tag">水泥塊／油塊切除</span>
+                  </div>
+                  <h3 class="live-case-card__title">旋轉銑削水刀破碎管底凝固水泥與皂化硬油</h3>
+                  <p class="live-case-card__desc">從清潔口或人孔進管定向粉碎硬塊並同步回抽碎渣，恢復完整管徑。</p>
+                </div>
+              </article>
+
+              <article class="live-case-card">
+                <div class="live-case-card__media">
+                  <img class="live-case-card__img" src="../assets/img/service-deep18m.jpg" alt="地下深層沉澱池高揚程深抽作業" loading="lazy" />
+                  <span class="live-case-card__corner-badge">18M 高揚程深抽</span>
+                </div>
+                <div class="live-case-card__body">
+                  <div class="live-case-card__meta">
+                    <span class="live-case-card__area">突破 8M 吸程限制</span>
+                    <span class="live-case-card__tag">專抽 18 米深污泥</span>
+                  </div>
+                  <h3 class="live-case-card__title">地下筏基坑與工業沉澱深槽水力造漿抽清</h3>
+                  <p class="live-case-card__desc">地面遠端延管配合池底水力擾動造漿，徹底抽除高比重壓實底泥。</p>
+                </div>
+              </article>
+
+              <article class="live-case-card">
+                <div class="ba-slider live-case-card__media">
+                  <img class="ba-slider__img ba-slider__img--after" src="../assets/img/ba-tank-after.jpg" alt="施作後：截油槽抽洗完畢隔板潔淨" loading="lazy" />
+                  <img class="ba-slider__img ba-slider__img--before" src="../assets/img/ba-tank-before.jpg" alt="施作前：截油槽厚重凝固油脂" loading="lazy" />
+                  <span class="ba-slider__label ba-slider__label--before">施作前</span>
+                  <span class="ba-slider__label ba-slider__label--after">完工後</span>
+                  <div class="ba-slider__divider" aria-hidden="true"></div>
+                  <div class="ba-slider__handle" aria-hidden="true">⇄</div>
+                  <input class="ba-slider__range" type="range" min="0" max="100" value="48" aria-label="左右拖曳比較截油槽抽洗前後" />
+                </div>
+                <div class="live-case-card__body">
+                  <div class="live-case-card__meta">
+                    <span class="live-case-card__area">餐飲央廚／廠房</span>
+                    <span class="live-case-card__tag">截油槽抽取清洗</span>
+                  </div>
+                  <h3 class="live-case-card__title">全槽抽除浮油底泥＋隔板濾籃與後管水刀洗淨</h3>
+                  <p class="live-case-card__desc">依環保規範配合合法清運流向，並可開立正式稅務憑證（統編 61536769）。</p>
+                </div>
+              </article>
+            </div>
           </div>"""
 
 
@@ -457,7 +484,7 @@ def render_shared_header():
     return """    <header class="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="../index.html" aria-label="嵹基環保清潔工程首頁">
-          <img class="brand__mark" src="../assets/img/favicon.svg" alt="" width="42" height="42" />
+          <img class="brand__mark" src="../assets/img/favicon.svg" alt="" width="40" height="40" />
           <span class="brand__text">
             <span class="brand__name">嵹基環保清潔工程</span>
             <span class="brand__sub mono">政府立案商號 · 統一編號 61536769</span>
@@ -465,16 +492,16 @@ def render_shared_header():
         </a>
 
         <nav class="main-nav" aria-label="主導覽選單">
-          <a href="../index.html#work">實測短片與對比</a>
-          <a href="../index.html#services">核心服務</a>
-          <a href="../index.html#about">18米深抽工法</a>
-          <a href="index.html">嘉南高服務地區</a>
-          <a href="#contact">本區現勘預約</a>
+          <a href="../index.html#work">真實實績與對比</a>
+          <a href="../index.html#services">6 大工程工法</a>
+          <a href="index.html">嘉南高 18 區</a>
+          <a href="#faq">本區問答</a>
+          <a href="#contact">傳圖影報修</a>
         </nav>
 
         <div class="header-cta-group">
           <a class="btn btn--outline-navy btn--sm mono" href="tel:0978771779">0978-771-779</a>
-          <a class="btn btn--primary btn--sm" href="#contact">立即諮詢</a>
+          <a class="btn btn--primary btn--sm" href="#contact">傳圖影報修</a>
           <button
             class="menu-toggle"
             type="button"
@@ -490,14 +517,14 @@ def render_shared_header():
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽">
         <ul class="mobile-drawer__list">
           <li><a href="../index.html">返回官方首頁</a></li>
-          <li><a href="../index.html#work">實測短片與施作對比</a></li>
-          <li><a href="../index.html#services">6 大核心服務項目</a></li>
-          <li><a href="index.html">嘉南高全部服務地區</a></li>
-          <li><a href="#contact">立即預約本區現勘</a></li>
+          <li><a href="../index.html#services">6 大核心工法與標準流程</a></li>
+          <li><a href="index.html">嘉南高 18 區服務總覽</a></li>
+          <li><a href="#faq">本區常見工程問答</a></li>
+          <li><a href="#contact">傳現場照片／短片極速報修</a></li>
         </ul>
         <div class="mobile-drawer__cta">
           <a class="btn btn--primary mono" href="tel:0978771779">直撥 0978-771-779</a>
-          <a class="btn btn--navy" href="#contact">線上預約</a>
+          <a class="btn btn--navy" href="#contact">傳圖影報修</a>
         </div>
       </nav>
     </header>"""
@@ -524,8 +551,8 @@ def render_shared_footer():
               <li><a href="../index.html#services">防火巷水溝清疏</a></li>
               <li><a href="../index.html#services">污水管線清洗・水刀通管</a></li>
               <li><a href="../index.html#services">截油槽抽取與清洗</a></li>
-              <li><a href="../index.html#about">18 米深層污泥抽吸</a></li>
-              <li><a href="../index.html#about">管內水泥・硬化油塊切除</a></li>
+              <li><a href="../index.html#services">專抽 18 米深層污泥</a></li>
+              <li><a href="../index.html#services">管內水泥・硬化油塊切除</a></li>
             </ul>
           </div>
 
@@ -560,24 +587,44 @@ def render_shared_footer():
     </footer>
 
     <div class="floating-cta" aria-label="快速聯絡懸浮列">
-      <a class="floating-cta__item" href="tel:0978771779">
-        <span class="floating-cta__label mono">立即來電 0978-771-779</span>
-        <span class="floating-cta__circle">來電</span>
+      <a class="floating-cta__item" href="tel:0978771779" aria-label="立即來電 0978-771-779">
+        <span class="floating-cta__label mono">直撥 0978-771-779</span>
+        <span class="floating-cta__circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </span>
       </a>
-      <a class="floating-cta__item floating-cta__item--navy" href="#contact">
-        <span class="floating-cta__label">填寫現勘預約單</span>
-        <span class="floating-cta__circle">預約</span>
+      <a class="floating-cta__item floating-cta__item--navy" href="#contact" aria-label="傳圖影線上報修">
+        <span class="floating-cta__label">傳圖影極速報修</span>
+        <span class="floating-cta__circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </span>
       </a>
     </div>
 
     <div class="mobile-sticky-bar" aria-label="手機快速聯絡列">
-      <a class="mono" href="tel:0978771779">撥打 0978-771-779</a>
-      <a href="#contact">填寫現勘預約單</a>
+      <a class="mono" href="tel:0978771779">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>0978-771-779</span>
+      </a>
+      <a href="#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+        <span>傳圖影報修</span>
+      </a>
     </div>
 
     <aside class="notice-banner" id="notice-banner" hidden aria-label="隱私與本機儲存告知">
       <div>
-        本網站僅使用必要本機儲存紀錄提示關閉狀態，不植入跨站廣告追蹤 Cookie；個人資料保護規範請見
+        本網站不植入跨站廣告追蹤 Cookie，報修圖影採用加密權限儲存保護客戶隱私；詳見
         <a href="../privacy.html">隱私權保護政策</a>。
       </div>
       <div class="notice-banner__actions">
@@ -588,6 +635,8 @@ def render_shared_footer():
       </div>
     </aside>
 
+    <script src="../assets/js/site-config.js" defer></script>
+    <script src="../assets/js/photo-markup.js" defer></script>
     <script src="../assets/js/main.js" defer></script>"""
 
 
@@ -703,7 +752,7 @@ def build_area_page(area):
     <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
   </head>
 
-  <body>
+  <body data-root-prefix="../">
     <a class="skip-link" href="#main-content">跳至主要內容</a>
 
 {render_shared_header()}
@@ -720,7 +769,7 @@ def build_area_page(area):
           </nav>
 
           <span class="hero__pill">政府核准立案商號 · 統一編號 61536769 · {esc(area['region'])}地區派工</span>
-          <h1>{esc(area['h1_area'])}<br /><span class="title-gradient">水刀通管・18米深抽污泥・水泥油塊切除</span></h1>
+          <h1>{esc(area['h1_area'])}<br /><span style="color:#38bdf8;">水刀通管・18米深抽污泥・水泥油塊切除</span></h1>
           <p class="area-hero__lead">{esc(area['hero_lead'])}</p>
 
           <div class="area-zone-tags" aria-label="本頁重點支援範圍">
@@ -728,13 +777,13 @@ def build_area_page(area):
           </div>
 
           <div class="hero__actions" style="margin-bottom: 0;">
-            <a class="btn btn--primary" href="#contact">預約本區現場勘查</a>
-            <a class="btn btn--outline-navy mono" href="tel:0978771779">直撥專線 0978-771-779</a>
+            <a class="btn btn--primary" href="#contact">傳現場圖影・極速報修</a>
+            <a class="btn btn--outline-light mono" href="tel:0978771779">直撥專線 0978-771-779</a>
           </div>
         </div>
       </section>
 
-      <!-- 該區三大常見現場型態 -->
+      <!-- 該區三大常見現場型態 ＋ 雲端真實完工實績 -->
       <section class="section section--gray">
         <div class="container">
           <div class="section-heading">
@@ -742,26 +791,16 @@ def build_area_page(area):
             <h2>{esc(area['short_name'])}常見現場施作型態</h2>
             <p>依本區產業聚落、管路配置與建築型態量身規劃機組，不做無效硬通或盲目開挖。</p>
           </div>
-          <div class="area-case-grid">
+          <div class="area-case-grid" style="margin-bottom: 44px;">
 {cases_html}
           </div>
-        </div>
-      </section>
 
-      <!-- 無聲循環實測短片 -->
-      <section class="section section--white section--stacked">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-kicker">No-Dig Proof Loops</span>
-            <h2>免開挖水刀切水泥 ＆ 18 米深抽實測短片</h2>
-            <p>無聲自動循環播放，快速掌握旋轉水刀削碎管內水泥塊不傷管壁與深層底泥抽清工序。</p>
-          </div>
-{render_video_pair()}
+{render_area_portfolio_and_ba(area)}
         </div>
       </section>
 
       <!-- 該區專屬常見問答 -->
-      <section class="section section--ice section--stacked section--stacked-2" id="faq">
+      <section class="section section--ice section--stacked" id="faq">
         <div class="container">
           <div class="section-heading">
             <span class="section-kicker">Local Technical FAQ</span>
@@ -774,7 +813,7 @@ def build_area_page(area):
       </section>
 
       <!-- 鄰近地區內部連結 -->
-      <section class="section section--white section--stacked section--stacked-3">
+      <section class="section section--white section--stacked section--stacked-2">
         <div class="container">
           <div class="area-hub-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
             <div class="area-hub-card">
@@ -794,16 +833,146 @@ def build_area_page(area):
         </div>
       </section>
 
-      <!-- 本區專屬自動寄信預約表單（預填該行政區） -->
-      <section class="section section--navy section--stacked section--stacked-4" id="contact">
+      <!-- 本區專屬極速雙媒體報修表單（預填該行政區） -->
+      <section class="section section--navy section--stacked section--stacked-3" id="contact">
         <div class="container">
           <div class="section-heading">
-            <span class="section-kicker">Dispatch Request</span>
-            <h2>預約 {esc(area['short_name'])} 現場勘查評估</h2>
-            <p>填妥後系統自動寄送通知信至工程行信箱並由專人聯繫；急件搶修請直接撥打 0978-771-779。</p>
+            <span class="section-kicker">Fast Dispatch &amp; Quote</span>
+            <h2>{esc(area['short_name'])} 傳現場圖影・極速報修</h2>
+            <p>填電話與勾選工項即可建檔派工；附上「紅圈標註照片」或「5～10 秒排水短片」可加速師傅精準報價。</p>
           </div>
 
           <div class="contact-grid">
+            <div class="form-card">
+              <div class="form-card__top">
+                <h3>線上極速報修單</h3>
+                <span class="form-speed-badge">雲端直通師傅手機・零漏單</span>
+              </div>
+              <p class="form-card__intro">
+                施作地區已預填「<strong>{esc(area['prefill'])}</strong>」（可自行修改），急件搶修請直撥 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a>。
+              </p>
+
+              <form id="quote-form" data-area-slug="{esc(area['slug'])}" novalidate>
+                <div style="display:none;" aria-hidden="true">
+                  <label for="form-honey">請勿填寫此欄位</label>
+                  <input type="text" id="form-honey" name="_honey" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-field__label" for="contact-phone">聯絡電話／手機 <span class="req-mark">*</span></label>
+                    <input class="form-control mono" id="contact-phone" name="contactPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-field__label" for="location">施作縣市與鄉鎮區 <span class="req-mark">*</span></label>
+                    <input class="form-control" id="location" name="location" type="text" value="{esc(area['prefill'])}" data-prefill="{esc(area['prefill'])}" required />
+                  </div>
+                  <div class="form-field form-field--full">
+                    <span class="form-field__label">需求工項（點選膠囊，可複選）<span class="req-mark">*</span></span>
+                    <div class="service-check-group" id="service-check-group">
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="箱涵／涵管清淤" /><span>箱涵／涵管清淤</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="防火巷水溝／溝渠清淤" /><span>防火巷水溝／溝渠清淤</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="污水管線清洗／水刀通管" /><span>污水管線清洗／水刀通管</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="截油槽抽取清洗" /><span>截油槽抽取清洗</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="專抽 18 米深污泥" /><span>專抽 18 米深污泥</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="水泥塊／油塊切除" /><span>水泥塊／油塊切除</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="其他專案" /><span>其他專案</span></label>
+                    </div>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <span class="form-field__label">現場照片畫圈標註 ＆ 5～10 秒排水／反水短片（選填）</span>
+                    <div class="media-upload-grid">
+                      <div class="photo-upload" id="photo-dropzone">
+                        <input class="photo-upload__input" type="file" id="site-photos" name="sitePhotos" accept="image/*" multiple aria-describedby="photo-upload-hint" />
+                        <svg class="media-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        <span class="photo-upload__title">拍／選現場照片（可手指畫紅圈）</span>
+                        <span class="photo-upload__hint" id="photo-upload-hint">最多 3 張；點縮圖即可畫紅圈／箭頭標示堵點</span>
+                      </div>
+                      <div class="video-upload">
+                        <input class="video-upload__input" type="file" id="site-video" name="siteVideo" accept="video/mp4,video/quicktime,video/webm,video/*" aria-describedby="video-upload-hint" />
+                        <svg class="media-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <polygon points="23 7 16 12 23 17 23 7" />
+                          <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                        </svg>
+                        <span class="photo-upload__title">拍／傳 5～10 秒排水或反水短片</span>
+                        <span class="photo-upload__hint" id="video-upload-hint">手機直接錄下冒泡／倒灌畫面（上限 25 MB）</span>
+                      </div>
+                    </div>
+                    <p class="photo-upload__status" id="photo-upload-status" hidden></p>
+                    <div class="photo-preview-grid" id="photo-preview-list" hidden aria-live="polite"></div>
+                    <p class="photo-upload__status" id="video-upload-status" hidden></p>
+                    <div class="video-preview-box" id="video-preview-box" hidden aria-live="polite"></div>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <label class="form-field__label" for="pipe-size-ref">目測管徑或深槽規模（選填）</label>
+                    <select class="form-control" id="pipe-size-ref" name="pipeSizeRef">
+                      <option value="">不確定（交由師傅看照片／短片判讀）</option>
+                      <option value="約寶特瓶粗（2–3 吋支管）">約寶特瓶粗（2–3 吋支管）</option>
+                      <option value="約碗公大（4–6 吋幹管）">約碗公／便當盒大（4–6 吋主幹管）</option>
+                      <option value="大型箱涵／過路涵管">大型雨水箱涵／過路涵管／明暗水溝</option>
+                      <option value="地下深槽／人孔（8–18 米）">地下深槽／筏基坑／沉澱池（8～18 米深）</option>
+                    </select>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <details class="form-optional-drawer">
+                      <summary>＋ 填寫聯絡人稱謂、公司報帳統編或詳細現場描述（選填）</summary>
+                      <div class="form-optional-drawer__body">
+                        <div class="form-field">
+                          <label class="form-field__label" for="contact-name">聯絡人稱謂／公司單位</label>
+                          <input class="form-control" id="contact-name" name="contactName" type="text" placeholder="例：陳主任／○○公司" />
+                        </div>
+                        <div class="form-field">
+                          <label class="form-field__label" for="company-tax-id">公司報帳統一編號（8 碼）</label>
+                          <input class="form-control mono" id="company-tax-id" name="companyTaxId" type="text" inputmode="numeric" maxlength="8" placeholder="需開立報帳憑證請填寫" />
+                        </div>
+                        <div class="form-field">
+                          <label class="form-field__label" for="site-type">施作場域類型</label>
+                          <select class="form-control" id="site-type" name="siteType">
+                            <option value="">未指定</option>
+                            <option value="營造工地／土木排水">營造工地／土木排水</option>
+                            <option value="工業廠房／廠務設施">工業廠房／廠務設施</option>
+                            <option value="餐飲業／中央廚房／食品廠">餐飲業／中央廚房／食品廠</option>
+                            <option value="社區大樓／管委會／商辦">社區大樓／管委會／商辦</option>
+                            <option value="住家透天／巷弄水溝">住家透天／巷弄水溝</option>
+                            <option value="機關學校／公共設施">機關學校／公共設施</option>
+                          </select>
+                        </div>
+                        <div class="form-field">
+                          <label class="form-field__label" for="contact-email">電子信箱（需信件報價選填）</label>
+                          <input class="form-control" id="contact-email" name="contactEmail" type="email" placeholder="name@company.com" />
+                        </div>
+                        <div class="form-field form-field--full">
+                          <label class="form-field__label" for="site-notes">現場狀況補充說明</label>
+                          <textarea class="form-control" id="site-notes" name="siteNotes" placeholder="例：深槽深度、管徑、巷道寬度或停靠距離"></textarea>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <div class="form-consent">
+                      <input type="checkbox" id="privacy-consent" name="privacyConsent" required />
+                      <label for="privacy-consent">
+                        我已閱讀並同意 <a href="../privacy.html" target="_blank" rel="noopener noreferrer">《隱私權保護政策暨個人資料蒐集告知聲明》</a>，同意嵹基環保清潔工程於現勘評估與派工聯繫目的內處理所填資料與現場圖影。
+                      </label>
+                    </div>
+                  </div>
+                  <div class="form-field form-field--full" id="form-error-box" hidden>
+                    <p class="form-error" id="form-error-msg" role="alert"></p>
+                  </div>
+                  <div class="form-field form-field--full">
+                    <button type="submit" class="btn btn--primary form-submit-btn" id="quote-submit-btn">立即送出報修／預約現勘</button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="form-result" id="form-result" hidden aria-live="polite">
+                <h4 id="form-result-title">報修／現勘單已建檔成功！</h4>
+                <p class="form-result__desc" id="form-result-desc"></p>
+              </div>
+            </div>
+
             <div class="contact-left">
               <div class="phone-spotlight">
                 <span class="phone-spotlight__kicker">{esc(area['short_name'])} 專人評估</span>
@@ -833,105 +1002,6 @@ def build_area_page(area):
                     <tr><th scope="row">報帳憑證</th><td>可配合企業、管委會與機關核銷開立正式合法稅務憑證。</td></tr>
                   </tbody>
                 </table>
-              </div>
-            </div>
-
-            <div class="form-card">
-              <h3>立即預約・專人聯繫</h3>
-              <p class="form-card__intro">
-                施作地區已預設為「<strong>{esc(area['prefill'])}</strong>」（可視實際位置修改），送出後將自動通知工程團隊。
-              </p>
-
-              <form id="quote-form" novalidate>
-                <div style="display:none;" aria-hidden="true">
-                  <label for="form-honey">請勿填寫此欄位</label>
-                  <input type="text" id="form-honey" name="_honey" tabindex="-1" autocomplete="off" />
-                </div>
-                <div class="form-grid">
-                  <div class="form-field">
-                    <label class="form-field__label" for="contact-name">聯絡人稱謂／單位 <span class="req-mark">*</span></label>
-                    <input class="form-control" id="contact-name" name="contactName" type="text" placeholder="例：陳主任／○○公司" required />
-                  </div>
-                  <div class="form-field">
-                    <label class="form-field__label" for="contact-phone">聯絡電話／手機 <span class="req-mark">*</span></label>
-                    <input class="form-control mono" id="contact-phone" name="contactPhone" type="tel" placeholder="例：0912-345-678" required />
-                  </div>
-                  <div class="form-field">
-                    <label class="form-field__label" for="contact-email">電子信箱（選填，方便回覆報價）</label>
-                    <input class="form-control" id="contact-email" name="contactEmail" type="email" placeholder="例：name@company.com" />
-                  </div>
-                  <div class="form-field">
-                    <label class="form-field__label" for="site-type">施作場域類型 <span class="req-mark">*</span></label>
-                    <select class="form-control" id="site-type" name="siteType" required>
-                      <option value="">請選擇場域類型</option>
-                      <option value="營造工地／土木排水">營造工地／土木排水</option>
-                      <option value="工業廠房／廠務設施">工業廠房／廠務設施</option>
-                      <option value="餐飲業／中央廚房／食品廠">餐飲業／中央廚房／食品廠</option>
-                      <option value="社區大樓／管委會／商辦">社區大樓／管委會／商辦</option>
-                      <option value="住家透天／巷弄水溝">住家透天／巷弄水溝</option>
-                      <option value="機關學校／公共設施">機關學校／公共設施</option>
-                    </select>
-                  </div>
-                  <div class="form-field form-field--full">
-                    <label class="form-field__label" for="location">施作縣市與鄉鎮區 <span class="req-mark">*</span></label>
-                    <input class="form-control" id="location" name="location" type="text" value="{esc(area['prefill'])}" required />
-                  </div>
-                  <div class="form-field form-field--full">
-                    <span class="form-field__label">您的需求工項（可複選）<span class="req-mark">*</span></span>
-                    <div class="service-check-group" id="service-check-group">
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="箱涵／涵管清淤" /><span>箱涵／涵管清淤</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="防火巷水溝／溝渠清淤" /><span>防火巷水溝／溝渠清淤</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="污水管線清洗／水刀通管" /><span>污水管線清洗／水刀通管</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="截油槽抽取清洗" /><span>截油槽抽取清洗</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="專抽 18 米深污泥" /><span>專抽 18 米深污泥</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="水泥塊／油塊切除" /><span>水泥塊／油塊切除</span></label>
-                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="其他專案" /><span>其他專案</span></label>
-                    </div>
-                  </div>
-                  <div class="form-field form-field--full">
-                    <label class="form-field__label" for="site-notes">現場狀況描述（選填）</label>
-                    <textarea class="form-control" id="site-notes" name="siteNotes" placeholder="例：深槽深度、管徑、巷道寬度或是否需報帳統編"></textarea>
-                  </div>
-                  <div class="form-field form-field--full">
-                    <label class="form-field__label" for="site-photos">上傳現場照片（選填，最多 3 張｜手機可現場拍照或選相簿）</label>
-                    <div class="photo-upload" id="photo-dropzone">
-                      <input
-                        class="photo-upload__input"
-                        type="file"
-                        id="site-photos"
-                        name="sitePhotos"
-                        accept="image/*"
-                        multiple
-                        aria-describedby="photo-upload-hint"
-                      />
-                      <span class="photo-upload__title">點擊拍照／選擇照片，或直接拖曳圖片至此</span>
-                      <span class="photo-upload__hint" id="photo-upload-hint">支援 JPG / PNG / WebP，最多 3 張；系統會自動壓縮加速傳送</span>
-                    </div>
-                    <p class="photo-upload__status" id="photo-upload-status" hidden></p>
-                    <div class="photo-preview-grid" id="photo-preview-list" hidden aria-live="polite"></div>
-                  </div>
-                  <div class="form-field form-field--full">
-                    <div class="form-consent">
-                      <input type="checkbox" id="privacy-consent" name="privacyConsent" required />
-                      <label for="privacy-consent">
-                        我已閱讀並同意 <a href="../privacy.html" target="_blank" rel="noopener noreferrer">《隱私權保護政策暨個人資料蒐集告知聲明》</a>，同意嵹基環保清潔工程依個資法於現場勘查及報價聯繫目的內使用所填資訊。
-                      </label>
-                    </div>
-                  </div>
-                  <div class="form-field form-field--full" id="form-error-box" hidden>
-                    <p class="form-error" id="form-error-msg" role="alert"></p>
-                  </div>
-                  <div class="form-field form-field--full">
-                    <button type="submit" class="btn btn--primary form-submit-btn" id="quote-submit-btn">立即送出預約單</button>
-                  </div>
-                </div>
-              </form>
-
-              <div class="form-result" id="form-result" hidden aria-live="polite">
-                <h4 id="form-result-title">預約單已成功送出！</h4>
-                <p class="form-result__desc" id="form-result-desc" style="margin-bottom: 0;">
-                  系統已自動將您的現勘需求寄送至本工程行，專人將儘速與您電話聯繫；如有緊急搶修需求，歡迎直接致電 <a class="mono" href="tel:0978771779"><strong>0978-771-779</strong></a>。
-                </p>
               </div>
             </div>
           </div>
@@ -1009,9 +1079,9 @@ def build_index_hub():
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <script type="application/ld+json">{json.dumps(ld_breadcrumb, ensure_ascii=False)}</script>
   </head>
-  <body>
+  <body data-root-prefix="../">
     <a class="skip-link" href="#main-content">跳至服務地區列表</a>
-{render_shared_header()}
+{render_shared_header().replace('href="#faq"', 'href="../index.html#faq"').replace('href="#contact"', 'href="../index.html#contact"')}
     <main id="main-content">
       <section class="area-hero">
         <div class="container">
@@ -1021,11 +1091,11 @@ def build_index_hub():
             <span>嘉南高服務地區總覽</span>
           </nav>
           <span class="hero__pill">嘉義・台南・高雄 18 大區域＆重點工業園區</span>
-          <h1>嵹基環保清潔工程 <span class="title-gradient">嘉南高服務地區總覽</span></h1>
+          <h1>嵹基環保清潔工程 <span style="color:#38bdf8;">嘉南高服務地區總覽</span></h1>
           <p class="area-hero__lead">{esc(desc)}</p>
           <div class="hero__actions" style="margin-bottom: 0;">
-            <a class="btn btn--primary" href="../index.html#contact">直接預約現勘評估</a>
-            <a class="btn btn--outline-navy mono" href="tel:0978771779">直撥專線 0978-771-779</a>
+            <a class="btn btn--primary" href="../index.html#contact">傳現場圖影・極速報修</a>
+            <a class="btn btn--outline-light mono" href="tel:0978771779">直撥專線 0978-771-779</a>
           </div>
         </div>
       </section>
@@ -1036,7 +1106,7 @@ def build_index_hub():
         </div>
       </section>
     </main>
-{render_shared_footer()}
+{render_shared_footer().replace('href="#contact"', 'href="../index.html#contact"')}
   </body>
 </html>
 """
