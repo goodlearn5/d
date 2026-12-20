@@ -1,4 +1,58 @@
+# 嵹基環保清潔工程 (統編 61536769) — 搜尋引擎與 AI 檢索規範
+# LLM 結構化知識庫索引：https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/llms.txt
+# LLM 完整工程技術參考：https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/llms-full.txt
+
 User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /dispatch/
+
+User-agent: Bingbot
 Allow: /
 Disallow: /admin/
 Disallow: /dispatch/

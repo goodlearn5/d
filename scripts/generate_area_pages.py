@@ -816,7 +816,7 @@ def render_shared_header():
 
         <nav class="main-nav" aria-label="主導覽選單">
           <a href="../index.html#work">真實實績與對比</a>
-          <a href="../index.html#services">6 大工程工法</a>
+          <a href="../guides/index.html">技術指南</a>
           <a href="index.html">全台服務地區</a>
           <a href="#faq">本區問答</a>
           <a href="#contact">傳圖影報修</a>
@@ -898,6 +898,7 @@ def render_shared_footer():
             <ul>
               <li><a href="../privacy.html">隱私權保護政策（個資法第8條）</a></li>
               <li><a href="../terms.html">網站使用條款與工程合規聲明</a></li>
+              <li><a href="../guides/index.html">六大高難度工程技術指南</a></li>
               <li><a href="../index.html#company-info">商工登記資料查驗</a></li>
               <li>
                 <a
@@ -1071,6 +1072,7 @@ def build_area_page(area):
     <meta name="theme-color" content="#0066B8" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href="{canonical}" />
+    <link rel="alternate" type="text/plain" href="{BASE_URL}/llms.txt" title="LLM Structured Context" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_TW" />
@@ -1491,6 +1493,7 @@ def build_index_hub():
     <meta name="description" content="{esc(desc)}" />
     <meta name="theme-color" content="#00223D" />
     <link rel="canonical" href="{canonical}" />
+    <link rel="alternate" type="text/plain" href="{BASE_URL}/llms.txt" title="LLM Structured Context" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:title" content="{esc(title)}" />
@@ -1542,13 +1545,26 @@ def build_index_hub():
 
 
 def build_sitemap():
+    guide_slugs = [
+        "cement-pipe-cutting",
+        "deep-18m-sludge-pumping",
+        "industrial-tank-cleaning-sop",
+        "grease-trap-hard-oil-milling",
+        "box-culvert-dredging",
+        "narrow-alley-ditch-cleaning",
+    ]
     urls = [
         (f"{BASE_URL}/", "1.0", "weekly"),
-        (f"{BASE_URL}/areas/", "0.9", "monthly"),
+        (f"{BASE_URL}/guides/", "0.95", "weekly"),
     ]
+    for gs in guide_slugs:
+        urls.append((f"{BASE_URL}/guides/{gs}.html", "0.9", "monthly"))
+    urls.append((f"{BASE_URL}/areas/", "0.9", "monthly"))
     for a in AREAS:
         urls.append((f"{BASE_URL}/areas/{a['slug']}.html", "0.8", "monthly"))
     urls.extend([
+        (f"{BASE_URL}/llms.txt", "0.7", "monthly"),
+        (f"{BASE_URL}/llms-full.txt", "0.7", "monthly"),
         (f"{BASE_URL}/privacy.html", "0.3", "yearly"),
         (f"{BASE_URL}/terms.html", "0.3", "yearly"),
     ])
