@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>免費線上工程診斷器：水泥堵管免敲磚可行性＆18米深抽吸程試算｜嵹基環保清潔工程</title>
+    <meta
+      name="description"
+      content="工地主任、廠務環安與管委會專用免費線上工程快篩工具：30 秒試算「排水管水泥灌漿死堵免開挖水刀切除可行性」、「地下 10～18 米深池污泥突破真空吸程配置」與「餐飲截油槽水刀保養週期」，並可一鍵產出請購簽呈評估單轉傳 LINE 群組。"
+    />
+    <meta name="theme-color" content="#00223D" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/tools/diagnose.html" />
+    <link rel="alternate" type="text/plain" href="https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/llms.txt" title="LLM Structured Context" />
+    <link rel="alternate" type="application/rss+xml" href="https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/feed.xml" title="嵹基工程實績與技術更新 RSS" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="嵹基環保清潔工程" />
+    <meta property="og:url" content="https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/tools/diagnose.html" />
+    <meta property="og:title" content="免費線上工程診斷器：水泥免敲磚切除可行性＆18米深抽污泥吸程試算" />
+    <meta property="og:description" content="30 秒完成現場工況物理初判，一鍵產出《工務所／廠務／管委會請購評估摘要單》直接貼進 LINE 群組呈報！" />
+    <meta property="og:image" content="https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/assets/img/og-cover.png" />
+
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "嵹基工程現場可行性與深抽吸程線上診斷器",
+            "url": "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/tools/diagnose.html",
+            "applicationCategory": "EngineeringApplication",
+            "operatingSystem": "All",
+            "inLanguage": "zh-TW",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TWD"
+            },
+            "featureList": [
+              "排水管水泥殘漿與硬化油塊免敲地磚水刀切除可行性判定",
+              "地下深槽與筏基坑大氣壓吸程極限 vs 18米高揚程深抽物理試算",
+              "餐飲截油槽與污水幹管預防性高壓水刀保養週期試算",
+              "一鍵產生工務所／廠務採購／社區管委會 LINE 呈報評估單"
+            ],
+            "provider": {
+              "@type": "HomeAndConstructionBusiness",
+              "@id": "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/#organization",
+              "name": "嵹基環保清潔工程",
+              "taxID": "61536769",
+              "telephone": "+886-978-771-779"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/" },
+              { "@type": "ListItem", "position": 2, "name": "線上工程可行性診斷器", "item": "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/tools/diagnose.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      .diag-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      @media (max-width: 720px) {
+        .diag-tabs {
+          grid-template-columns: 1fr;
+        }
+      }
+      .diag-tab-btn {
+        padding: 15px 16px;
+        border-radius: 12px;
+        border: 2px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.18s ease;
+      }
+      .diag-tab-btn span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #64748b;
+        margin-top: 3px;
+      }
+      .diag-tab-btn.is-active {
+        background: #00223d;
+        border-color: #0066b8;
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(0, 34, 61, 0.18);
+      }
+      .diag-tab-btn.is-active span {
+        color: #7dd3fc;
+      }
+      .diag-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .diag-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .diag-card {
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+      }
+      .diag-result-card {
+        background: #00223d;
+        color: #f8fafc;
+        border-radius: 18px;
+        padding: 26px;
+        border: 2px solid #0284c7;
+        box-shadow: 0 14px 34px rgba(0, 34, 61, 0.22);
+      }
+      .diag-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .diag-badge--high {
+        background: #059669;
+        color: #ffffff;
+      }
+      .diag-badge--mid {
+        background: #d97706;
+        color: #ffffff;
+      }
+      .diag-meter {
+        background: rgba(255, 255, 255, 0.12);
+        height: 12px;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 12px 0 18px;
+      }
+      .diag-meter__fill {
+        height: 100%;
+        background: linear-gradient(90deg, #38bdf8, #34d399);
+        transition: width 0.25s ease;
+      }
+      .diag-report-box {
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #e2e8f0;
+        white-space: pre-wrap;
+        margin: 14px 0 18px;
+      }
+      .diag-field {
+        margin-bottom: 18px;
+      }
+      .diag-field label {
+        display: block;
+        font-weight: 800;
+        color: #00223d;
+        margin-bottom: 7px;
+        font-size: 15.5px;
+      }
+      .depth-val-pill {
+        display: inline-block;
+        background: #0066b8;
+        color: #fff;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 15px;
+        margin-left: 6px;
+      }
+    </style>
+  </head>
+
+  <body data-root-prefix="../">
+    <a class="skip-link" href="#main-content">跳至線上診斷工具</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="../index.html" aria-label="嵹基環保清潔工程首頁">
+          <img class="brand__mark" src="../assets/img/favicon.svg" alt="" width="40" height="40" />
+          <span class="brand__text">
+            <span class="brand__name">嵹基環保清潔工程</span>
+            <span class="brand__sub mono">政府立案商號 · 統一編號 61536769</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="主導覽選單">
+          <a href="../index.html#work">真實實績</a>
+          <a href="diagnose.html" aria-current="page">免費工程診斷器</a>
+          <a href="../guides/index.html">技術指南</a>
+          <a href="../areas/index.html">全台服務地區</a>
+          <a href="../index.html#contact">傳圖影報修</a>
+        </nav>
+
+        <div class="header-cta-group">
+          <a class="btn btn--outline-navy btn--sm mono" href="tel:0978771779">0978-771-779</a>
+          <a class="btn btn--line btn--sm" href="https://lin.ee/78j4KvY" target="_blank" rel="noopener noreferrer">加 LINE 詢價</a>
+          <a class="btn btn--primary btn--sm" href="../index.html#contact">傳圖報修</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" id="menu-toggle-btn">選單</button>
+        </div>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽">
+        <ul class="mobile-drawer__list">
+          <li><a href="../index.html">返回官方首頁</a></li>
+          <li><a href="diagnose.html">免費線上工程可行性診斷器</a></li>
+          <li><a href="../guides/index.html">六大高難度工程技術指南</a></li>
+          <li><a href="../areas/index.html">全台 24 大服務區總覽</a></li>
+          <li><a href="../index.html#contact">傳現場照片／短片極速報修</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="area-hero">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
+            <a href="../index.html">首頁</a>
+            <span aria-hidden="true">/</span>
+            <span>免費線上工程診斷器</span>
+          </nav>
+          <span class="hero__pill">工地主任・廠務環安・餐飲老闆・總幹事專用快篩工具（全台通用）</span>
+          <h1>30 秒現場工況初判 ＆ <span style="color:#38bdf8;">一鍵產出請購呈報摘要單</span></h1>
+          <p class="area-hero__lead">
+            點選現場狀況立即試算「免敲地磚水刀切除可行性」或「突破一般抽肥車吸程極限之 18 米深抽配置」，並自動生成可貼進公司／管委會 LINE 群組呈報的正式技術評估摘要。
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--gray">
+        <div class="container">
+          <div class="diag-tabs" role="tablist" aria-label="選擇工程診斷項目">
+            <button type="button" class="diag-tab-btn is-active" data-diag-mode="cement" role="tab" aria-selected="true">
+              01｜水泥／硬油塊免敲磚切除診斷
+              <span>工地灌漿塞管・餐廳陳年皂化硬油</span>
+            </button>
+            <button type="button" class="diag-tab-btn" data-diag-mode="deep18m" role="tab" aria-selected="false">
+              02｜深槽／筏基 18M 污泥吸程計算器
+              <span>試算一般抽肥車物理極限與延管配置</span>
+            </button>
+            <button type="button" class="diag-tab-btn" data-diag-mode="grease" role="tab" aria-selected="false">
+              03｜截油槽＆廠區箱涵保養週期試算
+              <span>餐飲央廚・食品廠・大樓公用吊管</span>
+            </button>
+          </div>
+
+          <div class="diag-grid">
+            <!-- 左側輸入面板 -->
+            <div class="diag-card">
+              <!-- Mode 1: 水泥／硬油塊 -->
+              <div id="panel-mode-cement">
+                <h2 style="font-size:21px; color:#00223d; margin-bottom:18px;">填寫管線死堵現場條件</h2>
+                <div class="diag-field">
+                  <label for="cm-cause">1. 疑似堵塞物類型</label>
+                  <select class="form-control" id="cm-cause">
+                    <option value="新建案灌漿水泥殘漿／泥作砂漿">新建案灌漿水泥殘漿／泥作砂漿</option>
+                    <option value="餐飲廚房／食品廠陳年皂化硬油塊">餐飲廚房／食品廠陳年皂化硬油塊</option>
+                    <option value="裝潢磁磚黏著劑／批土石膏結塊">裝潢磁磚黏著劑／批土石膏結塊</option>
+                    <option value="箱涵／暗溝板結硬砂與樹根">箱涵／暗溝板結硬砂與樹根</option>
+                  </select>
+                </div>
+
+                <div class="diag-field">
+                  <label for="cm-flow">2. 現場倒水測試反應</label>
+                  <select class="form-control" id="cm-flow">
+                    <option value="slow">倒半桶水後慢慢滿上來（代表管頂尚有導引縫隙）</option>
+                    <option value="bubble">樓上用水時低處地排冒泡反水（中下游幹管縮徑死堵）</option>
+                    <option value="sealed">一倒水立刻滿出、完全滴水不進（重度封死）</option>
+                  </select>
+                </div>
+
+                <div class="diag-field">
+                  <label for="cm-pipe">3. 管徑與管材</label>
+                  <select class="form-control" id="cm-pipe">
+                    <option value="4～6 吋 PVC 厚管或鑄鐵排水幹管">4～6 吋 PVC 厚管或鑄鐵排水幹管</option>
+                    <option value="2～3 吋 PVC 室內排水支管">2～3 吋 PVC 室內排水支管</option>
+                    <option value="6 吋以上大型污水管／RCP 水泥涵管">6 吋以上大型污水管／RCP 水泥涵管</option>
+                  </select>
+                </div>
+
+                <div class="diag-field">
+                  <label for="cm-access">4. 現場是否有進管作業口</label>
+                  <select class="form-control" id="cm-access">
+                    <option value="有清潔口或下游集水人孔">有清潔口或下游集水人孔（最佳進刀位置）</option>
+                    <option value="僅有地排口或可拆卸設備排水口">僅有地排口或可拆卸設備排水口</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mode 2: 18M 深抽計算器 -->
+              <div id="panel-mode-deep18m" hidden>
+                <h2 style="font-size:21px; color:#00223d; margin-bottom:18px;">試算垂直吸程極限與高揚程深抽配置</h2>
+                <div class="diag-field">
+                  <label for="dp-depth">
+                    1. 地面／主機至槽底垂直深度：
+                    <span class="depth-val-pill mono" id="dp-depth-label">14 公尺</span>
+                  </label>
+                  <input type="range" id="dp-depth" min="3" max="18" step="1" value="14" style="width:100%; accent-color:#0066b8;" />
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#64748b; margin-top:4px;">
+                    <span>3m（淺池）</span>
+                    <span>8m（傳統真空車極限）</span>
+                    <span>14m（B4深坑）</span>
+                    <span>18m（極限深槽）</span>
+                  </div>
+                </div>
+
+                <div class="diag-field">
+                  <label for="dp-sludge">2. 槽底淤積物比重與黏稠度</label>
+                  <select class="form-control" id="dp-sludge">
+                    <option value="1.45">高比重壓實廢水底泥／筏基淤泥（比重約 1.4～1.5）</option>
+                    <option value="1.65">工地連續壁皂土泥漿／重金屬切削油泥（比重約 1.6+）</option>
+                    <option value="1.20">一般生活污水池／化糞池軟泥（比重約 1.15～1.25）</option>
+                  </select>
+                </div>
+
+                <div class="diag-field">
+                  <label for="dp-site">3. 槽體類型與車道條件</label>
+                  <select class="form-control" id="dp-site">
+                    <option value="工廠廢水沉澱池／FRP或RC污泥桶槽（平面車道）">工廠廢水沉澱池／污泥桶槽（平面道路停靠）</option>
+                    <option value="大樓／工地地下 B3～B6 筏基坑（車道限高 2.1m 內需長距延管）">大樓地下 B3～B6 筏基坑（限高 2.1m 地面延管）</option>
+                    <option value="大型雨水沉砂深井／暗渠集水井">大型雨水沉砂深井／暗渠集水井</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mode 3: 截油槽＆歲修週期 -->
+              <div id="panel-mode-grease" hidden>
+                <h2 style="font-size:21px; color:#00223d; margin-bottom:18px;">試算截油槽抽洗＆幹管水刀預防週期</h2>
+                <div class="diag-field">
+                  <label for="gr-type">1. 營業／廠區型態</label>
+                  <select class="form-control" id="gr-type">
+                    <option value="heavy">重油量中式餐飲／火鍋燒肉／便當團膳中央廚房</option>
+                    <option value="mall">百貨美食街共用截油槽／觀光飯店／連鎖餐廳</option>
+                    <option value="factory">食品加工廠／肉品烘焙廠廢水油脂截留槽</option>
+                    <option value="building">社區大樓地下室公用污水橫吊管＋雨水箱涵</option>
+                  </select>
+                </div>
+
+                <div class="diag-field">
+                  <label for="gr-history">2. 目前管線狀況</label>
+                  <select class="form-control" id="gr-history">
+                    <option value="repeat">曾找傳統通管條通過，但 1～2 個月內又反覆冒水</option>
+                    <option value="smell">截油槽底泥厚重發臭、排水變慢冒咕嚕氣泡聲</option>
+                    <option value="prevent">目前尚暢通，欲規劃年度／季度預防性定保報帳</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右側即時診斷報告＆一鍵複製簽呈單 -->
+            <div class="diag-result-card" aria-live="polite">
+              <span class="diag-badge diag-badge--high" id="res-badge">高可行性・建議優先採免開挖水刀銑削</span>
+              <h2 style="font-size:22px; color:#ffffff; margin:0 0 6px;" id="res-headline">
+                免敲地磚成功率高：建議配置「高壓旋轉銑削水刀＋同步真空回抽」
+              </h2>
+              <div class="diag-meter" aria-hidden="true">
+                <div class="diag-meter__fill" id="res-meter" style="width: 88%;"></div>
+              </div>
+              <p style="font-size:15px; color:#cbd5e1; line-height:1.72; margin-bottom:10px;" id="res-explain"></p>
+
+              <strong style="font-size:13.5px; color:#7dd3fc; display:block;">
+                ▼ 自動生成《內部呈報／請購詢價技術摘要單》（可直接複製貼進公司或管委會 LINE 群組）：
+              </strong>
+              <div class="diag-report-box" id="res-memo-text"></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn--line" id="copy-report-btn" style="flex:1 1 200px;">
+                  一鍵複製評估單（貼進 LINE 群組呈報）
+                </button>
+                <a class="btn btn--primary" id="jump-report-link" href="../index.html#contact" style="flex:1 1 180px; text-align:center;">
+                  帶此工況傳現場照給師傅 →
+                </a>
+              </div>
+              <p id="copy-toast" style="color:#4ade80; font-size:13.5px; font-weight:700; margin:10px 0 0;" hidden>
+                ✅ 已複製評估摘要單！您現在可直接貼到公司工務群組、採購信件或嵹基官方 LINE (@155hormp)。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top:none; padding-top:0;">
+          <span>© 2026 嵹基環保清潔工程｜統一編號 61536769｜全台服務專線：0978-771-779｜LINE：@155hormp</span>
+          <span><a href="../index.html" style="color:#7dd3fc;">返回官網首頁</a> · <a href="../guides/index.html" style="color:#7dd3fc;">六大工程技術指南</a> · <a href="../assets/docs/jiangji-company-profile.pdf" style="color:#7dd3fc;" download>下載 A4 廠商規格書 PDF</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/site-config.js" defer></script>
+    <script>
+      (function () {
+        "use strict";
+        var mode = "cement";
+        var tabs = document.querySelectorAll("[data-diag-mode]");
+        var panels = {
+          cement: document.getElementById("panel-mode-cement"),
+          deep18m: document.getElementById("panel-mode-deep18m"),
+          grease: document.getElementById("panel-mode-grease")
+        };
+
+        var badgeEl = document.getElementById("res-badge");
+        var headEl = document.getElementById("res-headline");
+        var meterEl = document.getElementById("res-meter");
+        var explainEl = document.getElementById("res-explain");
+        var memoEl = document.getElementById("res-memo-text");
+        var copyBtn = document.getElementById("copy-report-btn");
+        var toastEl = document.getElementById("copy-toast");
+
+        function updateDiagnosis() {
+          if (toastEl) toastEl.hidden = true;
+          if (mode === "cement") {
+            var cause = document.getElementById("cm-cause").value;
+            var flow = document.getElementById("cm-flow").value;
+            var pipe = document.getElementById("cm-pipe").value;
+            var access = document.getElementById("cm-access").value;
+
+            var isSealed = flow === "sealed";
+            badgeEl.className = "diag-badge " + (isSealed ? "diag-badge--mid" : "diag-badge--high");
+            badgeEl.textContent = isSealed
+              ? "中度挑戰・建議主師傅以旋轉水刀實測死堵長度"
+              : "高成功率・極適合免敲地磚「高壓旋轉銑削水刀切除」";
+            headEl.textContent = isSealed
+              ? "完全封死工況：先由進管口以旋轉銑削刀頭試探突破，免除盲目大面積打石"
+              : "管內尚有導引空間：高壓旋轉銑削水刀可定向粉碎硬塊並同步回抽碎渣";
+            meterEl.style.width = isSealed ? "68%" : "92%";
+            explainEl.textContent = isSealed
+              ? "提醒：切勿再用電動彈簧通管條硬鑽（極易扭斷卡死管內）。縱使完全不進水，只要水泥區段非數公尺整管灌實，旋轉水刀仍有機會逐段銑削打通，或精準定位死點將開挖縮至最小。"
+              : "此條件下管頂仍有水束導引縫隙，主師傅可依 " + pipe + " 耐壓精準調壓，由「" + access + "」伸入旋轉銑削切刀頭將硬塊擊碎並真空抽除，守住交屋驗收與營業地面。";
+
+            memoEl.textContent =
+              "【現場管線死堵免開挖工程初判單】\n" +
+              "• 堵塞成因：" + cause + "\n" +
+              "• 管徑與進刀口：" + pipe + "（" + access + "）\n" +
+              "• 建議工法：高壓水刀搭配旋轉銑削切刀噴頭定向粉碎＋下游同步真空回抽（避免傳統彈簧條斷管或直接打石敲毀地坪防水層）\n" +
+              "• 建議廠商：嵹基環保清潔工程（政府立案統編 61536769・全台主師傅親赴）\n" +
+              "• 聯絡評估：0978-771-779 ｜ 官方 LINE：https://lin.ee/78j4KvY\n" +
+              "• 規格書與實拍對比：https://www.嵹基環保清潔工程.com";
+          } else if (mode === "deep18m") {
+            var depth = Number(document.getElementById("dp-depth").value || 14);
+            var sg = Number(document.getElementById("dp-sludge").value || 1.45);
+            var site = document.getElementById("dp-site").value;
+            document.getElementById("dp-depth-label").textContent = depth + " 公尺";
+
+            // 1 atm = 10.33m water; considering vapor pressure & hose loss (~0.82 efficiency), max suction = (10.33 * 0.82) / sg
+            var vacuumLimit = Math.round(((10.33 * 0.82) / sg) * 10) / 10;
+            var failsConventional = depth > vacuumLimit;
+
+            badgeEl.className = "diag-badge " + (failsConventional ? "diag-badge--high" : "diag-badge--mid");
+            badgeEl.textContent = failsConventional
+              ? "已超過傳統抽肥車物理吸程極限（約 " + vacuumLimit + "m）｜必用 18M 高揚程深抽"
+              : "臨界吸程區（傳統真空極限約 " + vacuumLimit + "m）｜建議水力造漿深抽清底";
+            headEl.textContent = failsConventional
+              ? "垂直 " + depth + " 米深槽：一般真空車僅能吸走表水，需採「池底水力造漿＋高揚程深抽」"
+              : "垂直 " + depth + " 米槽體：搭配高壓水刀擾動造漿可一次徹底見底不殘留硬泥";
+            meterEl.style.width = Math.min(98, Math.round((depth / 18) * 100)) + "%";
+            explainEl.textContent =
+              "流體力學試算：在污泥比重 " + sg + " 下，傳統大氣壓真空吸程上限僅約 " + vacuumLimit + " 公尺。您目前的 " + depth + " 公尺深槽在嵹基 GL -18.0M 高揚程深抽＋池底水力造漿作業範圍內，且開蓋標準執行強制通風與四用氣體檢點。";
+
+            memoEl.textContent =
+              "【深層污泥高揚程抽吸工程初判單】\n" +
+              "• 作業場域：" + site + "\n" +
+              "• 垂直深度：約 " + depth + " 公尺（污泥預估比重 " + sg + "，傳統真空車約 " + vacuumLimit + "m 即無法吸起底泥）\n" +
+              "• 建議工法：池底高壓水力擾動造漿＋18M 高揚程連續深抽機組（含局限空間強制通風與 O₂/H₂S/CO/LEL 四用氣體檢點）\n" +
+              "• 建議廠商：嵹基環保清潔工程（政府立案統編 61536769・可開正式核銷憑證）\n" +
+              "• 專線／LINE：0978-771-779 ｜ https://lin.ee/78j4KvY\n" +
+              "• A4 廠商職安規格書下載：https://www.嵹基環保清潔工程.com";
+          } else {
+            var gType = document.getElementById("gr-type").value;
+            var gHist = document.getElementById("gr-history").value;
+            var cycleText =
+              gType === "heavy"
+                ? "截油槽每月 1 次全槽抽底泥 ＋ 後端排水幹管每 3～6 個月高壓水刀 360° 除垢"
+                : gType === "mall"
+                ? "截油槽每 1～2 個月全槽抽洗 ＋ 共用匯流主幹管每半年高壓水刀洗管"
+                : gType === "factory"
+                ? "油脂截留池每季真空抽清 ＋ 廠區暗管每半年高壓水刀預防疏通"
+                : "地下室公用污水吊管與外圍雨水箱涵每年汛期前（3～5月）1 次聯合水刀清淤";
+
+            badgeEl.className = "diag-badge diag-badge--high";
+            badgeEl.textContent = "根治反覆淹水・建立預防性定保排程";
+            headEl.textContent = "建議方案：" + cycleText;
+            meterEl.style.width = "90%";
+            explainEl.textContent =
+              gHist === "repeat"
+                ? "傳統彈簧通管條只在硬化皂垢中央刺穿小洞，管壁四周硬油塊仍在故極快復發；改用前後向 360° 高壓旋轉水刀剝離管壁皂垢並將截油槽見底抽清，才能真正恢復原管徑斷面。"
+                : "透過定期全槽真空抽除底渣與高壓水刀洗管，可避免營業尖峰或豪雨無預警倒灌停業，抽出物全程密封回收不排入側溝，並開立正式稅務憑證核銷。";
+
+            memoEl.textContent =
+              "【截油槽／公用管網高壓水刀保養請購摘要】\n" +
+              "• 建議週期：" + cycleText + "\n" +
+              "• 施作標準：全槽真空抽除浮油與底泥＋隔板濾籃洗淨＋後端幹管 360° 高壓水刀剝離硬化皂垢（廢油泥密封回收不排入側溝）\n" +
+              "• 建議廠商：嵹基環保清潔工程（政府立案統編 61536769・全台離峰／歲修調度）\n" +
+              "• 專線／LINE：0978-771-779 ｜ https://lin.ee/78j4KvY\n" +
+              "• 官網實拍與規格書：https://www.嵹基環保清潔工程.com";
+          }
+        }
+
+        tabs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            mode = btn.getAttribute("data-diag-mode");
+            tabs.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            Object.keys(panels).forEach(function (k) {
+              panels[k].hidden = k !== mode;
+            });
+            updateDiagnosis();
+          });
+        });
+
+        document
+          .querySelectorAll("#panel-mode-cement select, #panel-mode-deep18m input, #panel-mode-deep18m select, #panel-mode-grease select")
+          .forEach(function (el) {
+            el.addEventListener("input", updateDiagnosis);
+            el.addEventListener("change", updateDiagnosis);
+          });
+
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var text = memoEl.textContent || "";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                toastEl.hidden = false;
+              });
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+              toastEl.hidden = false;
+            }
+          });
+        }
+
+        var menuBtn = document.getElementById("menu-toggle-btn");
+        var drawer = document.getElementById("mobile-drawer");
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener("click", function () {
+            var open = drawer.classList.toggle("is-open");
+            menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        }
+
+        updateDiagnosis();
+      })();
+    </script>
+  </body>
+</html>

@@ -1102,9 +1102,10 @@
             .update({ portfolio_published: true, updated_at: new Date().toISOString() })
             .eq("id", apId);
           ord.portfolio_published = true;
+          pingSearchEnginesForArea(areaInfo.slug);
           renderOrders();
           await loadPortfolioCases();
-          showOrdersFeedback("已核准上架！官網首頁與「" + areaInfo.label + "」專頁已同步更新！");
+          showOrdersFeedback("已核准上架並自動通知搜尋引擎收錄！可至「＋發實績」一鍵複製 FB／Google 商家貼文。");
         } else {
           appBtn.disabled = false;
           appBtn.textContent = "一鍵核准上架官網實績";
@@ -1549,7 +1550,8 @@
         caseTitleEl.value = "";
         caseSummaryEl.value = "";
 
-        showPubAlert("發布成功！官網首頁與「" + areaLabel + "」地區專頁已即時同步顯示。", false);
+        showPubAlert("發布成功！官網首頁與「" + areaLabel + "」專頁已即時更新並自動推播搜尋引擎收錄！點下方「複製宣傳貼文」即可一鍵發 FB／Google 商家。", false);
+        pingSearchEnginesForArea(areaSlug);
         await loadPortfolioCases();
       } catch (err) {
         showPubAlert("發布失敗：" + (err.message || "請檢查網路連線後重試"), true);
@@ -1558,6 +1560,54 @@
         pubSubmitBtn.textContent = "立即發布上官網（首頁＋地區頁同步）";
       }
     });
+  }
+
+  var allAdminCases = [];
+
+  async function pingSearchEnginesForArea(areaSlug) {
+    if (!CFG.dispatchApiUrl || !sb) return;
+    try {
+      var sess = await sb.auth.getSession();
+      var tok = sess && sess.data && sess.data.session ? sess.data.session.access_token : "";
+      if (!tok) return;
+      await fetch(CFG.dispatchApiUrl, {
+        method: "POST",
+        headers: {
+          apikey: CFG.supabasePublishableKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "ping_indexnow",
+          access_token: tok,
+          area_slug: areaSlug || ""
+        })
+      });
+    } catch (_e) {}
+  }
+
+  function buildSocialPostFromCase(c) {
+    var areaUrl =
+      "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/areas/" +
+      (c.area_slug || "index") +
+      ".html";
+    return (
+      "【" +
+      (c.area_label || "現場") +
+      "｜" +
+      (c.service_tag || "重裝清淤") +
+      " 完工實拍】\n" +
+      (c.title || "") +
+      "\n" +
+      (c.summary ? c.summary + "\n" : "") +
+      "\n" +
+      "一般通管條鑽不過的水泥油塊、傳統抽肥車吸不上來的 18 米深池與污泥桶槽，交給嵹基主師傅重裝一次搞定（全台出車・統編 61536769 可開正式報帳憑證）。\n" +
+      "📞 主師傅專線：0978-771-779\n" +
+      "💬 加 LINE 傳照評估：https://lin.ee/78j4KvY\n" +
+      "🔗 現場實拍對比：" +
+      areaUrl +
+      "\n" +
+      "#嵹基環保清潔工程 #高壓水刀通管 #18米深抽污泥 #水泥堵管切除 #截油槽清洗 #桶槽清洗 #箱涵清淤"
+    );
   }
 
   async function loadPortfolioCases() {
@@ -1569,6 +1619,7 @@
       .order("id", { ascending: false });
 
     if (res.error || !Array.isArray(res.data)) return;
+    allAdminCases = res.data;
 
     if (!res.data.length) {
       caseAdminListEl.innerHTML = '<div style="color:#475569;">目前尚無實績。</div>';
@@ -1596,6 +1647,9 @@
           escapeHtml(c.title) +
           "</div>" +
           '    <div class="case-admin-item__btns">' +
+          '      <button type="button" class="mini-btn" style="background:#059669;color:#fff;border-color:#059669;" data-copy-social="' +
+          c.id +
+          '">複製FB/商家宣傳文</button>' +
           '      <button type="button" class="mini-btn" data-toggle-case="' +
           c.id +
           '" data-next-pub="' +
@@ -1616,6 +1670,33 @@
 
   if (caseAdminListEl) {
     caseAdminListEl.addEventListener("click", async function (e) {
+      var socBtn = e.target.closest("[data-copy-social]");
+      if (socBtn) {
+        var scid = Number(socBtn.getAttribute("data-copy-social"));
+        var foundCase = allAdminCases.find(function (x) {
+          return Number(x.id) === scid;
+        });
+        if (foundCase) {
+          var postTxt = buildSocialPostFromCase(foundCase);
+          try {
+            await navigator.clipboard.writeText(postTxt);
+          } catch (_err) {
+            var ta = document.createElement("textarea");
+            ta.value = postTxt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          var oldLabel = socBtn.textContent;
+          socBtn.textContent = "✅ 已複製貼文！";
+          setTimeout(function () {
+            socBtn.textContent = oldLabel;
+          }, 2200);
+        }
+        return;
+      }
+
       var togBtn = e.target.closest("[data-toggle-case]");
       if (togBtn) {
         var cid = Number(togBtn.getAttribute("data-toggle-case"));

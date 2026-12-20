@@ -1555,6 +1555,7 @@ def build_sitemap():
     ]
     urls = [
         (f"{BASE_URL}/", "1.0", "weekly"),
+        (f"{BASE_URL}/tools/diagnose.html", "0.95", "monthly"),
         (f"{BASE_URL}/guides/", "0.95", "weekly"),
     ]
     for gs in guide_slugs:
@@ -1563,6 +1564,7 @@ def build_sitemap():
     for a in AREAS:
         urls.append((f"{BASE_URL}/areas/{a['slug']}.html", "0.8", "monthly"))
     urls.extend([
+        (f"{BASE_URL}/feed.xml", "0.7", "weekly"),
         (f"{BASE_URL}/llms.txt", "0.7", "monthly"),
         (f"{BASE_URL}/llms-full.txt", "0.7", "monthly"),
         (f"{BASE_URL}/privacy.html", "0.3", "yearly"),
