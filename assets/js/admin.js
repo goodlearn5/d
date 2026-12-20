@@ -509,20 +509,27 @@
 
   function matchAreaInfoFromOrder(order) {
     var list = CFG.areas || [];
-    if (order.area_slug) {
-      var bySlug = list.find(function (a) {
-        return a.slug === order.area_slug;
-      });
-      if (bySlug) return bySlug;
+    var bySlugMap = {};
+    list.forEach(function (a) {
+      bySlugMap[a.slug] = a;
+    });
+    if (order.area_slug && bySlugMap[order.area_slug]) {
+      return bySlugMap[order.area_slug];
     }
     var loc = String(order.location || "");
     for (var i = 0; i < list.length; i++) {
       var shortKey = list[i].label.slice(0, 4).replace(/[（・]/g, "");
       if (shortKey && loc.indexOf(shortKey) !== -1) return list[i];
     }
-    if (loc.indexOf("嘉義") !== -1) return list[0];
-    if (loc.indexOf("高雄") !== -1) return list[12];
-    return list[5]; // 預設台南永康
+    if (/台北|臺北|新北|雙北|基隆/.test(loc)) return bySlugMap["taipei-newtaipei"] || list[0];
+    if (/桃園|中壢|龜山|觀音|林口|蘆竹/.test(loc)) return bySlugMap["taoyuan-industrial"] || list[0];
+    if (/新竹|竹科|竹北|湖口|苗栗|竹南|頭份/.test(loc)) return bySlugMap["hsinchu-miaoli"] || list[0];
+    if (/台中|臺中|中科|西屯|大里|太平|神岡|豐原/.test(loc)) return bySlugMap["taichung-industrial"] || list[0];
+    if (/彰化|彰濱|南投|雲林|斗六|麥寮/.test(loc)) return bySlugMap["changhua-nantou-yunlin"] || list[0];
+    if (/屏東|宜蘭|花蓮|台東|臺東/.test(loc)) return bySlugMap["pingtung-east"] || list[0];
+    if (loc.indexOf("嘉義") !== -1) return bySlugMap["chiayi-city"] || list[0];
+    if (loc.indexOf("高雄") !== -1) return bySlugMap["kaohsiung-renwu"] || list[0];
+    return bySlugMap["tainan-yongkang"] || list[0];
   }
 
   function renderFollowupTab() {
@@ -1310,7 +1317,7 @@
 
   function initPortfolioFormOptions() {
     if (areaSelectEl && Array.isArray(CFG.areas)) {
-      var groups = { 嘉義: [], 台南: [], 高雄: [] };
+      var groups = {};
       CFG.areas.forEach(function (a) {
         if (!groups[a.region]) groups[a.region] = [];
         groups[a.region].push(a);

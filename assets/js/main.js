@@ -308,12 +308,15 @@
       activeRegionFilter === "all"
         ? allPortfolioCases
         : allPortfolioCases.filter(function (c) {
+            if (activeRegionFilter === "高雄") {
+              return c.region === "高雄" || c.region === "屏東・東部";
+            }
             return c.region === activeRegionFilter;
           });
 
     if (!filtered.length) {
       homePortfolioGrid.innerHTML =
-        '<p class="live-portfolio-empty">此分區近期實績整理上傳中，歡迎瀏覽全部地區完工紀錄或直接來電洽詢。</p>';
+        '<p class="live-portfolio-empty">本區近期專案實績整理上傳中（全台各縣市皆可調度出車），歡迎瀏覽全部完工紀錄或直接傳照洽詢。</p>';
       return;
     }
 
@@ -346,9 +349,9 @@
     }
 
     if (subtitleEl) {
-      subtitleEl.textContent = exactMatches.length
+      subtitleEl.textContent = realExact.length
         ? "由工程車現場完工直接拍照上傳之本區與鄰近工地實績"
-        : "由工程車現場完工直接拍照上傳之" + (targetRegion || "嘉南高") + "近期工地實績";
+        : "由工程車現場完工直接拍照上傳之" + (targetRegion || "全台") + "近期工地實績";
     }
 
     areaPortfolioGrid.innerHTML = combined.map(buildPortfolioCardHtml).join("");
@@ -1151,7 +1154,7 @@
       }
 
       if (!location) {
-        showFormError("請填寫施作縣市或鄉鎮區（服務範圍：嘉義、台南、高雄）。");
+        showFormError("請填寫施作縣市或鄉鎮區（全台各縣市皆可調度服務）。");
         if (locEl) locEl.focus();
         return;
       }

@@ -93,6 +93,11 @@
     ],
 
     areas: [
+      { slug: "taipei-newtaipei", region: "北部", label: "雙北（台北・新北五股/土城/樹林）" },
+      { slug: "taoyuan-industrial", region: "北部", label: "桃園（龜山・中壢・觀音・華亞園區）" },
+      { slug: "hsinchu-miaoli", region: "北部", label: "新竹・苗栗（竹科・湖口・竹南園區）" },
+      { slug: "taichung-industrial", region: "中部", label: "台中（台中工業區・中科・精密園區）" },
+      { slug: "changhua-nantou-yunlin", region: "中部", label: "彰化・南投・雲林（彰濱・南崗・斗六）" },
       { slug: "chiayi-city", region: "嘉義", label: "嘉義市（東區・西區）" },
       { slug: "chiayi-minxiong", region: "嘉義", label: "嘉義民雄・頭橋工業區" },
       { slug: "chiayi-taibao", region: "嘉義", label: "嘉義太保・嘉太・馬稠後" },
@@ -110,7 +115,8 @@
       { slug: "kaohsiung-gangshan", region: "高雄", label: "高雄岡山・路竹・本洲園區" },
       { slug: "kaohsiung-daliao", region: "高雄", label: "高雄大寮・鳳山（大發/和發）" },
       { slug: "kaohsiung-xiaogang", region: "高雄", label: "高雄小港・前鎮（臨海工業區）" },
-      { slug: "kaohsiung-downtown", region: "高雄", label: "高雄市區（三民/苓雅/鼓山等）" }
+      { slug: "kaohsiung-downtown", region: "高雄", label: "高雄市區（三民/苓雅/鼓山等）" },
+      { slug: "pingtung-east", region: "屏東・東部", label: "屏東・宜花東（屏南園區・東部專案）" }
     ]
   };
 

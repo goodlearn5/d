@@ -109,7 +109,7 @@ def main():
     統編 61536769
   </text>
   <text x="1003" y="146" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="13.5" fill="#CBD5E1">
-    服務地區：嘉義・台南・高雄
+    服務地區：全台各縣市專案出車
   </text>
 
   <!-- Section 1: 商工登記與承攬資格基本資料 -->
@@ -132,7 +132,7 @@ def main():
   <text x="86" y="366" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#0066B8">登記機關</text>
   <text x="210" y="366" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" fill="#1E293B">嘉義縣政府（民國 115 年 11 月 04 日核准）</text>
   <text x="618" y="366" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#0066B8">服務範圍</text>
-  <text x="742" y="366" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#1E293B">嘉義縣市・臺南市・高雄市全區</text>
+  <text x="742" y="366" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#1E293B">全台各縣市（北・中・南本島全區專案調度）</text>
 
   <text x="86" y="415" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="17" font-weight="700" fill="#0066B8">登記範疇</text>
   <text x="210" y="415" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="16.5" fill="#1E293B">疏濬業、廢（污）水處理業、廢棄物清除／清理／處理業、建築物清潔服務業、其他環境衛生及污染防治服務業</text>
@@ -237,7 +237,7 @@ def main():
   </text>
 
   <text x="595" y="1652" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="13.5" fill="#64748B">
-    嵹基環保清潔工程 ｜ 統一編號：61536769 ｜ 服務地區：嘉義・台南・高雄 ｜ 本規格書歡迎附於貴單位內部請購簽呈或管委會提案備查
+    嵹基環保清潔工程 ｜ 統一編號：61536769 ｜ 服務地區：全台各縣市（北・中・南專案出車） ｜ 本規格書歡迎附於貴單位內部請購簽呈或管委會提案備查
   </text>
 </svg>
 """
