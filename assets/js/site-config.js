@@ -5,8 +5,18 @@
 (function (global) {
   "use strict";
 
+  var defaultBaseUrl = "https://xn--ruqq1ruueomay97dpzbl8pr7k.com";
+  if (
+    typeof window !== "undefined" &&
+    window.location &&
+    window.location.hostname === "goodlearn5.github.io"
+  ) {
+    defaultBaseUrl = "https://goodlearn5.github.io/d";
+  }
+
   var SITE_CONFIG = {
-    baseUrl: "https://goodlearn5.github.io/d",
+    baseUrl: defaultBaseUrl,
+    displayDomain: "嵹基環保清潔工程.com",
     companyName: "嵹基環保清潔工程",
     taxId: "61536769",
     phoneRaw: "0978771779",

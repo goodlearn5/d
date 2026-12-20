@@ -224,7 +224,7 @@ def main():
     LINE 官方帳號 ID：@155hormp（右方掃碼可直接傳現場照片／短片詢價）
   </text>
   <text x="96" y="1578" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="15.5" fill="#CBD5E1">
-    線上報修（支援照片手指畫紅圈標註＋5~10秒反水短片直傳）：https://goodlearn5.github.io/d/
+    線上報修（支援照片手指畫紅圈標註＋反水短片直傳）：https://嵹基環保清潔工程.com
   </text>
 
   <!-- 白色 QR Code 底座 -->
@@ -247,6 +247,8 @@ def main():
     subprocess.check_call(
         ["/opt/homebrew/bin/rsvg-convert", "-f", "pdf", "-o", PDF_PATH, SVG_PATH]
     )
+    if os.path.exists(SVG_PATH):
+        os.remove(SVG_PATH)
     print("Generated A4 PDF:", PDF_PATH, "size:", os.path.getsize(PDF_PATH), "bytes")
 
 

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /dispatch/
 
-Sitemap: https://goodlearn5.github.io/d/sitemap.xml
+Sitemap: https://xn--ruqq1ruueomay97dpzbl8pr7k.com/sitemap.xml

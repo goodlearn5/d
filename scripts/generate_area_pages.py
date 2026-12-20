@@ -6,11 +6,11 @@ import json
 import os
 
 ROOT = "/Users/lijingyan/Desktop/阿姨"
-BASE_URL = "https://goodlearn5.github.io/d"
+BASE_URL = "https://xn--ruqq1ruueomay97dpzbl8pr7k.com"
 AREAS_DIR = os.path.join(ROOT, "areas")
 os.makedirs(AREAS_DIR, exist_ok=True)
 
-TODAY = "2026-12-19"
+TODAY = "2026-12-20"
 
 AREAS = [
     # ------------------------------------------------------------------ 嘉義 (5)

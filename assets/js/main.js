@@ -11,7 +11,7 @@
   "use strict";
 
   var CFG = window.JIANGJI_CONFIG || {
-    baseUrl: "https://goodlearn5.github.io/d",
+    baseUrl: "https://xn--ruqq1ruueomay97dpzbl8pr7k.com",
     companyName: "嵹基環保清潔工程",
     taxId: "61536769",
     phoneRaw: "0978771779",
