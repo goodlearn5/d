@@ -1223,10 +1223,8 @@
           savedCloud = false;
         }
 
-        // 背景同步觸發 Gmail 通知信（不阻塞已成功的雲端工單）
-        if (savedCloud) {
-          fireBackgroundEmailNotification(payload, timestamp).catch(function () {});
-        } else {
+        // 雲端成功時已由 Edge Function (dispatch-api) 伺服器端直寄 Gmail 附檔＋推播；僅在雲端離線時才走前端備援寄信
+        if (!savedCloud) {
           if (submitBtn) submitBtn.textContent = "正在自動寄送通知信...";
           sentEmail = await fireBackgroundEmailNotification(payload, timestamp);
         }
