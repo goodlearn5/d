@@ -6,7 +6,7 @@ import json
 import os
 
 ROOT = "/Users/lijingyan/Desktop/阿姨"
-BASE_URL = "https://xn--ruqq1ruueomay97dpzbl8pr7k.com"
+BASE_URL = "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com"
 AREAS_DIR = os.path.join(ROOT, "areas")
 os.makedirs(AREAS_DIR, exist_ok=True)
 

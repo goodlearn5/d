@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /dispatch/
 
-Sitemap: https://xn--ruqq1ruueomay97dpzbl8pr7k.com/sitemap.xml
+Sitemap: https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/sitemap.xml

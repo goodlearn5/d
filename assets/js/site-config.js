@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  var defaultBaseUrl = "https://xn--ruqq1ruueomay97dpzbl8pr7k.com";
+  var defaultBaseUrl = "https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com";
   if (
     typeof window !== "undefined" &&
     window.location &&
@@ -16,7 +16,7 @@
 
   var SITE_CONFIG = {
     baseUrl: defaultBaseUrl,
-    displayDomain: "嵹基環保清潔工程.com",
+    displayDomain: "www.嵹基環保清潔工程.com",
     companyName: "嵹基環保清潔工程",
     taxId: "61536769",
     phoneRaw: "0978771779",
