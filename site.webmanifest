@@ -1,15 +1,25 @@
 {
   "name": "嵹基環保清潔工程",
   "short_name": "嵹基環保工程",
-  "description": "政府立案環保清潔與專業疏濬工程行（服務地區：嘉義、台南、高雄）：箱涵涵管清淤、防火巷水溝清疏、污水管線清洗、截油槽抽取、高壓水刀通管、18米深污泥抽取與水泥油塊切除。",
-  "start_url": "./index.html",
+  "description": "政府立案環保清潔與專業疏濬工程行（統編 61536769・全台服務）：高壓水刀車通管、清溝車溝渠箱涵清淤、防火巷水溝清理、油槽截油槽與污泥桶槽抽洗、18米深抽泥車與水泥油塊切除。",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#0066B8",
+  "theme_color": "#00223D",
   "lang": "zh-Hant-TW",
   "icons": [
     {
-      "src": "./assets/img/favicon.svg",
+      "src": "/assets/img/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

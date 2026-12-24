@@ -1098,6 +1098,9 @@ def build_area_page(area):
     <meta name="twitter:description" content="{esc(area['meta_desc'])}" />
     <meta name="twitter:image" content="{BASE_URL}/assets/img/og-cover.png" />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1527,6 +1530,9 @@ def build_index_hub():
     <meta property="og:description" content="{esc(desc)}" />
     <meta property="og:url" content="{canonical}" />
     <meta property="og:image" content="{BASE_URL}/assets/img/og-cover.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
