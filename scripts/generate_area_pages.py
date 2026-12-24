@@ -1175,9 +1175,27 @@ def build_area_page(area):
         </div>
       </section>
 
-      <!-- 鄰近地區內部連結 -->
+      <!-- 本區支援之 12 大工程車種與俗稱專項 ＋ 鄰近地區內部連結 -->
       <section class="section section--white section--stacked section--stacked-2">
         <div class="container">
+          <div class="area-hub-card" style="margin-bottom: 24px;">
+            <h3>{esc(area['short_name'])}｜支援出勤車種、清淤項目與現場俗稱專頁 <span>12 SPECIALTY SERVICES</span></h3>
+            <div class="area-chip-list">
+              <a class="area-chip" href="../services/hydro-jet-truck.html">{esc(area['prefill'])}高壓水刀車・洗管車</a>
+              <a class="area-chip" href="../services/ditch-cleaning-truck.html">{esc(area['prefill'])}清溝車・溝渠明暗溝清淤</a>
+              <a class="area-chip" href="../services/grease-oil-tank-cleaning.html">{esc(area['prefill'])}油槽清理・抽油槽・洗截油槽</a>
+              <a class="area-chip" href="../services/sludge-pumping-truck-18m.html">{esc(area['prefill'])}18米抽泥車（吸泥車）・廢水池深抽</a>
+              <a class="area-chip" href="../services/cement-pipe-milling.html">{esc(area['prefill'])}水泥堵管免敲地磚水刀切除</a>
+              <a class="area-chip" href="../services/hard-grease-pipe-cutting.html">{esc(area['prefill'])}廚房硬化油塊切除・反水搶通</a>
+              <a class="area-chip" href="../services/industrial-drum-tank-cleaning.html">{esc(area['prefill'])}工業FRP與不鏽鋼污泥桶槽清洗</a>
+              <a class="area-chip" href="../services/box-culvert-pipe-dredging.html">{esc(area['prefill'])}雨水箱涵・過路水泥涵管清疏</a>
+              <a class="area-chip" href="../services/narrow-alley-drain-cleaning.html">{esc(area['prefill'])}窄巷防火巷水溝50米拉管清溝</a>
+              <a class="area-chip" href="../services/sewage-main-pipe-cleaning.html">{esc(area['prefill'])}大樓地下室污水橫吊管清洗保養</a>
+              <a class="area-chip" href="../services/factory-annual-maintenance.html">{esc(area['prefill'])}工廠歲修清淤・局限空間氣體檢點</a>
+              <a class="area-chip" href="../services/construction-handover-dredging.html">{esc(area['prefill'])}營造工地使照竣工驗收清溝切管</a>
+            </div>
+          </div>
+
           <div class="area-hub-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
             <div class="area-hub-card">
               <h3>{esc(area['region'])}地區鄰近服務範圍 <span>NEARBY</span></h3>
@@ -1554,6 +1572,20 @@ def build_index_hub():
 
 
 def build_sitemap():
+    service_slugs = [
+        "hydro-jet-truck",
+        "ditch-cleaning-truck",
+        "grease-oil-tank-cleaning",
+        "sludge-pumping-truck-18m",
+        "cement-pipe-milling",
+        "hard-grease-pipe-cutting",
+        "industrial-drum-tank-cleaning",
+        "box-culvert-pipe-dredging",
+        "narrow-alley-drain-cleaning",
+        "sewage-main-pipe-cleaning",
+        "factory-annual-maintenance",
+        "construction-handover-dredging",
+    ]
     guide_slugs = [
         "hydro-jet-ditch-truck-dispatch",
         "cement-pipe-cutting",
@@ -1565,9 +1597,14 @@ def build_sitemap():
     ]
     urls = [
         (f"{BASE_URL}/", "1.0", "weekly"),
+        (f"{BASE_URL}/services/", "0.95", "weekly"),
+    ]
+    for ss in service_slugs:
+        urls.append((f"{BASE_URL}/services/{ss}.html", "0.92", "monthly"))
+    urls.extend([
         (f"{BASE_URL}/tools/diagnose.html", "0.95", "monthly"),
         (f"{BASE_URL}/guides/", "0.95", "weekly"),
-    ]
+    ])
     for gs in guide_slugs:
         urls.append((f"{BASE_URL}/guides/{gs}.html", "0.9", "monthly"))
     urls.append((f"{BASE_URL}/areas/", "0.9", "monthly"))
