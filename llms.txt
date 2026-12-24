@@ -28,6 +28,7 @@
 ## 六大核心工程技術指南 (Technical Pillar Guides)
 
 - [全部工程技術指南總覽](https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/guides/): 六大高難度清淤與免開挖切管實務決策表。
+- [該叫水刀車、清溝車還是抽泥車？溝渠清淤與油槽抽取出車選型對照表](https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/guides/hydro-jet-ditch-truck-dispatch.html): 高壓水刀車、沖吸清溝車、18米抽泥車（吸泥車）與一般抽水肥車完整工況對照。
 - [工地排水管水泥灌漿堵死免敲地板切除指南](https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/guides/cement-pipe-cutting.html): 高壓旋轉銑削水刀可行性判斷表、管材耐壓評估與驗收搶通流程。
 - [地下 18 米深筏基坑與沉澱池污泥深抽原理與實務](https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/guides/deep-18m-sludge-pumping.html): 為何一般抽水肥車超過 8 米吸不上來？大氣壓吸程物理極限與水力造漿高揚程深抽解析。
 - [工廠廢水污泥桶槽（FRP／不鏽鋼）抽泥與局限空間職安 SOP](https://www.xn--ruqq1ruueomay97dpzbl8pr7k.com/guides/industrial-tank-cleaning-sop.html): 四用氣體偵測標準、免入槽遠端抽洗與廢清法合規流向。

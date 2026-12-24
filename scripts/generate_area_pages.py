@@ -991,7 +991,8 @@ def render_shared_footer():
 
 def build_area_page(area):
     canonical = f"{BASE_URL}/areas/{area['slug']}.html"
-    title = f"{area['h1_area']}水刀通管・18米深抽污泥・水泥油塊切除・箱涵水溝清淤｜嵹基環保清潔工程"
+    title = f"{area['h1_area']}高壓水刀車・清溝車溝渠箱涵清淤・油槽截油槽抽取・18米抽泥車・水泥油塊切除｜嵹基環保清潔工程"
+    area_keywords = f"{area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}抽泥車, {area['h1_area']}油槽清理, {area['h1_area']}截油槽, {area['h1_area']}溝渠清淤, {area['h1_area']}水刀通管, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
 
     ld_breadcrumb = {
         "@context": "https://schema.org",
@@ -1013,6 +1014,13 @@ def build_area_page(area):
         "telephone": "+886-978-771-779",
         "sameAs": ["https://lin.ee/78j4KvY"],
         "description": area["meta_desc"],
+        "knowsAbout": [
+            "高壓水刀車通管與污水管清洗",
+            "清溝車溝渠清淤、箱涵涵管與防火巷水溝清疏",
+            "餐廳與工廠油槽（截油槽）抽油槽、洗油槽",
+            "18米高揚程抽泥車（吸泥車）與污泥桶槽抽洗",
+            "管內水泥塊與硬化油塊免開挖切除",
+        ],
         "areaServed": [
             {"@type": "AdministrativeArea", "name": area["admin_area"]},
             *[{"@type": "Place", "name": z} for z in area["zones"]],
@@ -1069,6 +1077,7 @@ def build_area_page(area):
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{esc(title)}</title>
     <meta name="description" content="{esc(area['meta_desc'])}" />
+    <meta name="keywords" content="{esc(area_keywords)}" />
     <meta name="theme-color" content="#0066B8" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href="{canonical}" />
@@ -1120,7 +1129,7 @@ def build_area_page(area):
           </nav>
 
           <span class="hero__pill">主師傅攜重裝備親作・不層層轉包 · 統一編號 61536769 · {esc(area['region'])}地區派工</span>
-          <h1>{esc(area['h1_area'])}<br /><span style="color:#38bdf8;">水刀通管・18米深抽污泥・水泥油塊切除</span></h1>
+          <h1>{esc(area['h1_area'])}<br /><span style="color:#38bdf8;">高壓水刀車・清溝車溝渠清淤・油槽抽取・18米抽泥車・水泥切除</span></h1>
           <p class="area-hero__lead">{esc(area['hero_lead'])}</p>
 
           <div class="area-zone-tags" aria-label="本頁重點支援範圍">
@@ -1546,6 +1555,7 @@ def build_index_hub():
 
 def build_sitemap():
     guide_slugs = [
+        "hydro-jet-ditch-truck-dispatch",
         "cement-pipe-cutting",
         "deep-18m-sludge-pumping",
         "industrial-tank-cleaning-sop",
