@@ -458,7 +458,7 @@ def render_footer():
 
 def build_service_page(s: dict) -> str:
     canonical = f"{BASE_URL}/services/{s['slug']}.html"
-    kw_str = ", ".join(s["synonyms"] + ["嵹基環保清潔工程", "全台服務", "0978-771-779"])
+    kw_str = ", ".join(["嵹基", "嵹基環保", "嵹基工程"] + s["synonyms"] + ["嵹基環保清潔工程", "全台服務", "0978-771-779"])
 
     ld_graph = {
         "@context": "https://schema.org",
@@ -474,6 +474,7 @@ def build_service_page(s: dict) -> str:
                     "@type": "HomeAndConstructionBusiness",
                     "@id": f"{BASE_URL}/#organization",
                     "name": "嵹基環保清潔工程",
+                    "alternateName": ["嵹基", "嵹基環保", "嵹基工程"],
                     "taxID": "61536769",
                     "telephone": "+886-978-771-779",
                     "url": f"{BASE_URL}/",
@@ -482,7 +483,7 @@ def build_service_page(s: dict) -> str:
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 1, "name": "嵹基首頁", "item": f"{BASE_URL}/"},
                     {"@type": "ListItem", "position": 2, "name": "12大工程車種與服務項目", "item": f"{BASE_URL}/services/"},
                     {"@type": "ListItem", "position": 3, "name": s["name"], "item": canonical},
                 ],
@@ -556,7 +557,7 @@ def build_service_page(s: dict) -> str:
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{esc(s['title'])}</title>
+    <title>{esc(s['title'].replace('｜嵹基環保清潔工程', '｜嵹基・嵹基環保清潔工程'))}</title>
     <meta name="description" content="{esc(s['meta_desc'])}" />
     <meta name="keywords" content="{esc(kw_str)}" />
     <meta name="theme-color" content="#00223D" />
@@ -595,7 +596,7 @@ def build_service_page(s: dict) -> str:
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <a href="index.html">12大車種與工項</a>
             <span aria-hidden="true">/</span>
@@ -742,7 +743,7 @@ def build_services_hub() -> str:
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <span>12大車種與清淤工項總覽</span>
           </nav>

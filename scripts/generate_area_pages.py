@@ -991,14 +991,14 @@ def render_shared_footer():
 
 def build_area_page(area):
     canonical = f"{BASE_URL}/areas/{area['slug']}.html"
-    title = f"{area['h1_area']}高壓水刀車・清溝車溝渠箱涵清淤・油槽截油槽抽取・18米抽泥車・水泥油塊切除｜嵹基環保清潔工程"
-    area_keywords = f"{area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}抽泥車, {area['h1_area']}油槽清理, {area['h1_area']}截油槽, {area['h1_area']}溝渠清淤, {area['h1_area']}水刀通管, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
+    title = f"{area['h1_area']}高壓水刀車・清溝車溝渠箱涵清淤・油槽截油槽抽取・18米抽泥車・水泥油塊切除｜嵹基・嵹基環保清潔工程"
+    area_keywords = f"嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}抽泥車, {area['h1_area']}油槽清理, {area['h1_area']}截油槽, {area['h1_area']}溝渠清淤, {area['h1_area']}水刀通管, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
 
     ld_breadcrumb = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 1, "name": "嵹基首頁", "item": f"{BASE_URL}/"},
             {"@type": "ListItem", "position": 2, "name": "全台服務地區", "item": f"{BASE_URL}/areas/"},
             {"@type": "ListItem", "position": 3, "name": area["short_name"], "item": canonical},
         ],
@@ -1007,7 +1007,8 @@ def build_area_page(area):
     ld_business = {
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
-        "name": f"嵹基環保清潔工程（{area['short_name']}服務區）",
+        "name": f"嵹基｜嵹基環保清潔工程（{area['short_name']}服務區）",
+        "alternateName": ["嵹基", "嵹基環保", "嵹基工程", "嵹基環保清潔工程"],
         "url": canonical,
         "image": f"{BASE_URL}/assets/img/og-cover.png",
         "taxID": "61536769",
@@ -1124,7 +1125,7 @@ def build_area_page(area):
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <a href="index.html">全台服務地區</a>
             <span aria-hidden="true">/</span>
@@ -1509,7 +1510,7 @@ def build_index_hub():
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 1, "name": "嵹基首頁", "item": f"{BASE_URL}/"},
             {"@type": "ListItem", "position": 2, "name": "全台服務地區總覽", "item": canonical},
         ],
     }
@@ -1550,7 +1551,7 @@ def build_index_hub():
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <span>全台服務地區總覽</span>
           </nav>

@@ -448,7 +448,7 @@ def render_footer():
 
 def build_guide_page(g: dict) -> str:
     canonical = f"{BASE_URL}/guides/{g['slug']}.html"
-    full_title = f"{g['title']}｜嵹基環保清潔工程"
+    full_title = f"{g['title']}｜嵹基・嵹基環保清潔工程"
 
     ld_graph = {
         "@context": "https://schema.org",
@@ -457,6 +457,7 @@ def build_guide_page(g: dict) -> str:
                 "@type": "HomeAndConstructionBusiness",
                 "@id": f"{BASE_URL}/#organization",
                 "name": "嵹基環保清潔工程",
+                "alternateName": ["嵹基", "嵹基環保", "嵹基工程"],
                 "url": f"{BASE_URL}/",
                 "taxID": "61536769",
                 "telephone": "+886-978-771-779",
@@ -487,7 +488,7 @@ def build_guide_page(g: dict) -> str:
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "首頁", "item": f"{BASE_URL}/"},
+                    {"@type": "ListItem", "position": 1, "name": "嵹基首頁", "item": f"{BASE_URL}/"},
                     {"@type": "ListItem", "position": 2, "name": "工程技術指南", "item": f"{BASE_URL}/guides/"},
                     {"@type": "ListItem", "position": 3, "name": g["short_title"], "item": canonical},
                 ],
@@ -600,7 +601,7 @@ def build_guide_page(g: dict) -> str:
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <a href="index.html">工程技術指南</a>
             <span aria-hidden="true">/</span>
@@ -774,7 +775,7 @@ def build_guides_hub() -> str:
       <section class="area-hero">
         <div class="container">
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
-            <a href="../index.html">首頁</a>
+            <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
             <span>工程技術實務指南</span>
           </nav>
