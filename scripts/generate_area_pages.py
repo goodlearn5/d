@@ -992,7 +992,7 @@ def render_shared_footer():
 def build_area_page(area):
     canonical = f"{BASE_URL}/areas/{area['slug']}.html"
     title = f"{area['h1_area']}高壓水刀車・清溝車溝渠箱涵清淤・油槽截油槽抽取・18米抽泥車・水泥油塊切除｜嵹基・嵹基環保清潔工程"
-    area_keywords = f"嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}抽泥車, {area['h1_area']}油槽清理, {area['h1_area']}截油槽, {area['h1_area']}溝渠清淤, {area['h1_area']}水刀通管, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
+    area_keywords = f"嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}清水溝, {area['h1_area']}暗溝沖洗, {area['h1_area']}抽油槽, {area['h1_area']}儲水槽清洗, {area['h1_area']}污水槽清洗, {area['h1_area']}儲油桶清洗, {area['h1_area']}污泥清淤, {area['h1_area']}汙泥清淤, {area['h1_area']}道路清洗, {area['h1_area']}水池清淤, {area['h1_area']}抽泥車, {area['h1_area']}截油槽, {area['h1_area']}水刀通管, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
 
     ld_breadcrumb = {
         "@context": "https://schema.org",
@@ -1016,11 +1016,12 @@ def build_area_page(area):
         "sameAs": ["https://lin.ee/78j4KvY"],
         "description": area["meta_desc"],
         "knowsAbout": [
-            "高壓水刀車通管與污水管清洗",
-            "清溝車溝渠清淤、箱涵涵管與防火巷水溝清疏",
-            "餐廳與工廠油槽（截油槽）抽油槽、洗油槽",
-            "18米高揚程抽泥車（吸泥車）與污泥桶槽抽洗",
-            "管內水泥塊與硬化油塊免開挖切除",
+            "高壓水刀車通管與污水管（汙水管）清洗",
+            "清水溝、暗溝沖洗、清溝車溝渠清淤、箱涵涵管與防火巷水溝清疏",
+            "餐廳與工廠抽油槽（截油槽）、儲油桶清洗與廢油槽抽洗",
+            "儲（污）水槽清洗（汙水槽清洗）與水池清淤（蓄水池／滯洪池／沉砂池）",
+            "污泥清淤（汙泥清淤）、18米高揚程抽泥車（吸泥車）與污泥桶槽抽洗",
+            "工地與廠區道路清洗、管內水泥塊與硬化油塊免開挖切除",
         ],
         "areaServed": [
             {"@type": "AdministrativeArea", "name": area["admin_area"]},
@@ -1179,15 +1180,15 @@ def build_area_page(area):
         </div>
       </section>
 
-      <!-- 本區支援之 12 大工程車種與俗稱專項 ＋ 鄰近地區內部連結 -->
+      <!-- 本區支援之 16 大工程車種與俗稱專項 ＋ 鄰近地區內部連結 -->
       <section class="section section--white section--stacked section--stacked-2">
         <div class="container">
           <div class="area-hub-card" style="margin-bottom: 24px;">
-            <h3>{esc(area['short_name'])}｜支援出勤車種、清淤項目與現場俗稱專頁 <span>12 SPECIALTY SERVICES</span></h3>
+            <h3>{esc(area['short_name'])}｜支援出勤車種、清淤項目與現場俗稱專頁 <span>16 SPECIALTY SERVICES</span></h3>
             <div class="area-chip-list">
               <a class="area-chip" href="../services/hydro-jet-truck.html">{esc(area['prefill'])}高壓水刀車・洗管車</a>
-              <a class="area-chip" href="../services/ditch-cleaning-truck.html">{esc(area['prefill'])}清溝車・溝渠明暗溝清淤</a>
-              <a class="area-chip" href="../services/grease-oil-tank-cleaning.html">{esc(area['prefill'])}油槽清理・抽油槽・洗截油槽</a>
+              <a class="area-chip" href="../services/ditch-cleaning-truck.html">{esc(area['prefill'])}清水溝・清溝車・暗溝沖洗</a>
+              <a class="area-chip" href="../services/grease-oil-tank-cleaning.html">{esc(area['prefill'])}抽油槽・油槽清理・洗截油槽</a>
               <a class="area-chip" href="../services/sludge-pumping-truck-18m.html">{esc(area['prefill'])}18米抽泥車（吸泥車）・廢水池深抽</a>
               <a class="area-chip" href="../services/cement-pipe-milling.html">{esc(area['prefill'])}水泥堵管免敲地磚水刀切除</a>
               <a class="area-chip" href="../services/hard-grease-pipe-cutting.html">{esc(area['prefill'])}廚房硬化油塊切除・反水搶通</a>
@@ -1197,6 +1198,10 @@ def build_area_page(area):
               <a class="area-chip" href="../services/sewage-main-pipe-cleaning.html">{esc(area['prefill'])}大樓地下室污水橫吊管清洗保養</a>
               <a class="area-chip" href="../services/factory-annual-maintenance.html">{esc(area['prefill'])}工廠歲修清淤・局限空間氣體檢點</a>
               <a class="area-chip" href="../services/construction-handover-dredging.html">{esc(area['prefill'])}營造工地使照竣工驗收清溝切管</a>
+              <a class="area-chip" href="../services/water-sewage-tank-cleaning.html">{esc(area['prefill'])}儲（污）水槽清洗・水池清淤</a>
+              <a class="area-chip" href="../services/oil-drum-storage-tank-cleaning.html">{esc(area['prefill'])}儲油桶清洗・廢油槽切削油槽抽洗</a>
+              <a class="area-chip" href="../services/road-surface-culvert-flushing.html">{esc(area['prefill'])}道路清洗・工地路面與暗溝沖洗</a>
+              <a class="area-chip" href="../services/sludge-dredging-pond-cleaning.html">{esc(area['prefill'])}污泥清淤（汙泥清淤）・沉砂池抽泥</a>
             </div>
           </div>
 
@@ -1261,6 +1266,9 @@ def build_area_page(area):
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="桶槽污泥抽取清洗" /><span>桶槽污泥抽取清洗</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="專抽 18 米深污泥" /><span>專抽 18 米深污泥</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="水泥塊／油塊切除" /><span>水泥塊／油塊切除</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="儲（污）水槽／水池清淤" /><span>儲（污）水槽／水池清淤</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="儲油桶／廢油槽清洗" /><span>儲油桶／廢油槽清洗</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="道路清洗／暗溝沖洗" /><span>道路清洗／暗溝沖洗</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="其他專案" /><span>其他專案</span></label>
                     </div>
                   </div>
@@ -1592,6 +1600,10 @@ def build_sitemap():
         "sewage-main-pipe-cleaning",
         "factory-annual-maintenance",
         "construction-handover-dredging",
+        "water-sewage-tank-cleaning",
+        "oil-drum-storage-tank-cleaning",
+        "road-surface-culvert-flushing",
+        "sludge-dredging-pond-cleaning",
     ]
     guide_slugs = [
         "hydro-jet-ditch-truck-dispatch",
@@ -1650,10 +1662,11 @@ def main():
     with open(os.path.join(AREAS_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index_hub())
 
+    sitemap_xml = build_sitemap()
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(build_sitemap())
+        f.write(sitemap_xml)
 
-    print(f"Generated {len(AREAS)} area pages + areas/index.html + sitemap.xml ({len(AREAS)+4} URLs).")
+    print(f"Generated {len(AREAS)} area pages + areas/index.html + sitemap.xml ({sitemap_xml.count('<loc>')} URLs).")
 
 
 if __name__ == "__main__":
