@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-生成嵹基環保清潔工程：12 大「車種 × 工項 × 現場俗稱」高密度 SEO 著陸專頁 (services/*.html) 與全詞庫總覽頁 services/index.html
+生成嵹基環保清潔工程：18 大「車種 × 工項 × 現場俗稱」高密度 SEO 著陸專頁 (services/*.html) 與全詞庫總覽頁 services/index.html
 每一頁針對台灣工地、廠務、餐廳、管委會與一般民眾常用口語搜尋詞建立獨立 <title>、<h1>、Service Schema (alternateName 同義詞陣列) 與 24 縣市交叉內鏈。
 """
 
@@ -447,6 +447,58 @@ SERVICES = [
             ("不確定現場污泥量與清淤方式，怎麼請師傅估價最快？", "請直接拍下水池／槽體現況照片（或用竹竿探測大概泥厚），傳至官網報修表單或官方 LINE (@155hormp)，主師傅即可快速為您評估！"),
         ],
     },
+    {
+        "slug": "wet-scrubber-tank-cleaning",
+        "code": "SCRUBBER TANK 17",
+        "name": "洗滌塔（水洗塔）水槽清淤・空污循環水槽抽泥",
+        "h1": "洗滌塔（水洗塔）水槽清淤・廢氣洗滌塔循環水槽抽污泥與免入槽高壓清洗",
+        "title": "洗滌塔水槽清淤・水洗塔水槽清淤・廢氣洗滌塔清洗抽泥｜嵹基環保清潔工程",
+        "meta_desc": "工廠空污防制設備專業「洗滌塔水槽清淤、水洗塔水槽清淤、濕式廢氣洗滌塔循環水槽抽污泥（抽汙泥）、酸鹼洗滌塔結晶鹽類與底泥抽洗」。開孔強制通風與四用氣體檢點，槽外遠端免入槽強力真空抽泥＋高壓水刀洗槽。統編 61536769 全台出車 0978-771-779。",
+        "img": "../assets/img/ba-drumtank-before.jpg",
+        "after_img": "../assets/img/ba-drumtank-after.jpg",
+        "synonyms": [
+            "洗滌塔水槽清淤", "水洗塔水槽清淤", "洗滌塔清淤", "水洗塔清淤", "洗滌塔水槽清洗", "水洗塔水槽清洗",
+            "洗滌塔抽污泥", "洗滌塔抽汙泥", "廢氣洗滌塔水槽清洗", "濕式洗滌塔清淤", "空污洗滌塔循環水槽抽泥",
+            "酸鹼洗滌塔底泥清除", "水洗塔結晶鹽類清洗", "工廠空污塔水槽歲修清淤", "PP洗滌塔FRP洗滌塔水槽清洗"
+        ],
+        "summary": "科技廠、化工廠、表面處理電鍍廠、食品與金屬加工廠之空污防制「洗滌塔（水洗塔／濕式廢氣洗滌塔）」，底部循環水槽長期累積酸鹼中和結晶鹽泥、集塵粉體淤泥與生物菌膜，容易造成加藥pH計失準、循環泵浦吸入口堵塞燒毀或壓差飆高。嵹基以強力真空吸泥車搭配高壓水刀，免派員入塔即可快速抽乾底泥並洗淨槽壁結晶。",
+        "points": [
+            ("強力抽除洗滌塔底中和結晶鹽塊與重粉泥", "針對一般小沉水泵抽不動的高比重硫酸鹽／碳酸鹽結晶砂泥與濃稠底渣，以高壓水柱打散並同步大吸力真空抽清。"),
+            ("局限空間四用氣體檢點＋槽外免入槽遠端高壓洗槽", "遵循《職業安全衛生法》，開人孔先強制通風與 O₂/H₂S/CO/LEL 氣體偵測，由側邊檢修口伸入高壓水刀沖刷槽底與泵浦濾網死角，降低人員入槽化學與缺氧風險。"),
+            ("配合廠務歲修／假日停機快速清槽＋統編憑證", "單日高效率完成抽泥洗槽恢復空污塔循環效能，廢液底泥密封回收配合廠內廢水場或合法清運流向，開立統編 61536769 正式稅務憑證。"),
+        ],
+        "faqs": [
+            ("工廠 PP 或 FRP 洗滌塔（水洗塔）側邊人孔不大，不用派人鑽進去也能把底泥洗乾淨嗎？", "可以！只要開啟側邊檢修人孔法蘭，我們從塔外以高壓水刀水力切碎結晶底泥並同步伸入強力真空吸泥管回抽，安全又徹底。"),
+            ("工廠只有週末或歲修停機半天能洗水洗塔水槽，時間來得及嗎？", "請提前撥打 0978-771-779 或加 LINE (@155hormp) 傳送洗滌塔水槽外觀與人孔照片預約時段，主師傅重裝進場通常數小時內即可完成抽泥與高壓沖洗。"),
+        ],
+    },
+    {
+        "slug": "aquaculture-livestock-irrigation-dredging",
+        "code": "AGRI & AQUA DREDGING 18",
+        "name": "魚塭養殖池抽底泥・畜牧場廢水沼氣池抽污泥・農田灌溉溝渠清淤",
+        "h1": "魚塭清淤養殖池抽底泥・畜牧場廢水池／沼氣池抽污泥・農田灌溉溝渠清淤",
+        "title": "魚塭清淤・養殖池抽底泥・畜牧場廢水池沼氣池抽污泥・農田灌溉溝渠清淤｜嵹基環保清潔工程",
+        "meta_desc": "全台農漁牧重裝清淤專案：「魚塭清淤、養殖池／蝦池／文蛤池免下怪手岸邊抽底泥（不傷PE防水布與池底土堤）」、「畜牧場（養豬場／酪農牧場／養雞場）廢水池與沼氣池厭氧槽抽污泥（抽汙泥）」，以及「農田灌溉溝渠清淤、水圳與農地涵管高壓水刀疏通」。統編 61536769 專線 0978-771-779。",
+        "img": "../assets/img/service-deep18m.jpg",
+        "after_img": "",
+        "synonyms": [
+            "魚塭清淤", "魚塭抽底泥", "魚塭抽污泥", "魚塭抽汙泥", "養殖池清淤", "養殖池抽底泥", "蝦池清淤抽泥",
+            "文蛤池蛤蜊池清淤", "魚池抽淤泥", "畜牧場廢水池清淤", "畜牧場抽污泥", "畜牧場抽汙泥", "養豬場廢水池抽污泥",
+            "牧場酪農場廢水池清淤", "沼氣池抽污泥", "沼氣池清淤", "厭氧發酵槽抽底泥", "農田灌溉溝渠清淤",
+            "灌溉溝渠清淤", "農田水溝水圳清淤", "農路過路涵管疏通"
+        ],
+        "summary": "針對沿海與內陸養殖漁業、畜牧牧場及農田水利三大高難度現場：魚塭鋪設 PE 防水帆布怕怪手下池壓破、畜牧場厭氧沼氣池浮渣結硬殼且硫化氫甲烷濃度極高、農田灌溉水溝與過路涵管農路太窄大車進不去——嵹基主師傅以高壓水刀車、沖吸清溝車與 18 米高揚程抽泥車長距離拉管一次解決。",
+        "points": [
+            ("魚塭／養殖池岸邊遠距抽底泥（免怪手下池、不傷PE防水帆布與土堤）", "免放乾曬池苦等數週、更免怕重機械壓壞池底或刮破防水布！工程車停岸邊延伸 50～80 米管線，高壓水力造漿徹底抽除黑臭殘餌排泄底泥，改善水質亞硝酸與阿摩尼亞。"),
+            ("畜牧場廢水池・沼氣池（厭氧槽）水力破殼＋18米高揚程安全抽泥", "養豬場與酪農場原水池、厭氧沼氣池常結厚重纖維浮渣硬殼導致有效容積銳減；嚴格執行四用氣體（H₂S／CH₄ LEL）安全偵測，岸上高壓水刀破殼造漿並強力抽清濃稠糞泥。"),
+            ("農田灌溉溝渠・水圳・農路過路涵管高壓水刀清疏", "農路田埂狹窄可由外圍安全處長距離拉管，以反推高壓水刀車沖散灌溉水溝板結泥砂、雜草根系與塞死的農地過路水泥涵管，同步真空抽吸不淤塞下游農田。"),
+        ],
+        "faqs": [
+            ("我們的白蝦池／魚塭底下有鋪黑色 PE 防水布（帆布），你們抽底泥會不會弄破防水布？", "不會！我們不需要開怪手下池鏟土，而是從岸邊延伸軟管配合扇形水力擾動將表層腐敗底泥打成泥漿抽走，對 PE／HDPE 防水布與土堤最安全。"),
+            ("養豬場或牧場的厭氧池／沼氣池上面結一層很厚的硬渣殼，一般抽肥車吸不動怎麼辦？", "這正是高壓水刀＋高揚程抽泥車的強項！我們先在通風與氣體安全監測下，以高壓水束切開浮渣硬殼並將池底沉積粗纖維糞泥攪動造漿，再連續強力抽除，恢復廢水處理場與沼氣池原有容積。"),
+            ("農田旁邊的灌溉溝渠或過路涵管被土石雜草塞住，田埂路很小台車開不進來能清嗎？", "只要人員走得過去，我們的清溝車與水刀車可停在外面大條農路，拉 50 公尺以上的高壓管與吸泥管進去把涵管與灌溉溝徹底沖通抽乾淨！"),
+        ],
+    },
 ]
 
 
@@ -463,7 +515,7 @@ def render_header():
 
         <nav class="main-nav" aria-label="主導覽選單">
           <a href="../index.html#work">真實實績</a>
-          <a href="index.html">16大車種與工項</a>
+          <a href="index.html">18大車種與工項</a>
           <a href="../tools/diagnose.html">免費工程診斷器</a>
           <a href="../guides/index.html">技術指南</a>
           <a href="../areas/index.html">全台地區</a>
@@ -480,7 +532,7 @@ def render_header():
       <nav class="mobile-drawer" id="mobile-drawer" aria-label="行動版導覽">
         <ul class="mobile-drawer__list">
           <li><a href="../index.html">返回官方首頁</a></li>
-          <li><a href="index.html">16 大工程車種・工項與現場俗稱總覽</a></li>
+          <li><a href="index.html">18 大工程車種・工項與現場俗稱總覽</a></li>
           <li><a href="../tools/diagnose.html">30 秒線上工程可行性＆18M吸程診斷器</a></li>
           <li><a href="../guides/index.html">七大疑難工況深度技術指南</a></li>
           <li><a href="../areas/index.html">全台 24 大縣市＆工業區服務總覽</a></li>
@@ -493,11 +545,11 @@ def render_header():
 def render_footer():
     svc_links = "\n".join(
         f'              <li><a href="{s["slug"]}.html">{esc(s["name"])}</a></li>'
-        for s in SERVICES[:8]
+        for s in SERVICES[:9]
     )
     svc_links_2 = "\n".join(
         f'              <li><a href="{s["slug"]}.html">{esc(s["name"])}</a></li>'
-        for s in SERVICES[8:]
+        for s in SERVICES[9:]
     )
     return f"""    <footer class="site-footer">
       <div class="container">
@@ -584,7 +636,7 @@ def build_service_page(s: dict) -> str:
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "嵹基首頁", "item": f"{BASE_URL}/"},
-                    {"@type": "ListItem", "position": 2, "name": "16大工程車種與服務項目", "item": f"{BASE_URL}/services/"},
+                    {"@type": "ListItem", "position": 2, "name": "18大工程車種與服務項目", "item": f"{BASE_URL}/services/"},
                     {"@type": "ListItem", "position": 3, "name": s["name"], "item": canonical},
                 ],
             },
@@ -698,7 +750,7 @@ def build_service_page(s: dict) -> str:
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
             <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
-            <a href="index.html">16大車種與工項</a>
+            <a href="index.html">18大車種與工項</a>
             <span aria-hidden="true">/</span>
             <span>{esc(s['name'])}</span>
           </nav>
@@ -749,7 +801,7 @@ def build_service_page(s: dict) -> str:
           </div>
 
           <div class="area-hub-card">
-            <h3>其他主力工程車種與專項服務 <span>ALL 16 SERVICES</span></h3>
+            <h3>其他主力工程車種與專項服務 <span>ALL 18 SERVICES</span></h3>
             <div class="area-chip-list">
 {other_svcs}
             </div>
@@ -766,8 +818,8 @@ def build_service_page(s: dict) -> str:
 
 def build_services_hub() -> str:
     canonical = f"{BASE_URL}/services/"
-    title = "16大工程車種與清淤工項總覽：清水溝・水刀車・清溝車・抽油槽・儲（污）水槽清洗・儲油桶清洗・污泥清淤・道路清洗・暗溝沖洗・水池清淤｜嵹基・嵹基環保清潔工程"
-    desc = "完整收錄嵹基環保清潔工程（統編 61536769）16 大主力出勤車種與台灣現場俗稱詞庫：清水溝、暗溝沖洗、高壓水刀車、沖吸清溝車、18米抽泥車（吸泥車）、抽油槽洗油槽（截油槽）、儲水槽與污（汙）水槽清洗、儲油桶清洗、水池清淤、污泥清淤（汙泥清淤）、道路清洗與水泥油塊免開挖切除。"
+    title = "18大工程車種與清淤工項總覽：清水溝・水刀車・抽油槽・儲污水槽・儲油桶・洗滌塔清淤・魚塭畜牧沼氣池灌溉溝清淤・道路暗溝沖洗｜嵹基・嵹基環保清潔工程"
+    desc = "完整收錄嵹基環保清潔工程（統編 61536769）18 大主力出勤車種與台灣現場俗稱詞庫：清水溝、暗溝沖洗、高壓水刀車、沖吸清溝車、18米抽泥車、抽油槽（截油槽）、儲（污）水槽與水池清淤、儲油桶清洗、洗滌塔（水洗塔）水槽清淤、魚塭養殖池抽底泥、畜牧場廢水池／沼氣池抽污泥、農田灌溉溝渠清淤、道路清洗與水泥油塊免開挖切除。"
 
     cards = "\n".join(
         f"""          <article class="area-case-card" style="display:flex; flex-direction:column; justify-content:space-between;">
@@ -845,10 +897,10 @@ def build_services_hub() -> str:
           <nav class="breadcrumb-nav" aria-label="麵包屑導覽">
             <a href="../index.html">嵹基首頁</a>
             <span aria-hidden="true">/</span>
-            <span>16大車種與清淤工項總覽</span>
+            <span>18大車種與清淤工項總覽</span>
           </nav>
-          <span class="hero__pill">清水溝・水刀車・抽油槽・儲污水槽・儲油桶・污泥水池清淤・道路暗溝沖洗</span>
-          <h1>16 大工程車種・專項服務與 <span style="color:#38bdf8;">現場俗稱全詞庫索引</span></h1>
+          <span class="hero__pill">清水溝・水刀車・抽油槽・儲污水槽・洗滌塔・魚塭畜牧沼氣池・灌溉溝與道路暗溝沖洗</span>
+          <h1>18 大工程車種・專項服務與 <span style="color:#38bdf8;">現場俗稱全詞庫索引</span></h1>
           <p class="area-hero__lead">{esc(desc)}</p>
           <div class="hero__actions" style="margin-bottom:0;">
             <a class="btn btn--primary" href="../index.html#contact">傳現場圖影・極速報修</a>
