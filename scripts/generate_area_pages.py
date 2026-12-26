@@ -1155,7 +1155,7 @@ def build_area_page(area):
     seo_title, seo_h1_main, seo_h1_sub, hydro_exact_kws = HYDRO_SEO[area["slug"]]
     title = seo_title
     exact_kw_prefix = ", ".join(hydro_exact_kws)
-    area_keywords = f"{exact_kw_prefix}, 嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}清水溝, {area['h1_area']}暗溝沖洗, {area['h1_area']}抽油槽, {area['h1_area']}儲水槽清洗, {area['h1_area']}污水槽清洗, {area['h1_area']}儲油桶清洗, {area['h1_area']}洗滌塔水槽清淤, {area['h1_area']}水洗塔清淤, {area['h1_area']}魚塭清淤, {area['h1_area']}養殖池抽底泥, {area['h1_area']}畜牧場廢水池抽污泥, {area['h1_area']}沼氣池抽污泥, {area['h1_area']}農田灌溉溝渠清淤, {area['h1_area']}污泥清淤, {area['h1_area']}汙泥清淤, {area['h1_area']}道路清洗, {area['h1_area']}水池清淤, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
+    area_keywords = f"{exact_kw_prefix}, 嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}水管內視鏡檢測, {area['h1_area']}管道CCTV攝影定位, {area['h1_area']}清溝車, {area['h1_area']}清水溝, {area['h1_area']}暗溝沖洗, {area['h1_area']}抽油槽, {area['h1_area']}儲水槽清洗, {area['h1_area']}污水槽清洗, {area['h1_area']}儲油桶清洗, {area['h1_area']}噴漆水濂櫃抽漆渣, {area['h1_area']}洗滌塔水槽清淤, {area['h1_area']}熱交換器高壓水刀洗管, {area['h1_area']}停車場地坪高壓清洗, {area['h1_area']}廠房地面重油污沖洗, {area['h1_area']}魚塭清淤, {area['h1_area']}養殖池抽底泥, {area['h1_area']}畜牧場廢水池抽污泥, {area['h1_area']}沼氣池抽污泥, {area['h1_area']}農田灌溉溝渠清淤, {area['h1_area']}污泥清淤, {area['h1_area']}汙泥清淤, {area['h1_area']}道路清洗, {area['h1_area']}水池清淤, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
     enriched_meta_desc = f"【{hydro_exact_kws[0]}／{hydro_exact_kws[1] if len(hydro_exact_kws) > 1 else '水刀通管'}】{area['meta_desc']}"
 
     ld_breadcrumb = {
@@ -1180,13 +1180,14 @@ def build_area_page(area):
         "sameAs": ["https://lin.ee/78j4KvY"],
         "description": area["meta_desc"],
         "knowsAbout": [
-            "高壓水刀車通管與污水管（汙水管）清洗",
+            "高壓水刀車通管、水管內視鏡檢測與管道CCTV攝影定位",
             "清水溝、暗溝沖洗、農田灌溉溝渠清淤、箱涵涵管與防火巷水溝清疏",
             "餐廳與工廠抽油槽（截油槽）、儲油桶清洗與廢油槽抽洗",
-            "洗滌塔（水洗塔）水槽清淤與工業污泥桶槽免入槽抽洗",
+            "噴漆水濂櫃抽漆渣清淤、洗滌塔（水洗塔）水槽清淤與冷卻水路／熱交換器高壓水刀洗管",
             "儲（污）水槽清洗（汙水槽清洗）與水池清淤（蓄水池／滯洪池／沉砂池）",
             "魚塭清淤／養殖池抽底泥、畜牧場廢水池與沼氣池抽污泥",
-            "污泥清淤（汙泥清淤）、18米高揚程抽泥車、工地道路清洗與水泥油塊免開挖切除",
+            "停車場地坪高壓清洗、廠房地面與卸貨碼頭重油污高壓沖洗、工地道路清洗",
+            "污泥清淤（汙泥清淤）、18米高揚程抽泥車與水泥油塊免開挖切除",
         ],
         "areaServed": [
             {"@type": "AdministrativeArea", "name": area["admin_area"]},
@@ -1346,13 +1347,14 @@ def build_area_page(area):
         </div>
       </section>
 
-      <!-- 本區支援之 18 大工程車種與俗稱專項 ＋ 鄰近地區內部連結 -->
+      <!-- 本區支援之 21 大工程車種與俗稱專項 ＋ 鄰近地區內部連結 -->
       <section class="section section--white section--stacked section--stacked-2">
         <div class="container">
           <div class="area-hub-card" style="margin-bottom: 24px;">
-            <h3>{esc(area['short_name'])}｜支援出勤車種、清淤項目與現場俗稱專頁 <span>18 SPECIALTY SERVICES</span></h3>
+            <h3>{esc(area['short_name'])}｜支援出勤車種、清淤項目與現場俗稱專頁 <span>21 SPECIALTY SERVICES</span></h3>
             <div class="area-chip-list">
               <a class="area-chip" href="../services/hydro-jet-truck.html">{esc(area['prefill'])}高壓水刀車・洗管車</a>
+              <a class="area-chip" href="../services/pipe-endoscope-cctv-inspection.html">{esc(area['prefill'])}水管內視鏡檢測・管道CCTV定位</a>
               <a class="area-chip" href="../services/ditch-cleaning-truck.html">{esc(area['prefill'])}清水溝・清溝車・暗溝沖洗</a>
               <a class="area-chip" href="../services/grease-oil-tank-cleaning.html">{esc(area['prefill'])}抽油槽・油槽清理・洗截油槽</a>
               <a class="area-chip" href="../services/sludge-pumping-truck-18m.html">{esc(area['prefill'])}18米抽泥車（吸泥車）・廢水池深抽</a>
@@ -1369,6 +1371,8 @@ def build_area_page(area):
               <a class="area-chip" href="../services/road-surface-culvert-flushing.html">{esc(area['prefill'])}道路清洗・工地路面與暗溝沖洗</a>
               <a class="area-chip" href="../services/sludge-dredging-pond-cleaning.html">{esc(area['prefill'])}污泥清淤（汙泥清淤）・沉砂池抽泥</a>
               <a class="area-chip" href="../services/wet-scrubber-tank-cleaning.html">{esc(area['prefill'])}洗滌塔（水洗塔）水槽清淤</a>
+              <a class="area-chip" href="../services/spray-booth-heat-exchanger-cleaning.html">{esc(area['prefill'])}噴漆水濂櫃抽漆渣・熱交換器水刀洗管</a>
+              <a class="area-chip" href="../services/floor-dock-high-pressure-washing.html">{esc(area['prefill'])}停車場地坪・廠房卸貨碼頭重油污沖洗</a>
               <a class="area-chip" href="../services/aquaculture-livestock-irrigation-dredging.html">{esc(area['prefill'])}魚塭清淤・畜牧沼氣池・灌溉溝清淤</a>
             </div>
           </div>
@@ -1439,6 +1443,9 @@ def build_area_page(area):
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="道路清洗／暗溝沖洗" /><span>道路清洗／暗溝沖洗</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="洗滌塔（水洗塔）水槽清淤" /><span>洗滌塔（水洗塔）水槽清淤</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="魚塭／畜牧沼氣池／灌溉溝清淤" /><span>魚塭／畜牧沼氣池／灌溉溝清淤</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="水管內視鏡／管道CCTV檢測" /><span>水管內視鏡／管道CCTV檢測</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="水濂櫃抽漆渣／熱交換器洗管" /><span>水濂櫃抽漆渣／熱交換器洗管</span></label>
+                      <label class="check-pill"><input type="checkbox" name="serviceItems" value="停車場／廠房地坪重油污沖洗" /><span>停車場／廠房地坪重油污沖洗</span></label>
                       <label class="check-pill"><input type="checkbox" name="serviceItems" value="其他專案" /><span>其他專案</span></label>
                     </div>
                   </div>
@@ -1776,6 +1783,9 @@ def build_sitemap():
         "sludge-dredging-pond-cleaning",
         "wet-scrubber-tank-cleaning",
         "aquaculture-livestock-irrigation-dredging",
+        "spray-booth-heat-exchanger-cleaning",
+        "floor-dock-high-pressure-washing",
+        "pipe-endoscope-cctv-inspection",
     ]
     guide_slugs = [
         "hydro-jet-ditch-truck-dispatch",
