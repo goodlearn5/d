@@ -528,6 +528,167 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# 為全台 24 區配置「零距離首字匹配」之精簡高權重 <title>、<h1> 與縣市水刀旗艦錨點（消除長標題稀釋與分頁互搶）
+HYDRO_SEO = {
+    "chiayi-city": (
+        "嘉義水刀・嘉義水刀通管・高壓水刀車清溝抽油槽・18米抽泥與水泥切除｜嵹基",
+        "嘉義水刀・嘉義水刀通管",
+        "嘉義市東區／西區＆嘉義全區高壓水刀車・清溝車・抽油槽・18米抽泥與水泥切除",
+        ["嘉義水刀", "嘉義水刀通管", "嘉義水刀車", "嘉義高壓水刀", "嘉義市水刀通管", "嘉義縣水刀通管"],
+    ),
+    "chiayi-minxiong": (
+        "嘉義民雄水刀・頭橋工業區水刀通管・清溝車箱涵與18米抽污泥｜嵹基",
+        "嘉義民雄水刀・頭橋工業區水刀通管",
+        "高壓水刀車・清溝車溝渠箱涵清淤・截油槽抽取・18米抽泥車",
+        ["民雄水刀", "嘉義民雄水刀通管", "頭橋工業區水刀車", "嘉義水刀"],
+    ),
+    "chiayi-taibao": (
+        "嘉義太保水刀・馬稠後嘉太園區水刀通管・水泥切除與18米抽泥｜嵹基",
+        "嘉義太保水刀・馬稠後／嘉太水刀通管",
+        "高壓水刀車切水泥・清溝車箱涵清淤・18米高揚程抽泥車",
+        ["太保水刀", "嘉義太保水刀通管", "馬稠後水刀車", "嘉太工業區水刀"],
+    ),
+    "chiayi-shuishang": (
+        "嘉義水上水刀・南靖園區水刀通管・清溝車暗溝沖洗與18米抽泥｜嵹基",
+        "嘉義水上水刀・南靖園區水刀通管",
+        "高壓水刀車・清溝車防火巷暗溝沖洗・截油槽與18米抽泥車",
+        ["水上水刀", "嘉義水上水刀通管", "南靖園區水刀車", "嘉義水刀車"],
+    ),
+    "chiayi-puzi": (
+        "嘉義朴子水刀・大埔美水刀通管・東石布袋魚塭清淤與畜牧抽泥｜嵹基",
+        "嘉義朴子水刀・大埔美園區水刀通管",
+        "高壓水刀車・東石布袋魚塭養殖池抽底泥・畜牧沼氣池與18米抽泥",
+        ["朴子水刀", "大埔美水刀通管", "嘉義海線水刀車", "東石布袋魚塭清淤"],
+    ),
+    "tainan-downtown": (
+        "台南水刀・台南水刀通管・高壓水刀車清溝抽油槽・硬化油塊水泥切除｜嵹基",
+        "台南水刀・台南水刀通管",
+        "台南市區（東區／中西區／北區／南區／安平）高壓水刀車・抽油槽・清溝與18米抽泥",
+        ["台南水刀", "台南水刀通管", "台南水刀車", "台南高壓水刀", "台南市水刀通管"],
+    ),
+    "tainan-yongkang": (
+        "台南永康水刀・永康科工區水刀通管・截油槽硬油塊切除與18米抽泥｜嵹基",
+        "台南永康水刀・永康工業區水刀通管",
+        "高壓水刀車除硬油切水泥・清溝車箱涵清淤・18米深抽污泥",
+        ["永康水刀", "台南永康水刀通管", "永康工業區水刀車", "台南水刀"],
+    ),
+    "tainan-nanke": (
+        "台南南科水刀・善化新市安定水刀通管・水泥切除與18米深抽污泥｜嵹基",
+        "台南南科水刀・善化／新市／安定水刀通管",
+        "科技廠務高壓水刀車・清溝車箱涵清淤・工地水泥切除與18米抽泥",
+        ["南科水刀", "善化水刀", "新市水刀通管", "安定水刀車"],
+    ),
+    "tainan-annan": (
+        "台南安南水刀・台南科工區九份子水刀通管・箱涵清淤與18米抽泥｜嵹基",
+        "台南安南水刀・科工區／九份子水刀通管",
+        "高壓水刀車切水泥・大口徑箱涵清溝車・18米筏基深坑抽泥",
+        ["安南水刀", "台南安南區水刀通管", "台南科工區水刀車", "九份子水刀切水泥"],
+    ),
+    "tainan-rende": (
+        "台南仁德水刀・歸仁沙崙水刀通管・保安工業區清溝與18米抽泥｜嵹基",
+        "台南仁德水刀・歸仁／沙崙水刀通管",
+        "高壓水刀車切水泥・廠區箱涵清溝車・廢水池18米抽污泥",
+        ["仁德水刀", "歸仁水刀", "台南仁德水刀通管", "保安工業區水刀車"],
+    ),
+    "tainan-xinying": (
+        "台南新營水刀・柳營科工區水刀通管・畜牧沼氣池與18米深抽污泥｜嵹基",
+        "台南新營水刀・柳營工業區水刀通管",
+        "高壓水刀車・廠房洗滌塔與18米抽泥・畜牧場沼氣池與灌溉溝清淤",
+        ["新營水刀", "柳營水刀", "台南新營水刀通管", "柳營科工區水刀車"],
+    ),
+    "tainan-guantian": (
+        "台南官田水刀・麻豆佳里學甲水刀通管・魚塭畜牧抽泥與清溝車｜嵹基",
+        "台南官田・麻豆・佳里水刀通管",
+        "高壓水刀車・學甲七股魚塭抽底泥・畜牧沼氣池與18米廢水池抽泥",
+        ["官田水刀", "麻豆水刀", "佳里水刀通管", "學甲魚塭清淤"],
+    ),
+    "kaohsiung-downtown": (
+        "高雄水刀・高雄水刀通管・高壓水刀車清溝抽油槽・18米抽泥與水泥切除｜嵹基",
+        "高雄水刀・高雄水刀通管",
+        "高雄市區（三民／苓雅／鼓山／左營／前金／新興）高壓水刀車・抽油槽與18米抽泥",
+        ["高雄水刀", "高雄水刀通管", "高雄水刀車", "高雄高壓水刀", "高雄市水刀通管"],
+    ),
+    "kaohsiung-renwu": (
+        "高雄仁武水刀・大社仁大工業區水刀通管・水泥切除與18米抽污泥｜嵹基",
+        "高雄仁武水刀・大社／仁大園區水刀通管",
+        "新建案高壓水刀切水泥・廠房18米深池抽泥・清溝車箱涵清淤",
+        ["仁武水刀", "大社水刀", "高雄仁武水刀通管", "仁大工業區水刀車"],
+    ),
+    "kaohsiung-nanzi": (
+        "高雄楠梓水刀・左營水刀通管・楠梓科園18米抽泥與餐廳油塊切除｜嵹基",
+        "高雄楠梓水刀・左營高壓水刀通管",
+        "楠梓科技園區洗管深抽・巨蛋商圈截油槽硬油塊水刀切除",
+        ["楠梓水刀", "左營水刀", "高雄楠梓水刀通管", "高雄左營水刀車"],
+    ),
+    "kaohsiung-gangshan": (
+        "高雄岡山水刀・路竹永安本洲水刀通管・洗滌塔魚塭與18米抽泥｜嵹基",
+        "高雄岡山・路竹・永安水刀通管",
+        "本洲園區與路科高壓水刀車・18米重油泥深抽・永安彌陀魚塭抽底泥",
+        ["岡山水刀", "路竹水刀", "永安水刀通管", "本洲工業區水刀車"],
+    ),
+    "kaohsiung-daliao": (
+        "高雄大寮水刀・鳳山水刀通管・大發和發園區18米抽泥與窄巷清溝｜嵹基",
+        "高雄大寮水刀・鳳山高壓水刀通管",
+        "大發／和發園區18米抽污泥與箱涵清淤・鳳山防火巷長距水刀清溝",
+        ["大寮水刀", "鳳山水刀", "高雄鳳山水刀通管", "大發工業區水刀車"],
+    ),
+    "kaohsiung-xiaogang": (
+        "高雄小港水刀・前鎮臨海工業區水刀通管・18米深井抽泥與箱涵清淤｜嵹基",
+        "高雄小港水刀・前鎮／臨海園區水刀通管",
+        "重工業18米沉砂深井抽泥・大口徑箱涵清溝車・食品廠油塊水刀切除",
+        ["小港水刀", "前鎮水刀", "臨海工業區水刀車", "高雄小港水刀通管"],
+    ),
+    "taipei-newtaipei": (
+        "台北水刀・新北水刀・雙北水刀通管・水泥堵管水刀切除與18米抽泥｜嵹基",
+        "台北水刀・新北水刀通管",
+        "雙北（五股／土城／樹林／內湖／中和）高壓水刀車切水泥・18米深筏基抽泥",
+        ["台北水刀", "新北水刀", "雙北水刀通管", "台北水刀通管", "新北水刀車"],
+    ),
+    "taoyuan-industrial": (
+        "桃園水刀・桃園水刀通管・中壢龜山觀音高壓水刀車清溝與18米抽泥｜嵹基",
+        "桃園水刀・桃園水刀通管",
+        "龜山／中壢／觀音／大園／華亞園區高壓水刀車・桶槽洗滌塔與18米抽污泥",
+        ["桃園水刀", "桃園水刀通管", "中壢水刀", "龜山水刀車", "桃園高壓水刀"],
+    ),
+    "hsinchu-miaoli": (
+        "新竹水刀・苗栗水刀・竹北竹科湖口水刀通管・水泥切除與18米抽泥｜嵹基",
+        "新竹水刀・苗栗水刀通管",
+        "竹北／竹科／湖口／竹南頭份高壓水刀車切水泥・桶槽與18米深池抽污泥",
+        ["新竹水刀", "竹北水刀", "苗栗水刀", "新竹水刀通管", "湖口工業區水刀車"],
+    ),
+    "taichung-industrial": (
+        "台中水刀・台中水刀通管・高壓水刀車清溝抽油槽・水泥切除與18米抽泥｜嵹基",
+        "台中水刀・台中水刀通管",
+        "台中市全區（西屯／北屯／南屯／大里／太平／台中工業區）高壓水刀車與18米抽泥",
+        ["台中水刀", "台中水刀通管", "台中水刀車", "台中高壓水刀", "大里太平水刀通管"],
+    ),
+    "changhua-nantou-yunlin": (
+        "彰化水刀・雲林水刀・南投水刀通管・清溝車魚塭畜牧與18米抽泥｜嵹基",
+        "彰化水刀・雲林水刀・南投水刀通管",
+        "彰濱／員林／南崗／斗六／麥寮高壓水刀車・18米深池洗滌塔與魚塭畜牧抽泥",
+        ["彰化水刀", "雲林水刀", "南投水刀", "員林水刀通管", "斗六水刀通管"],
+    ),
+    "pingtung-east": (
+        "屏東水刀・屏東水刀通管・魚塭畜牧沼氣池抽泥與宜花東高壓水刀車｜嵹基",
+        "屏東水刀・屏東水刀通管＆宜花東專案",
+        "屏東工業區／農科高壓水刀車・東港佳冬魚塭抽底泥・萬丹畜牧沼氣池抽污泥",
+        ["屏東水刀", "屏東水刀通管", "屏東水刀車", "宜蘭水刀通管", "花蓮台東水刀車"],
+    ),
+}
+
+COUNTY_FLAGSHIP_LINKS = [
+    ("chiayi-city", "嘉義水刀・嘉義水刀通管"),
+    ("tainan-downtown", "台南水刀・台南水刀通管"),
+    ("kaohsiung-downtown", "高雄水刀・高雄水刀通管"),
+    ("taichung-industrial", "台中水刀・台中水刀通管"),
+    ("taoyuan-industrial", "桃園水刀・桃園水刀通管"),
+    ("taipei-newtaipei", "台北水刀・新北水刀"),
+    ("hsinchu-miaoli", "新竹水刀・苗栗水刀"),
+    ("changhua-nantou-yunlin", "彰化水刀・雲林水刀・南投水刀"),
+    ("pingtung-east", "屏東水刀・宜花東水刀車"),
+]
+
+
 DISPATCH_SPECS = {
     "chiayi-city": (
         "台1線／台18線機動直入市區（約 15～25 分鐘）",
@@ -882,14 +1043,14 @@ def render_shared_footer():
           </div>
 
           <div class="footer-col">
-            <h4>全台服務地區</h4>
+            <h4>全台各縣市水刀直通</h4>
             <ul>
-              <li><a href="index.html">全台服務總覽（24 區）</a></li>
-              <li><a href="taipei-newtaipei.html">雙北・桃園・新竹苗栗</a></li>
-              <li><a href="taichung-industrial.html">台中・彰化・南投・雲林</a></li>
-              <li><a href="chiayi-city.html">嘉義市・民雄・太保園區</a></li>
-              <li><a href="tainan-yongkang.html">台南永康・南科・市區</a></li>
-              <li><a href="kaohsiung-renwu.html">高雄工業區・屏東・東部</a></li>
+              <li><a href="index.html">全台水刀服務總覽（24 區）</a></li>
+              <li><a href="chiayi-city.html">嘉義水刀・嘉義市・民雄太保</a></li>
+              <li><a href="tainan-downtown.html">台南水刀・台南市區・永康南科</a></li>
+              <li><a href="kaohsiung-downtown.html">高雄水刀・高雄市區・仁武岡山</a></li>
+              <li><a href="taichung-industrial.html">台中水刀・彰化水刀・雲林南投</a></li>
+              <li><a href="taipei-newtaipei.html">台北水刀・新北水刀・桃園新竹</a></li>
             </ul>
           </div>
 
@@ -991,8 +1152,11 @@ def render_shared_footer():
 
 def build_area_page(area):
     canonical = f"{BASE_URL}/areas/{area['slug']}.html"
-    title = f"{area['h1_area']}高壓水刀車・清溝車溝渠箱涵清淤・油槽截油槽抽取・18米抽泥車・水泥油塊切除｜嵹基・嵹基環保清潔工程"
-    area_keywords = f"嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}清水溝, {area['h1_area']}暗溝沖洗, {area['h1_area']}抽油槽, {area['h1_area']}儲水槽清洗, {area['h1_area']}污水槽清洗, {area['h1_area']}儲油桶清洗, {area['h1_area']}洗滌塔水槽清淤, {area['h1_area']}水洗塔清淤, {area['h1_area']}魚塭清淤, {area['h1_area']}養殖池抽底泥, {area['h1_area']}畜牧場廢水池抽污泥, {area['h1_area']}沼氣池抽污泥, {area['h1_area']}農田灌溉溝渠清淤, {area['h1_area']}污泥清淤, {area['h1_area']}汙泥清淤, {area['h1_area']}道路清洗, {area['h1_area']}水池清淤, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
+    seo_title, seo_h1_main, seo_h1_sub, hydro_exact_kws = HYDRO_SEO[area["slug"]]
+    title = seo_title
+    exact_kw_prefix = ", ".join(hydro_exact_kws)
+    area_keywords = f"{exact_kw_prefix}, 嵹基, 嵹基環保, {area['h1_area']}水刀車, {area['h1_area']}清溝車, {area['h1_area']}清水溝, {area['h1_area']}暗溝沖洗, {area['h1_area']}抽油槽, {area['h1_area']}儲水槽清洗, {area['h1_area']}污水槽清洗, {area['h1_area']}儲油桶清洗, {area['h1_area']}洗滌塔水槽清淤, {area['h1_area']}水洗塔清淤, {area['h1_area']}魚塭清淤, {area['h1_area']}養殖池抽底泥, {area['h1_area']}畜牧場廢水池抽污泥, {area['h1_area']}沼氣池抽污泥, {area['h1_area']}農田灌溉溝渠清淤, {area['h1_area']}污泥清淤, {area['h1_area']}汙泥清淤, {area['h1_area']}道路清洗, {area['h1_area']}水池清淤, 18米深抽污泥, 水泥堵管切除, 嵹基環保清潔工程"
+    enriched_meta_desc = f"【{hydro_exact_kws[0]}／{hydro_exact_kws[1] if len(hydro_exact_kws) > 1 else '水刀通管'}】{area['meta_desc']}"
 
     ld_breadcrumb = {
         "@context": "https://schema.org",
@@ -1065,12 +1229,13 @@ def build_area_page(area):
     same_region = [a for a in AREAS if a["region"] == area["region"] and a["slug"] != area["slug"]]
     other_regions = [a for a in AREAS if a["region"] != area["region"]][:6]
     neighbor_chips = "\n".join(
-        f'                  <a class="area-chip" href="{a["slug"]}.html">{esc(a["short_name"])}</a>'
+        f'                  <a class="area-chip" href="{a["slug"]}.html">{esc(HYDRO_SEO[a["slug"]][1])}</a>'
         for a in same_region
     )
     other_chips = "\n".join(
-        f'                  <a class="area-chip" href="{a["slug"]}.html">{esc(a["short_name"])}</a>'
-        for a in other_regions
+        f'                  <a class="area-chip" href="{slug}.html">{esc(lbl)}</a>'
+        for slug, lbl in COUNTY_FLAGSHIP_LINKS
+        if slug != area["slug"]
     )
 
     page = f"""<!doctype html>
@@ -1079,7 +1244,7 @@ def build_area_page(area):
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{esc(title)}</title>
-    <meta name="description" content="{esc(area['meta_desc'])}" />
+    <meta name="description" content="{esc(enriched_meta_desc)}" />
     <meta name="keywords" content="{esc(area_keywords)}" />
     <meta name="theme-color" content="#0066B8" />
     <meta name="format-detection" content="telephone=no" />
@@ -1091,7 +1256,7 @@ def build_area_page(area):
     <meta property="og:site_name" content="嵹基環保清潔工程" />
     <meta property="og:url" content="{canonical}" />
     <meta property="og:title" content="{esc(title)}" />
-    <meta property="og:description" content="{esc(area['meta_desc'])}" />
+    <meta property="og:description" content="{esc(enriched_meta_desc)}" />
     <meta property="og:image" content="{BASE_URL}/assets/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1135,8 +1300,8 @@ def build_area_page(area):
           </nav>
 
           <span class="hero__pill">主師傅攜重裝備親作・不層層轉包 · 統一編號 61536769 · {esc(area['region'])}地區派工</span>
-          <h1>{esc(area['h1_area'])}<br /><span style="color:#38bdf8;">高壓水刀車・清溝車溝渠清淤・油槽抽取・18米抽泥車・水泥切除</span></h1>
-          <p class="area-hero__lead">{esc(area['hero_lead'])}</p>
+          <h1>{esc(seo_h1_main)}<br /><span style="color:#38bdf8;">{esc(seo_h1_sub)}</span></h1>
+          <p class="area-hero__lead"><strong>{esc('・'.join(hydro_exact_kws[:3]))}直通車隊：</strong>{esc(area['hero_lead'])}</p>
 
           <div class="area-zone-tags" aria-label="本頁重點支援範圍">
 {zones_html}
@@ -1485,25 +1650,25 @@ def build_area_page(area):
 
 def build_index_hub():
     canonical = f"{BASE_URL}/areas/"
-    title = "全台服務地區總覽（北・中・南 24 大縣市與工業園區）｜水刀通管・18米深抽污泥・水泥油塊切除｜嵹基環保清潔工程"
-    desc = "嵹基環保清潔工程提供全台各縣市（雙北、桃園、新竹苗栗、台中、彰投雲、嘉義、台南、高雄、屏東與東部）專業箱涵涵管疏濬、防火巷水溝清淤、污水管線清洗、截油槽與桶槽抽取、18米深污泥抽吸與水泥油塊切除。"
+    title = "全台水刀通管・各縣市高壓水刀車與清溝抽泥總覽（嘉義水刀/台南水刀/高雄水刀/台中水刀/桃園雙北）｜嵹基"
+    desc = "嵹基環保清潔工程提供全台各縣市水刀通管（嘉義水刀、台南水刀、高雄水刀、台中水刀、桃園水刀、新竹水刀、台北水刀、新北水刀、彰化雲林屏東水刀）、清水溝清溝車、抽油槽儲油桶、洗滌塔與魚塭畜牧18米抽污泥。"
 
     groups = []
     for region, code in [
-        ("北部", "NORTH TAIWAN · 雙北桃竹苗"),
-        ("中部", "CENTRAL TAIWAN · 中彰投雲"),
-        ("嘉義", "CHIAYI · 5 AREAS"),
-        ("台南", "TAINAN · 7 AREAS"),
-        ("高雄", "KAOHSIUNG · 6 AREAS"),
-        ("屏東・東部", "SOUTH & EAST · 屏東與宜花東"),
+        ("北部", "NORTH TAIWAN · 雙北桃竹苗水刀車"),
+        ("中部", "CENTRAL TAIWAN · 中彰投雲水刀車"),
+        ("嘉義", "CHIAYI · 嘉義水刀 5 區"),
+        ("台南", "TAINAN · 台南水刀 7 區"),
+        ("高雄", "KAOHSIUNG · 高雄水刀 6 區"),
+        ("屏東・東部", "SOUTH & EAST · 屏東水刀與宜花東"),
     ]:
         items = [a for a in AREAS if a["region"] == region]
         cards = "\n".join(
             f"""              <article class="area-case-card">
-                <span class="area-case-card__num">{esc(a['region'])}服務區</span>
-                <h3><a href="{a['slug']}.html" style="text-decoration:none;color:inherit;">{esc(a['short_name'])}</a></h3>
+                <span class="area-case-card__num">{esc(a['region'])}水刀與清淤專區</span>
+                <h3><a href="{a['slug']}.html" style="text-decoration:none;color:inherit;">{esc(HYDRO_SEO[a['slug']][1])}</a></h3>
                 <p style="margin-bottom:12px;">{esc(a['hero_lead'])}</p>
-                <a class="btn btn--outline-navy btn--sm" href="{a['slug']}.html">查看本區說明與預約 →</a>
+                <a class="btn btn--outline-navy btn--sm" href="{a['slug']}.html">進入{esc(HYDRO_SEO[a['slug']][3][0])}專頁 →</a>
               </article>"""
             for a in items
         )
